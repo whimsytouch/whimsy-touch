@@ -225,7 +225,7 @@ var WT = (function () {
     if (c.up !== 'fb') { add('Ivory roses', 3 * NV); add('Eucalyptus stems', 3 * NV); add('Ivory carnations', 3 * NV); }
     if (c.up === 'fb') {
       add('Ivory carnations', 3 * NV); add('Eucalyptus stems', 3 * NV);
-      add('LED pillar candles', NV); if (!fbFaux()) add(c.mat === 'jute' ? 'Jute placemats' : 'Sheer gold placemats', G);
+      add('LED pillar candles', NV); add('LED tea lights', [0, 10, 20, 20][t]); if (!fbFaux()) add(c.mat === 'jute' ? 'Jute placemats' : 'Sheer gold placemats', G);
       add(c.nap === 'red' ? 'Red satin napkins' : 'White cloth napkins', G); add(c.ring === 'gold' ? 'Gold napkin rings' : 'Leaf napkin rings', G);
       if (!fbFaux()) add('Name card holders', G);
     }
@@ -711,7 +711,7 @@ var WT = (function () {
     // 4 setup
     var sb = $('qSetup'); sb.innerHTML = '';
     // Dates when Fairy Godmother Service is not available (edit this list anytime: ['start', 'end'])
-    var GM_OFF = FB_CLOSED;
+    var GM_OFF = FB_CLOSED.concat([['2026-12-15', '2026-12-19']]);   // no Fairy Godmother Service on these dates (from, to)
     var gmOffDay = !!avDate && GM_OFF.some(function (r) { return avDate >= r[0] && avDate <= r[1]; });
     if (gmOffDay) s.gm = false;
     var gmOk = (s.cld || t < 3 && s.up === 'fb') && !gmOffDay;
@@ -741,7 +741,7 @@ var WT = (function () {
     ];
     if (s.up === 'fb') incG.push(
       NV + (NV > 1 ? ' faux flower arrangements, one at every vase' : ' faux flower arrangement') + ' (3 ' + (fbFlowers(t) ? Object.keys(fbFlowers(t)).join(' + ').toLowerCase() : 'colored') + ' flowers to match your runner, 3 ivory carnations and 3 eucalyptus each)',
-      NV + (NV > 1 ? ' LED pillar candles, one at every vase' : ' LED pillar candle'));
+      NV + (NV > 1 ? ' LED pillar candles, one at every vase' : ' LED pillar candle'), [0, 10, 20, 20][t] + ' LED tea lights');
     incG.push(NT + ' ' + (s.taper ? 'pink' : 'cream') + ' LED taper candles');
     incG.push(s.up === 'none' ? NT + ' gold candle holders' : holderTxt);
     if (s.up === 'fb') incG.push.apply(incG, fbFaux() ? [napTxt()] : [(s.mat === 'gold' ? 'Sheer gold' : 'Jute') + ' placemats', napTxt(), 'Printed name cards with your guests’ names']);

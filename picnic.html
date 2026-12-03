@@ -14,6 +14,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261125a">
+<style>
+.sv{text-align:center;padding:6px 0 10px}
+.sv-back{display:inline-block;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin:4px 0 18px}
+.sv-k{font:600 12px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.sv-n{font:400 clamp(44px,6vw,64px)/1.05 var(--script);color:var(--rose);-webkit-text-stroke:.4px var(--rose);margin:6px 0 0}
+.sv-p{font:500 26px var(--serif);color:var(--gold);margin:12px 0 0}.sv-p span{color:var(--muted);font-size:18px}
+.sv-p2{font:400 16px var(--serif);color:var(--muted);margin-top:2px}
+.sv-sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;max-width:520px;margin:24px auto 0;border-radius:18px;background:var(--card)}
+.sv-sl::-webkit-scrollbar{display:none}
+.sv-sl{align-items:flex-start;background:none!important;transition:height .3s}.sv-sl img{flex:0 0 100%;width:100%;height:auto;scroll-snap-align:start;display:block;border-radius:18px}
+.sv-dots{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:16px auto 0;max-width:420px}
+.sv-dots i{width:8px;height:8px;border-radius:50%;background:rgba(46,42,36,.25);cursor:pointer}.sv-dots i.on{background:var(--ink)}
+.sv-lead{max-width:560px;margin:20px auto 0;font-size:17px;color:var(--body)}
+.sv-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 34px;margin-top:22px;border-radius:999px;background:var(--sage-deep);color:#F6EFE4;text-decoration:none;font:600 14px var(--sans);letter-spacing:.08em}
+.sv-pr{max-width:560px;margin:34px auto 0;text-align:left}
+@media (max-width:640px){.sv-sl{border-radius:14px}.sv-btn{width:100%}}
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -158,47 +175,7 @@
 @media (max-width:560px){.pic-fl>div{gap:8px}.pic-fl figcaption b{font-size:19px}.pic-fl figcaption span{font-size:13px}.pic-add li{font-size:17px}.pic-pick span{font-size:16.5px}}
 </style>
 <section class="cld">
-  <div class="cld-hero">
-    <img src="img/pic-main-1.jpg" alt="A picnic table on the grass with gerberas and candles" style="object-position:center 60%">
-    <div class="in">
-      <div class="cld-kick">New · Picnic Setup</div>
-      <h1 class="cld-title">Whimsy Picnic</h1>
-      <div class="cld-sub">a low table, soft blankets &amp; flowers on the grass</div>
-    </div>
-  </div>
-  <div class="cld-band">
-    <div class="cld-tile"><span>Rental</span><b>₱4,000</b><i>everything below</i></div>
-    <div class="cld-tile"><span>Guests</span><b>Up to 10</b><i>pax</i></div>
-    <div class="cld-tile pic-pu"><b>Pickup only</b><i>delivery subject to availability</i></div>
-  </div>
-  <div class="cld-band-cta"><a class="cld-btn" href="book.html?style=picnic">Book a Picnic</a></div>
-  <div class="cld-gal">
-    <div class="cld-gk">A closer look</div>
-    <div class="cld-grid">
-      <a href="img/pic-main-6.jpg" class="big"><img src="img/pic-main-6-s.jpg" alt="The picnic table with gerberas and taper candles" loading="lazy"></a>
-      <a href="img/pic-brown-2.jpg"><img src="img/pic-brown-2-s.jpg" alt="Ivory roses with a rust runner and brown cushions" loading="lazy"></a>
-      <a href="img/pic-yellow-2.jpg" class="more"><img src="img/pic-yellow-2-s.jpg" alt="A yellow runner with gerberas" loading="lazy"><span>+18</span></a>
-      <a href="img/pic-main-2.jpg" hidden></a>
-      <a href="img/pic-main-3.jpg" hidden></a>
-      <a href="img/pic-main-4.jpg" hidden></a>
-      <a href="img/pic-main-5.jpg" hidden></a>
-      <a href="img/pic-main-7.jpg" hidden></a>
-      <a href="img/pic-main-8.jpg" hidden></a>
-      <a href="img/pic-brown-1.jpg" hidden></a>
-      <a href="img/pic-brown-3.jpg" hidden></a>
-      <a href="img/pic-brown-5.jpg" hidden></a>
-      <a href="img/pic-brown-6.jpg" hidden></a>
-      <a href="img/pic-brown-7.jpg" hidden></a>
-      <a href="img/pic-brown-8.jpg" hidden></a>
-      <a href="img/pic-brown-4.jpg" hidden></a>
-      <a href="img/pic-yellow-1.jpg" hidden></a>
-      <a href="img/pic-yellow-3.jpg" hidden></a>
-      <a href="img/pic-yellow-4.jpg" hidden></a>
-      <a href="img/pic-main-1.jpg" hidden></a>
-      <a href="img/pic-table.jpg" hidden></a>
-    </div>
-    <p class="pic-colors">Shown with lilac, rust and yellow runners. <b>Available in other colors as well.</b> <a href="runners.html">See all runner colors</a></p>
-  </div>
+  <div class="wrap"><div class="sv"><a class="sv-back" href="catalog.html">← Catalog</a><div class="sv-k">New · Picnic</div><h1 class="sv-n">Whimsy Picnic</h1><div class="sv-p">₱4,000 <span>· up to 10 guests</span></div><div class="sv-p2">Pickup only · delivery subject to availability</div><div class="sv-sl"><img src="img/pic-main-1.jpg" alt="" loading="eager"><img src="img/pic-main-6.jpg" alt="" loading="eager"><img src="img/pic-brown-2.jpg" alt="" loading="eager"><img src="img/pic-yellow-2.jpg" alt="" loading="eager"><img src="img/pic-main-2.jpg" alt="" loading="eager"><img src="img/pic-main-3.jpg" alt="" loading="eager"><img src="img/pic-main-4.jpg" alt="" loading="eager"><img src="img/pic-main-5.jpg" alt="" loading="eager"><img src="img/pic-main-7.jpg" alt="" loading="eager"><img src="img/pic-main-8.jpg" alt="" loading="eager"><img src="img/pic-brown-1.jpg" alt="" loading="eager"><img src="img/pic-brown-3.jpg" alt="" loading="eager"><img src="img/pic-brown-5.jpg" alt="" loading="eager"><img src="img/pic-brown-6.jpg" alt="" loading="eager"><img src="img/pic-brown-7.jpg" alt="" loading="eager"><img src="img/pic-brown-8.jpg" alt="" loading="eager"><img src="img/pic-brown-4.jpg" alt="" loading="eager"><img src="img/pic-yellow-1.jpg" alt="" loading="eager"><img src="img/pic-yellow-3.jpg" alt="" loading="eager"><img src="img/pic-yellow-4.jpg" alt="" loading="eager"><img src="img/pic-table.jpg" alt="" loading="eager"></div><div class="sv-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="sv-lead">A low table, soft blankets, cushions, flowers and candlelight on the grass.</p><a class="sv-btn" href="book.html?style=picnic">Book a Picnic</a></div></div>
   <div class="cld-lb" id="cldLb"><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><img alt=""><button class="nx" aria-label="Next">›</button></div>
   <div class="cld-body">
     <p class="intro">Everything for a pretty picnic for up to 10, ready to take to the park, the beach or your own garden. A low wooden table, a waterproof mat with a soft blanket on top, cushions for everyone, and flowers and candlelight down the middle.</p>
@@ -220,8 +197,8 @@
     <div class="pic-fl">
       <p>Choose your flowers</p>
       <div>
-        <figure><img src="img/pic-main-8-s.jpg" alt="Gerberas in small glass vases" loading="lazy"><figcaption><b>Gerberas</b><span>12 colorful gerberas, 2 in every vase</span></figcaption></figure>
-        <figure><img src="img/pic-brown-5-s.jpg" alt="Ivory roses and eucalyptus in small glass vases" loading="lazy"><figcaption><b>Ivory roses</b><span>2 roses and 1 eucalyptus in every vase</span></figcaption></figure>
+        <figure><img src="img/pic-main-8-s.jpg" alt="Gerberas in small glass vases" loading="eager"><figcaption><b>Gerberas</b><span>12 colorful gerberas, 2 in every vase</span></figcaption></figure>
+        <figure><img src="img/pic-brown-5-s.jpg" alt="Ivory roses and eucalyptus in small glass vases" loading="eager"><figcaption><b>Ivory roses</b><span>2 roses and 1 eucalyptus in every vase</span></figcaption></figure>
       </div>
       <small>Same price for both.</small>
     </div>
@@ -233,7 +210,7 @@
       <p>Add-ons</p>
       <ul>
         <li><span>Layered runner<small>a second color on top of the first</small></span><b>+₱100</b></li>
-        <li><img class="pic-addimg" src="img/pic-table-s.jpg" alt="The extra wooden picnic table" loading="lazy"><span>Extra wooden table<small>90 × 60 cm, about 10 kg</small></span><b>+₱300</b></li>
+        <li><img class="pic-addimg" src="img/pic-table-s.jpg" alt="The extra wooden picnic table" loading="eager"><span>Extra wooden table<small>90 × 60 cm, about 10 kg</small></span><b>+₱300</b></li>
         <li><span>White satin tablecloth</span><b>+₱100</b></li>
       </ul>
     </div>
@@ -280,5 +257,6 @@ L.forEach(function(a,k){a.addEventListener('click',function(e){e.preventDefault(
 function cl(){b.classList.remove('on');document.body.style.overflow='';}b.querySelector('.x').onclick=cl;b.querySelector('.pv').onclick=function(){sh(i-1)};b.querySelector('.nx').onclick=function(){sh(i+1)};
 b.addEventListener('click',function(e){if(e.target===b)cl();});document.addEventListener('keydown',function(e){if(!b.classList.contains('on'))return;if(e.key==='Escape')cl();if(e.key==='ArrowLeft')sh(i-1);if(e.key==='ArrowRight')sh(i+1);});
 b.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});b.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)sh(i+(d<0?1:-1));x0=null;});})();</script>
+<script>document.querySelectorAll('.sv-sl').forEach(function(sl){var d=sl.nextElementSibling.querySelectorAll('i');if(d[0])d[0].className='on';var im=sl.querySelectorAll('img');function fit(){var n=Math.round(sl.scrollLeft/sl.clientWidth),m=im[n];if(m&&m.naturalWidth)sl.style.height=(sl.clientWidth*m.naturalHeight/m.naturalWidth)+'px';}im.forEach(function(m){m.addEventListener('load',fit)});window.addEventListener('resize',fit);fit();sl.addEventListener('scroll',function(){var n=Math.round(sl.scrollLeft/sl.clientWidth);d.forEach(function(x,j){x.className=j===n?'on':''});fit();},{passive:true});d.forEach(function(x,j){x.addEventListener('click',function(){sl.scrollTo({left:j*sl.clientWidth,behavior:'smooth'})})});});</script>
 </body>
 </html>

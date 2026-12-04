@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261204h">
+<link rel="stylesheet" href="styles.css?v=20261205a">
 <style>@media (max-width:640px){.g-pt.flipf .g-txt .w{display:none}}.px{cursor:pointer}.px td:first-child small{display:block;font:italic 13.5px var(--serif);color:var(--rose);margin-top:2px}.px.on td:first-child small:after{content:" −"}.px:not(.on) td:first-child small:after{content:" +"}.pxd td{background:rgba(255,255,255,.55);padding:4px 14px 12px !important}.pxd ul{margin:0;padding-left:18px;font:400 15px/1.55 var(--serif);color:var(--body)}
 </style>
 <style>@media (min-width:861px){.gatherings{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 36px;max-width:1080px}}</style>
@@ -147,8 +147,13 @@ b.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:tr
 <script>window.addEventListener('DOMContentLoaded',function(){var box=document.getElementById('sdCols');if(!box)return;var all=[];(window.RUNNER_GROUPS||[]).forEach(function(g){g.items.forEach(function(r){all.push(r)})});
 box.innerHTML=all.map(function(r){return '<i title="'+r.name+'" style="background:'+r.hex+'"></i>'}).join('');});</script>
 <script src="runners-data.js?v=20261117a"></script>
-<script src="site.js?v=20261204h"></script>
+<script src="site.js?v=20261205a"></script>
 <script>document.querySelectorAll("tr.px").forEach(function(r){r.addEventListener("click",function(){var d=r.nextElementSibling;d.hidden=!d.hidden;r.classList.toggle("on");});});</script>
-<script>document.querySelectorAll('.sv-sl').forEach(function(sl){var d=sl.nextElementSibling.querySelectorAll('i');if(d[0])d[0].className='on';var im=sl.querySelectorAll('img');function fit(){var n=Math.round(sl.scrollLeft/sl.clientWidth),m=im[n];if(m&&m.naturalWidth)sl.style.height=(sl.clientWidth*m.naturalHeight/m.naturalWidth)+'px';}im.forEach(function(m){m.addEventListener('load',fit)});window.addEventListener('resize',fit);fit();sl.addEventListener('scroll',function(){var n=Math.round(sl.scrollLeft/sl.clientWidth);d.forEach(function(x,j){x.className=j===n?'on':''});fit();},{passive:true});d.forEach(function(x,j){x.addEventListener('click',function(){sl.scrollTo({left:j*sl.clientWidth,behavior:'smooth'})})});});</script>
+<script>document.querySelectorAll('.sv-sl').forEach(function(sl){var d=sl.nextElementSibling.querySelectorAll('i');if(d[0])d[0].className='on';
+/* every photo sits in the same frame: portrait fills it, landscape shows in full on a soft blur of itself (no crop, no white bars) */
+sl.querySelectorAll('img').forEach(function(m){var f=document.createElement('span');f.className='sv-f';m.parentNode.insertBefore(f,m);var b=document.createElement('span');b.className='sv-bg';b.style.backgroundImage='url("'+m.getAttribute('src')+'")';f.appendChild(b);f.appendChild(m);});
+function idx(){return Math.round(sl.scrollLeft/sl.clientWidth);}
+sl.addEventListener('scroll',function(){var n=idx();d.forEach(function(x,j){x.className=j===n?'on':''});},{passive:true});
+d.forEach(function(x,j){x.addEventListener('click',function(){sl.scrollTo({left:j*sl.clientWidth,behavior:'smooth'})})});});</script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261204h">
+<link rel="stylesheet" href="styles.css?v=20261205a">
 <style>
 .sv{text-align:center;padding:6px 0 10px}
 .sv-back{display:inline-block;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin:4px 0 18px}
@@ -30,6 +30,60 @@
 .sv-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 34px;margin-top:22px;border-radius:999px;background:var(--sage-deep);color:#F6EFE4;text-decoration:none;font:600 14px var(--sans);letter-spacing:.08em}
 .sv-pr{max-width:560px;margin:34px auto 0;text-align:left}
 @media (max-width:640px){.sv-sl{border-radius:14px}.sv-btn{width:100%}}
+</style>
+<style>@media (max-width:640px){.g-pt.flipf .g-txt .w{display:none}}.px{cursor:pointer}.px td:first-child small{display:block;font:italic 13.5px var(--serif);color:var(--rose);margin-top:2px}.px.on td:first-child small:after{content:" −"}.px:not(.on) td:first-child small:after{content:" +"}.pxd td{background:rgba(255,255,255,.55);padding:4px 14px 12px !important}.pxd ul{margin:0;padding-left:18px;font:400 15px/1.55 var(--serif);color:var(--body)}
+</style>
+<style>
+.sd-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:center;max-width:1080px;margin:0 auto}
+.sd-hero .ph{border-radius:22px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 14px 34px rgba(46,42,36,.16)}
+.sd-hero .ph img{width:100%;height:100%;object-fit:cover}
+.sd-k{font:600 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.sd-t{font:400 clamp(48px,6vw,72px)/1.02 var(--script);color:var(--rose);margin:8px 0 10px;-webkit-text-stroke:.6px var(--rose)}
+.sd-lead{font-size:17px;color:var(--body);margin:0 0 18px}
+.sd-chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.sd-chips span{background:var(--card);border-radius:14px;padding:10px 16px;font:400 15px var(--sans);color:var(--muted)}
+.sd-chips b{display:block;font:500 24px var(--serif);color:var(--ink)}
+.sd-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border-radius:999px;background:var(--sage-deep);color:#F6EFE4;text-decoration:none;font:600 14px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.sd-btn:hover{background:#3d4229}
+.sd-sec{max-width:1080px;margin:56px auto 0}
+.sd-h{font:400 clamp(34px,4vw,44px)/1.1 var(--script);color:var(--rose);text-align:center;margin:0 0 6px;-webkit-text-stroke:.4px var(--rose)}
+.sd-sub{text-align:center;color:var(--muted);margin:0 auto 22px;max-width:620px}
+.sd-gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sd-gal a{display:block;border-radius:14px;overflow:hidden;aspect-ratio:1;cursor:zoom-in}
+.sd-gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.sd-gal a:hover img{transform:scale(1.05)}
+.sd-tbl{width:100%;max-width:640px;margin:0 auto;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden}
+.sd-tbl th,.sd-tbl td{padding:14px 18px;text-align:left;border-bottom:1px solid rgba(94,87,77,.14)}
+.sd-tbl th{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.sd-tbl td{font:400 17px var(--serif);color:var(--ink)}.sd-tbl td.n{text-align:right;font-weight:600}
+.sd-tbl tr:last-child td{border-bottom:0}
+.sd-two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.sd-box{background:var(--card);border-radius:20px;padding:24px 26px}
+.sd-box h3{font:600 13px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.sd-box ul{margin:0;padding-left:20px;color:var(--body);line-height:1.65}
+.sd-box .q{font-size:14px;color:var(--muted);margin:12px 0 0}
+.sd-cols{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center}
+.sd-cols span{display:inline-flex;align-items:center;gap:8px;font:400 15px var(--sans);color:var(--body)}
+.sd-cols i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(46,42,36,.2)}
+.sd-cl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sd-cl a{display:block;border-radius:14px;overflow:hidden;aspect-ratio:4/5;cursor:zoom-in;position:relative}
+.sd-cl img{width:100%;height:100%;object-fit:cover}
+.sd-cl small{position:absolute;left:8px;bottom:8px;background:rgba(30,32,22,.6);color:#fff;font:600 10.5px var(--sans);letter-spacing:.08em;padding:4px 8px;border-radius:99px}
+.sd-tbl-h{max-width:none;margin:0 0 8px}
+.sd-tbl-h th,.sd-tbl-h td{padding:10px 14px}.sd-tbl-h td{font-size:16px}
+.sd-fine{font-size:13px;color:var(--muted);margin:0 0 18px}
+.sd-colrow{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sd-colrow a{font-size:14px}
+.sd-cols{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.sd-cols i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(46,42,36,.2)}
+.sd-end{text-align:center;margin:56px auto 10px}
+.sd-end p{color:var(--muted);margin:10px 0 0;font-size:15px}
+.cld-lb{position:fixed;inset:0;z-index:200;background:rgba(30,32,22,.92);display:none;align-items:center;justify-content:center}
+.cld-lb.on{display:flex}.cld-lb img{max-width:92vw;max-height:84vh;border-radius:8px}
+.cld-lb button{position:absolute;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:24px;cursor:pointer}
+.cld-lb .x{top:16px;right:16px}.cld-lb .pv{left:12px;top:50%;transform:translateY(-50%)}.cld-lb .nx{right:12px;top:50%;transform:translateY(-50%)}
+.cld-lb .ct{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#F6EFE4;font:600 12px var(--sans);letter-spacing:.16em}
+@media (max-width:760px){.sd-hero{grid-template-columns:1fr;gap:20px}.sd-hero .ph{aspect-ratio:4/4.2}.sd-gal{grid-template-columns:repeat(3,1fr);gap:6px}.sd-gal a{border-radius:10px}
+ .sd-two{grid-template-columns:1fr}.sd-cl{grid-template-columns:repeat(2,1fr);gap:8px}.sd-sec{margin-top:40px}.sd-tbl th,.sd-tbl td{padding:12px 14px}.sd-tbl td{font-size:16px}}
 </style>
 </head>
 <body id="top">
@@ -142,40 +196,14 @@
 <section class="cld">
   <div class="wrap"><div class="sv"><a class="sv-back" href="catalog.html">← Catalog</a><div class="sv-k">A special setup</div><h1 class="sv-n">Calla Lily Dream</h1><div class="sv-p">₱3,000 <span>· 10–20 guests</span></div><div class="sv-p2">Up to 2 tables · ₱5,500 for 20–40 guests, up to 4 tables</div><div class="sv-sl"><img src="img/cld-main.jpg" alt="" loading="eager"><img src="img/cld-2167.jpg" alt="" loading="eager"><img src="img/cld-2131.jpg" alt="" loading="eager"><img src="img/cld-2204.jpg" alt="" loading="eager"><img src="img/cld-2148.jpg" alt="" loading="eager"><img src="img/cld-2149.jpg" alt="" loading="eager"><img src="img/cld-2181.jpg" alt="" loading="eager"><img src="img/cld-2192.jpg" alt="" loading="eager"><img src="img/cld-2208.jpg" alt="" loading="eager"><img src="img/cld-2211.jpg" alt="" loading="eager"><img src="img/cld-2213.jpg" alt="" loading="eager"><img src="img/cld-2230.jpg" alt="" loading="eager"></div><div class="sv-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="sv-lead">Calla lilies, carnations and candlelight, with name cards and napkins for every guest.</p><a class="sv-btn" href="book.html?special=calla">Book Calla Lily Dream</a></div></div>
   <div class="cld-lb" id="cldLb"><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><img loading="lazy" decoding="async" alt=""><button class="nx" aria-label="Next">›</button></div>
-  <div class="cld-body">
-    <p class="intro">Our most romantic table yet. Calla lilies and soft carnations in glass, glowing beneath taper and pillar candles, with every guest’s name written at their seat.</p>
-    <div class="cld-orn">a touch of whimsy</div>
-    <details class="cld-inc">
-      <summary>What’s included <i>+</i></summary>
-      <ul>
-        <li><em>02</em>Runners in your chosen color</li>
-        <li><em>09</em>Glass vases: four of calla lilies, five of carnations, three stems in each</li>
-        <li><em>10</em>LED taper candles in glass holders</li>
-        <li><em>09</em>LED pillar candles</li>
-        <li><em>20</em>Table napkins, one for every guest</li>
-        <li><em>20</em>Printed name cards in holders, with your guests’ names</li>
-        <li><em>×2</em>For 20–40 guests (₱5,500): 4 runners and double everything above. Pearl White, Blush Pink and Sage Green only</li>
-      </ul>
-    </details>
-    <div class="cld-cols"><p>Runner colors</p><div><span><i style="background:#F7F5F0"></i>Pearl White</span><span><i style="background:#EFA9C5"></i>Blush Pink</span><span><i style="background:#8FB29C"></i>Sage Green</span><span><i style="background:#960A14"></i>Ruby Red</span><span><i style="background:#F8DF6E"></i>Buttercup Yellow</span><span><i style="background:#111"></i>Midnight Black</span></div></div>
-    <div class="cld-gm">
-      <span class="k">Skip the hassle</span>
-      <span class="q">Want us to set it up for you?</span>
-      <span class="gm-name">Fairy Godmother Service</span>
-      <span class="p">+₱2,000</span><span class="l" style="display:block">10–20 guests · ₱3,000 for 20–40 guests</span>
-      <div class="gm-more" role="button" tabindex="0" aria-expanded="false">
-      <p class="l">We style your Calla Lily Dream table at the venue, then pack it all away after. A rate for our time and labor.</p>
-      <ul>
-        <li><b>Included</b><span>Setting up your table, packing everything away, and delivery and pickup within Roxas–Lanang–Indangan</span></li>
-        <li><b>+₱300</b><span>Late-night pack-down, 11 PM to 1:30 AM</span></li>
-        <li><b>Free</b><span>Next-day pickup within Roxas–Lanang–Indangan from 8 AM, if your event ends after 1:30 AM (you pack the items)</span></li>
-        <li><b>₱25/km</b><span>Venues outside Roxas–Lanang–Indangan, each way</span></li>
-      </ul>
-      </div>
-      <span class="gm-hint">Tap to read more <i>⌄</i></span>
+  <div class="wrap"><div class="sv-pr"><div class="sd-k" style="margin-bottom:8px">Prices &amp; what’s included</div><table class="sd-tbl sd-tbl-h"><thead><tr><th>Guests</th><th style="text-align:right">Price</th></tr></thead><tbody><tr class="px"><td>10–20 guests · up to 2 tables<small>see what’s included</small></td><td class="n">₱3,000</td></tr><tr class="pxd" hidden><td colspan="2"><ul><li>2 runners in your color</li><li>9 glass vases: 4 with faux calla lilies, 5 with ivory carnations (3 stems each)</li><li>10 cream LED taper candles in glass holders</li><li>9 LED pillar candles</li><li>20 white cloth napkins</li><li>20 printed name cards in holders, with your guests’ names</li><li>Spare batteries and a setup guide card</li></ul></td></tr><tr class="px"><td>20–40 guests · up to 4 tables<small>see what’s included</small></td><td class="n">₱5,500</td></tr><tr class="pxd" hidden><td colspan="2"><ul><li>4 runners in your color (Pearl White, Blush Pink or Sage Green)</li><li>18 glass vases: 8 with faux calla lilies, 10 with ivory carnations (3 stems each)</li><li>20 cream LED taper candles in glass holders</li><li>18 LED pillar candles</li><li>40 white cloth napkins</li><li>40 printed name cards in holders, with your guests’ names</li><li>Spare batteries and a setup guide card</li></ul></td></tr></tbody></table><p class="sd-fine">24-hour rental. Refundable security deposit (₱500, or ₱1,000 for 20–40 guests) and delivery are separate. Tableware is not included.</p><p class="sd-diy">DIY setup with our setup guide card, or add our Fairy Godmother Service: +₱2,000 for 10–20 guests, +₱3,000 for 20–40.</p></div>
+    <div class="sd-sec sd-two">
+      <div class="sd-box"><h3>What’s included</h3><ul><li>Runners in your color (2 / 4)</li><li>Glass vases with faux calla lilies and ivory carnations (9 / 18)</li><li>Cream LED taper candles in glass holders (10 / 20)</li><li>LED pillar candles (9 / 18)</li><li>White cloth napkins, one for every guest (20 / 40)</li><li>Printed name cards in holders, with your guests’ names (20 / 40)</li><li>Spare batteries and a setup guide card</li><li>24-hour rental, starting when you receive the items</li></ul><p class="q">Quantities depend on your guest count.</p></div>
+      <div class="sd-box"><h3>Fairy Godmother Service</h3><ul><li>We set up your table at the venue and pack it all away after: +₱2,000 (10–20 guests), +₱3,000 (20–40 guests)</li><li>Delivery and pickup within Roxas–Lanang–Indangan included</li><li>Late-night pack-down, 11 PM to 1:30 AM: +₱300</li><li>Next-day pickup from 8 AM is free within Roxas–Lanang–Indangan (you pack the items)</li><li>Venues outside Roxas–Lanang–Indangan: ₱25/km each way</li></ul><p class="q">Or set it up yourself with our easy setup guide card.</p></div>
     </div>
-  </div>
-  <div class="cld-cta"><a class="cld-btn" href="book.html?special=calla">Book Calla Lily Dream</a><span class="cld-fine">₱500 refundable security deposit (₱1,000 for 20–40 guests) · tableware not included</span></div>
+    <div class="sd-sec sd-colrow"><span class="sd-k">Runner colors</span><div class="sd-cols"><span><i style="background:#F7F5F0"></i>Pearl White</span><span><i style="background:#EFA9C5"></i>Blush Pink</span><span><i style="background:#8FB29C"></i>Sage Green</span><span><i style="background:#960A14"></i>Ruby Red</span><span><i style="background:#F8DF6E"></i>Buttercup Yellow</span><span><i style="background:#111"></i>Midnight Black</span></div><p class="sd-fine" style="margin:0">For 20–40 guests: Pearl White, Blush Pink or Sage Green.</p></div>
+    <div class="sd-end"><a class="sd-btn" href="book.html?special=calla">Book Calla Lily Dream</a><p>Pick your guest count, date and runner color in a few taps.</p></div></div>
+
 </section>
 </main>
 
@@ -189,13 +217,19 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261204h"></script>
+<script src="site.js?v=20261205a"></script>
 <script>document.querySelectorAll('.gm-more').forEach(function(m){function o(){m.classList.add('open');m.setAttribute('aria-expanded','true');m.closest('.cld-gm').classList.add('is-open');}m.addEventListener('click',o);var h=m.parentNode.querySelector('.gm-hint');if(h)h.addEventListener('click',o);m.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')o();});});</script>
 <script>(function(){var L=[].slice.call(document.querySelectorAll('.cld-grid a')),b=document.getElementById('cldLb');if(!b)return;var im=b.querySelector('img'),i=0,x0=null;function sh(k){i=(k+L.length)%L.length;im.src=L[i].href;}
 L.forEach(function(a,k){a.addEventListener('click',function(e){e.preventDefault();sh(k);b.classList.add('on');document.body.style.overflow='hidden';});});
 function cl(){b.classList.remove('on');document.body.style.overflow='';}b.querySelector('.x').onclick=cl;b.querySelector('.pv').onclick=function(){sh(i-1)};b.querySelector('.nx').onclick=function(){sh(i+1)};
 b.addEventListener('click',function(e){if(e.target===b)cl();});document.addEventListener('keydown',function(e){if(!b.classList.contains('on'))return;if(e.key==='Escape')cl();if(e.key==='ArrowLeft')sh(i-1);if(e.key==='ArrowRight')sh(i+1);});
 b.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});b.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)sh(i+(d<0?1:-1));x0=null;});})();</script>
-<script>document.querySelectorAll('.sv-sl').forEach(function(sl){var d=sl.nextElementSibling.querySelectorAll('i');if(d[0])d[0].className='on';var im=sl.querySelectorAll('img');function fit(){var n=Math.round(sl.scrollLeft/sl.clientWidth),m=im[n];if(m&&m.naturalWidth)sl.style.height=(sl.clientWidth*m.naturalHeight/m.naturalWidth)+'px';}im.forEach(function(m){m.addEventListener('load',fit)});window.addEventListener('resize',fit);fit();sl.addEventListener('scroll',function(){var n=Math.round(sl.scrollLeft/sl.clientWidth);d.forEach(function(x,j){x.className=j===n?'on':''});fit();},{passive:true});d.forEach(function(x,j){x.addEventListener('click',function(){sl.scrollTo({left:j*sl.clientWidth,behavior:'smooth'})})});});</script>
+<script>document.querySelectorAll('.sv-sl').forEach(function(sl){var d=sl.nextElementSibling.querySelectorAll('i');if(d[0])d[0].className='on';
+/* every photo sits in the same frame: portrait fills it, landscape shows in full on a soft blur of itself (no crop, no white bars) */
+sl.querySelectorAll('img').forEach(function(m){var f=document.createElement('span');f.className='sv-f';m.parentNode.insertBefore(f,m);var b=document.createElement('span');b.className='sv-bg';b.style.backgroundImage='url("'+m.getAttribute('src')+'")';f.appendChild(b);f.appendChild(m);});
+function idx(){return Math.round(sl.scrollLeft/sl.clientWidth);}
+sl.addEventListener('scroll',function(){var n=idx();d.forEach(function(x,j){x.className=j===n?'on':''});},{passive:true});
+d.forEach(function(x,j){x.addEventListener('click',function(){sl.scrollTo({left:j*sl.clientWidth,behavior:'smooth'})})});});</script>
+<script>document.querySelectorAll("tr.px").forEach(function(r){r.addEventListener("click",function(){var d=r.nextElementSibling;d.hidden=!d.hidden;r.classList.toggle("on");});});</script>
 </body>
 </html>

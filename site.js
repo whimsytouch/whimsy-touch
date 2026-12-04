@@ -398,6 +398,10 @@ var WT = (function () {
   function niceDate(v) { var p = String(v).split('-'); var mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return p.length === 3 ? mo[+p[1] - 1] + ' ' + (+p[2]) : v; }
   // Dates we're fully booked (no bookings at all on these days)
   var BLOCKED = ['2026-11-27', '2026-11-28'], avBlocked = '';
+  // stock today (before a date is picked): extras that are sold out are not shown at all
+  var STOCK0 = null;
+  setTimeout(function () { try { if (window.WT_SHEETS_URL && document.getElementById('qAla')) fetch(window.WT_SHEETS_URL + '?avail=' + todayStr_()).then(function (r) { return r.json(); }).then(function (j) { if (j && j.items) { STOCK0 = j.items; try { render(); } catch (e) {} } }).catch(function () {}); } catch (e) {} }, 300);
+  function soldOut(k, n) { var f = (AV && AV.items) || STOCK0; return !!(f && typeof f[k] === 'number' && f[k] < n); }
   function checkAvail(v, done) {
     if (BLOCKED.indexOf(v) >= 0) {
       avBlocked = v; AV = null; avDate = '';
@@ -465,7 +469,7 @@ var WT = (function () {
   function opt(label, sub, on, click, disabled) {
     var b = WT.el('button', 'q-opt', label + (sub ? '<small>' + sub + '</small>' : ''));
     b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    if (disabled) { b.disabled = true; } else b.addEventListener('click', click);
+    if (disabled) { b.disabled = true; b.hidden = true; } else b.addEventListener('click', click);   // not available: not shown
     return b;
   }
   function todayStr_() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -503,6 +507,7 @@ var WT = (function () {
       minus.addEventListener('click', function () { s.ala[it.id] = Math.max(0, q - 1); render(); });
       var num = WT.el('b', '', String(q));
       var full = !!avDate && shortList(it.id).some(function (x) { return x[0] === SETS[it.id][0]; });
+      if (!q && (full || soldOut(SETS[it.id][0], SETS[it.id][1]))) return;   // sold out or booked: don't show it
       if (it.max === 1) {   // only one piece: a simple add / remove toggle
         if (full && !q) row.classList.add('q-ala-full');
         var tg = WT.el('button', 'q-ala-tg' + (q ? ' on' : ''), q ? 'Added ✓' : (full ? 'Booked' : 'Add')); tg.type = 'button'; tg.setAttribute('aria-pressed', q ? 'true' : 'false');
@@ -695,6 +700,7 @@ var WT = (function () {
     if (!pinkOk) s.taper = false;
     if (s.up !== 'fb' && !s.cld && !s.pic) s.gm = false;
     function check(label, price, on, ok, why, set, locked) {
+      if (!ok && !on) return;   // not available: not shown
       var l = WT.el('label', 'q-check' + (ok ? '' : ' off'));
       var c = document.createElement('input'); c.type = 'checkbox'; c.checked = on; c.disabled = !ok || !!locked;
       c.addEventListener('change', function () { set(c.checked); render(); });
@@ -1135,6 +1141,13 @@ var WT = (function () {
     var sheetBody = new URLSearchParams(new FormData(form)); sheetBody.set('ref', ref); if (sameDay_()) sheetBody.set('same_day', 'yes'); sheetBody.set('runners', runnersField());
     var mm = null;
     try { mm = buildMessages(ref, new FormData(form)); sheetBody.set('payment_msg', mm.pay); sheetBody.set('confirm_msg', mm.conf); } catch (err) {}
+    try {   // where the items are picked up after the event (shown beside the venue on the sheet)
+      var pwv = (document.querySelector('input[name="pickup_when"]:checked') || {}).value || '';
+      var place = (s.pic && !s.alc && !s.gm && s.picHow !== 'grab') ? 'Deca Cabantian (client brings it back)'
+        : !pickupSame() ? (pickIn.value.trim() || 'Google Maps pin to follow')
+        : /^Same/.test(pwv) ? 'Same venue, after the event' : 'Same venue as delivery';
+      sheetBody.set('pickup_place', place);
+    } catch (err) {}
     var dlx = deliveryLine();
     if (dlx) { var pq0 = pickQ(); sheetBody.set('delivery_fee', String(dlx[1])); sheetBody.set('delivery_info', WT.peso(dlx[1]) + ' · ' + dlx[3] + (DLV.km ? ' · venue ' + DLV.km + ' km from ' + (DLV.from || 'edge') : '') + (DLV.place ? ' · ' + DLV.place : '') + (selfReturn() ? '' : pickupSame() ? ' · pickup same as venue' : ' · pickup: ' + pickIn.value.trim() + (pq0 && pq0.place ? ' (' + pq0.place + ')' : '')) + ' · pickup time: ' + pickupText()); }
     else if (s.pic && !s.alc && !s.gm) { sheetBody.set('delivery_fee', '0'); sheetBody.set('delivery_info', (s.gm ? 'Picnic · Fairy Godmother (within picnic area)' : s.picHow === 'grab' ? 'Picnic · delivery requested (subject to availability, Grab Car rate)' : 'Picnic · pickup at Deca Cabantian') + ' · return: ' + pickupText()); }
@@ -1498,4 +1511,17 @@ var WT = (function () {
   var d = new Date(), today = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   document.querySelectorAll('[data-from][data-new]').forEach(function (el) { if (today >= el.getAttribute('data-from')) el.textContent = el.getAttribute('data-new'); });
   document.querySelectorAll('[data-until]').forEach(function (el) { if (today >= el.getAttribute('data-until')) el.style.display = 'none'; });
+})();
+
+// Phones: the menu links as visible buttons under the logo (no need to find the ☰ menu)
+(function () {
+  try {
+    var nav = document.querySelector('header.nav'); if (!nav || nav.querySelector('.nav-quick')) return;
+    var here = location.pathname.split('/').pop() || 'index.html';
+    var L = [['catalog.html', 'Catalog'], ['christmas.html', 'Christmas'], ['runners.html', 'Runners'], ['moments.html', 'Moments'], ['events.html', 'Events'], ['faq.html', 'FAQs'], ['about.html', 'About'], ['book.html', 'Book a Table']];
+    var q = document.createElement('div'); q.className = 'nav-quick';
+    q.innerHTML = L.map(function (x) { return '<a href="' + x[0] + '"' + (x[0] === here ? ' aria-current="page"' : '') + (x[0] === 'book.html' ? ' class="bk"' : '') + '>' + x[1] + '</a>'; }).join('');
+    nav.appendChild(q);
+    var on = q.querySelector('[aria-current]'); if (on) q.scrollLeft = Math.max(0, on.offsetLeft - 16);
+  } catch (e) {}
 })();

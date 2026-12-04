@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261204h">
+<link rel="stylesheet" href="styles.css?v=20261205a">
 <style>
 /* nav: 5 links + book button */
 .nav-links{align-items:center}
@@ -52,7 +52,7 @@
 .pcn span.d{display:block;font:italic 17px var(--serif);color:var(--muted);margin-top:4px}
 .pcn em{font-style:normal;font:600 22px var(--serif);color:var(--sage-deep);padding-right:14px;white-space:nowrap}
 @media (max-width:640px){.pcn{grid-template-columns:110px 1fr;gap:14px;padding:12px}.pcn img{width:110px;height:120px}.pcn b{font-size:23px}.pcn span.d{font-size:14.5px}.pcn em{grid-column:2;font-size:18px;padding:0}}
-.st4{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+.st4{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;max-width:980px;margin-left:auto;margin-right:auto}
 .st4 a{display:block;text-decoration:none;color:var(--ink)}
 .st4 .ph{display:block;aspect-ratio:4/5;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 10px 26px rgba(46,42,36,.12)}
 .st4 img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
@@ -125,6 +125,10 @@
 .st4 .pr em{color:var(--ink)}
 @media (max-width:860px){.st4 a{padding-bottom:12px}.st4 b{font-size:25px;padding:0 12px;margin-top:10px}.st4 b.long{font-size:21px}.st4 .pr,.st4 small{padding:0 12px}.st4 .pr{font-size:15px}}
 @media (max-width:360px){.st4 b{font-size:22px}.st4 b.long{font-size:18px}}
+/* price and guest count: easy to read */
+.st4 .pr{font:500 21px var(--serif);color:var(--ink);margin-top:6px}.st4 .pr em{font-weight:700;font-size:23px;color:var(--ink)}
+.st4 small{font:600 14px var(--sans);letter-spacing:.06em;color:#4A443B;margin-top:3px}
+@media (max-width:860px){.st4 .pr{font-size:18px}.st4 .pr em{font-size:19.5px}.st4 small{font-size:13px}}
 
 .xmas{display:flex;align-items:center;justify-content:center;gap:6px 16px;flex-wrap:wrap;margin:26px auto 0;max-width:640px;padding:14px 22px;border-radius:16px;background:#6B1F2E;color:#F6EFE4;text-align:center;box-shadow:0 8px 20px rgba(107,31,46,.18)}
 .xmas .xk{font:600 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;background:#F6EFE4;color:#6B1F2E;padding:5px 10px;border-radius:99px}
@@ -174,8 +178,8 @@
       <a href="full-bloom.html"><span class="ph"><img loading="lazy" decoding="async" src="img/ts-fb-1-s.jpg" alt=""></span><b>Full Bloom</b><span class="pr">from <em><span data-from="2026-12-01" data-new="₱2,500">₱2,000</span></em></span><small>10–30 guests</small></a>
       <a href="fairy-dust.html"><span class="ph"><img loading="lazy" decoding="async" src="img/ts-fd-1-s.jpg" alt=""></span><b>Fairy Dust</b><span class="pr">from <em>₱1,200</em></span><small>10–30 guests</small></a>
       <a href="standard.html"><span class="ph"><img loading="lazy" decoding="async" src="img/ts-std-1-s.jpg" alt=""></span><b class="long">Standard Whimsy</b><span class="pr">from <em>₱1,000</em></span><small>10–40 guests</small></a>
+      <a href="picnic.html"><span class="ph"><img loading="lazy" decoding="async" src="img/pic-main-1-s.jpg" alt=""></span><b>Whimsy Picnic</b><span class="pr"><em>₱4,000</em></span><small>up to 10 guests</small></a>
     </div>
-    <a class="pcn" href="picnic.html"><img loading="lazy" decoding="async" src="img/pic-main-1-s.jpg" alt=""><span><span class="k">New · Picnic</span><b>Whimsy Picnic</b><span class="d">A low table, blankets, cushions, flowers and candlelight for up to 10.</span></span><em>₱4,000</em></a>
     <div class="ctr"><a class="pill dark" href="catalog.html">View full catalog</a></div>
   </div>
 </section>
@@ -253,6 +257,6 @@
     <a href="terms.html">Terms &amp; Conditions</a>
   </div>
 </footer>
-<script src="site.js?v=20261204h"></script>
+<script src="site.js?v=20261205a"></script>
 </body>
 </html>

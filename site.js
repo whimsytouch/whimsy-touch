@@ -164,6 +164,7 @@ var WT = (function () {
   var FD = { tiered: [60, 200, 250], glass: [100, 200, 500] }, FB = [700, 1000, 2000];
   // Full Bloom price change: bookings made from Dec 1, 2026 use the new rate (10–15 ₱2,500 · 15–30 stays ₱4,000)
   
+  var GERB = [0, 300, 0, 0];   // gerbera vase swap, 10–15 guests only (stock: 30 gerberas)
   var TAPER = [50, 150, 300, 450], GM = [1000, 1000, 1500], LAYER_PER_RUNNER = 200;
   // layering: ₱200 for every runner in the gathering
   function layerFee(t) { if (s.pic) return PIC.layer; return LAYER_PER_RUNNER * WT.nr(s.runner != null ? RUN[s.runner] : null, t); }
@@ -209,7 +210,7 @@ var WT = (function () {
     var n = {}, add = function (k, q) { if (q) n[k] = (n[k] || 0) + q; };
     var t = c.t, NV = [1, 4, 8, 12][t], NT = [3, 8, 16, 24][t], G = MAXG[t];
     if (c.pic) {   // Whimsy Picnic pieces (the table, mat, blanket and cushions are one set: 1 picnic a day)
-      add('Small glass vases', 6); add('Cream LED taper candles', 5); add('Gold candle holders', 5); add('Jute placemats', 10);
+      add('Small glass vases', 6); add('Cream LED taper candles', 5); add('Gold candle holders', 5); add('Jute placemats', 10); add('White cloth napkins', 10); add('Leaf napkin rings', 10);
       if (c.picFl === 'roses') { add('Ivory roses', 12); add('Eucalyptus stems', 6); } else add('Gerberas', 12);
       if (c.picCloth) add('Satin tablecloth', 1);
       if (c.ala) ALA.forEach(function (it) { var q = (s.ala[it.id] || 0) + (extra === it.id ? 1 : 0); if (q) add(SETS[it.id][0], q * SETS[it.id][1]); });
@@ -222,8 +223,11 @@ var WT = (function () {
       if (c.ala) ALA.forEach(function (it) { var q = (s.ala[it.id] || 0) + (extra === it.id ? 1 : 0); if (q) add(SETS[it.id][0], q * SETS[it.id][1]); });
       return n;
     }
+    if (c.gerb && c.up !== 'fb') { add('Small glass vases', 2 * NV); add('Gerberas', 4 * NV); }   // gerbera swap: each acrylic vase -> 2 small glass vases, 2 gerberas each
+    else {
     add(c.up === 'fb' ? 'Glass vases' : 'Clear acrylic vases', NV);   // Full Bloom uses glass vases
     if (c.up !== 'fb') { add('Ivory roses', 3 * NV); add('Eucalyptus stems', 3 * NV); add('Ivory carnations', 3 * NV); }
+    }
     if (c.up === 'fb') {
       add('Ivory carnations', 3 * NV); add('Eucalyptus stems', 3 * NV);
       add('LED pillar candles', NV); add('LED tea lights', [0, 10, 20, 20][t]); if (!fbFaux()) add(c.mat === 'jute' ? 'Jute placemats' : 'Sheer gold placemats', G);
@@ -235,7 +239,7 @@ var WT = (function () {
     if (c.ala) ALA.forEach(function (it) { var q = (s.ala[it.id] || 0) + (extra === it.id ? 1 : 0); if (q) add(SETS[it.id][0], q * SETS[it.id][1]); });
     return n;
   }
-  function cur() { return { t: s.tier, up: s.up, holder: s.holder, taper: s.taper, mat: s.mat, nap: s.nap, ring: s.ring, ala: true, cld: !!s.cld, pic: !!s.pic, picFl: s.picFl, picCloth: !!s.picCloth }; }
+  function cur() { return { t: s.tier, up: s.up, holder: s.holder, taper: s.taper, gerb: !!s.gerb, mat: s.mat, nap: s.nap, ring: s.ring, ala: true, cld: !!s.cld, pic: !!s.pic, picFl: s.picFl, picCloth: !!s.picCloth }; }
   function needs(extra) { return needFor(cur(), extra); }
   function freeOf(k) { var f = AV && AV.items; return f && typeof f[k] === 'number' ? f[k] : Infinity; }
   function fits(c) { var n = needFor(c); return Object.keys(n).every(function (k) { return n[k] <= freeOf(k); }); }
@@ -294,6 +298,7 @@ var WT = (function () {
     var t = s.tier, v = tsPrice();
     if (!s.cld && s.layer && s.runner != null) v += layerFee(t);
     if (!s.cld && !s.pic && s.taper) v += TAPER[t];
+    if (!s.cld && !s.pic && s.up !== 'fb' && s.gerb) v += GERB[t];
     if (s.pic) v += (s.picTable ? PIC.table : 0) + (s.picCloth ? PIC.cloth : 0);
     v += (s.ala.cakestand || 0) * 100;
     return v;
@@ -429,7 +434,9 @@ var WT = (function () {
   // Calla Lily Dream: a special setup (own price, 2 runners, 10–20 guests). Book page opens with it picked from calla-lily-dream.html.
   var CLD = { price: 3000, deposit: 500, runners: 2, colors: ['Pearl White', 'Blush Pink', 'Sage Green', 'Ruby Red', 'Buttercup Yellow', 'Midnight Black'], img: 'img/cld-main.jpg',
     big: { price: 5500, deposit: 1000, runners: 4, colors: ['Pearl White', 'Blush Pink', 'Sage Green'] } };   // 20–40 guests: only colors with 4 runners
-  function gmPrice(t) { return s.pic ? PIC.gm : s.cld ? (t === 3 ? 2500 : 1500) : GM[t]; }   // Fairy Godmother: from ₱1,000, by guest count
+  // Fairy Godmother by guest count (change these when the rates change)
+  var GM_RATE = { fb: [1500, 1500, 2000], cld: { 2: 2000, 3: 3000 } };
+  function gmPrice(t) { return s.pic ? PIC.gm : s.cld ? GM_RATE.cld[t === 3 ? 3 : 2] : GM_RATE.fb[t]; }
   function cldX(k) { return s.tier === 3 ? CLD.big[k] : CLD[k]; }
   if (/[?&]special=calla\b/.test(location.search)) { s.cld = true; s.tier = 2; }
   // Whimsy Picnic: up to 10 guests, 1 runner, one picnic a day, pickup at Deca Cabantian (delivery on request, subject to availability; Fairy Godmother within the picnic area)
@@ -450,7 +457,7 @@ var WT = (function () {
   }
   function fbFaux() { return SPECIAL_LINK && !!avDate && avDate === FB_FAUX.date; }
   // Full Bloom goes up on bookings made from Dec 1, 2026 (₱2,500 for 10–15; 15–30 stays ₱4,000)
-  var FB_NEW = { from: '2026-12-01', price: [700, 1500, 2000] };
+  var FB_NEW = { from: '2026-12-01', price: [700, 1500, 2500] };
   function fbList() { return todayStr_() >= FB_NEW.from ? FB_NEW.price : FB; }
   function fbPrice(t) { return fbFaux() ? FB_FAUX.price[t] : fbList()[t]; }
   function fbOpen() { return !avDate || fbFaux() || !FB_CLOSED.some(function (r) { return avDate >= r[0] && avDate <= r[1]; }); }
@@ -703,6 +710,14 @@ var WT = (function () {
     }
     if (!s.cld && !s.pic) check('🌸 Swap to pink LED taper candles <small style="display:block;font-style:italic;opacity:.75">instead of cream, same number of candles</small>', TAPER[t], s.taper, pinkOk, pinkForced ? 'Our cream candles are fully booked on ' + niceDate(avDate) + ', so your table comes with pink LED taper candles.' : 'Pink candles are fully booked on ' + niceDate(avDate) + '.', function (v) { s.taper = v; }, pinkForced);
     try { if (!s.cld && !s.pic && eb.lastChild) eb.lastChild.classList.add('q-swap'); } catch (e) {}
+    if (!s.cld && !s.pic && !s.alc && (s.up === 'none' || s.up === 'fd')) {
+      var gerbStockOk = !stockOn || (freeOf('Gerberas') >= 16 && freeOf('Small glass vases') >= 8);
+      var gerbOk = t === 1 && gerbStockOk;
+      if (!gerbOk) s.gerb = false;
+      check('🌼 Swap to gerbera vases <small style="display:block;font-style:italic;opacity:.75">each acrylic vase becomes 2 small glass vases with 2 faux gerberas each</small>', GERB[1], s.gerb, gerbOk,
+        t !== 1 ? 'Available for 10–15 guests only.' : 'Gerberas are fully booked on ' + niceDate(avDate) + '.', function (v) { s.gerb = v; });
+      try { eb.lastChild.classList.add('q-swap'); } catch (e) {}
+    } else s.gerb = false;
     var xw = $('qXday');
     if (xw) {
       if (s.alc || !avDate) { xw.innerHTML = ''; xw._d = ''; }
@@ -757,10 +772,10 @@ var WT = (function () {
     var holderTxt = NT + ' ' + (s.holder === 'tiered' ? 'tiered gold' : 'glass') + ' candle holders with ' + ribTxt;
     var incG = [
       NR + (NR > 1 ? ' runners' : ' runner') + (R ? ' in ' + runnerName : ''),
-      NV + (s.up === 'fb' ? (NV > 1 ? ' glass vases' : ' glass vase') : (NV > 1 ? ' clear acrylic vases' : ' clear acrylic vase')) + (s.up === 'fb' ? '' : ' with faux flowers (3 ivory roses, 3 eucalyptus, 3 ivory carnations each)')
+      s.gerb && s.up !== 'fb' ? (2 * NV) + ' small glass vases with faux gerberas (2 each)' : NV + (s.up === 'fb' ? (NV > 1 ? ' glass vases' : ' glass vase') : (NV > 1 ? ' clear acrylic vases' : ' clear acrylic vase')) + (s.up === 'fb' ? '' : ' with faux flowers (3 ivory roses, 3 eucalyptus, 3 ivory carnations each)')
     ];
     if (s.up === 'fb') incG.push(
-      NV + (NV > 1 ? ' faux flower arrangements, one at every vase' : ' faux flower arrangement') + ' (3 ' + (fbFlowers(t) ? Object.keys(fbFlowers(t)).join(' + ').toLowerCase() : 'colored') + ' flowers to match your runner, 3 ivory carnations and 3 eucalyptus each)',
+      NV + (NV > 1 ? ' faux flower arrangements, one at every vase' : ' faux flower arrangement') + ' (3 ' + (fbFlowers(t) ? Object.keys(fbFlowers(t)).join(' + ').toLowerCase() : 'colored') + (fbFlowers(t) && Object.keys(fbFlowers(t)).join() === 'Black' ? ' roses' : ' peonies') + ' to match your runner, 3 ivory carnations and 3 eucalyptus each)',
       NV + (NV > 1 ? ' LED pillar candles, one at every vase' : ' LED pillar candle'), [0, 10, 20, 20][t] + ' LED tea lights');
     incG.push(NT + ' ' + (s.taper ? 'pink' : 'cream') + ' LED taper candles');
     incG.push(s.up === 'none' ? NT + ' gold candle holders' : holderTxt);
@@ -769,7 +784,7 @@ var WT = (function () {
     incG.push('24-hour rental, starting when you receive the items');
     if (s.pic) {
       incG = ['Low wooden picnic table', 'Waterproof picnic mat with a soft picnic blanket on top', '10 brown seat cushions', R ? (R2 ? 'Layered runners: ' + R.name + ' + ' + R2.name : '1 runner in ' + runnerName) : '1 runner',
-        '6 small glass vases with ' + (s.picFl === 'roses' ? 'ivory roses (2 roses and 1 eucalyptus each)' : 'gerberas (2 each)'), '5 LED taper candles in short gold holders', '10 jute placemats',
+        '6 small glass vases with ' + (s.picFl === 'roses' ? 'ivory roses (2 roses and 1 eucalyptus each)' : 'gerberas (2 each)'), '5 LED taper candles in short gold holders', '10 jute placemats', '10 white cloth napkins with leaf rings',
         '24-hour rental, starting when you ' + (!s.gm && s.picHow !== 'grab' ? 'pick it up' : 'receive the items')];
       lines.push(['Whimsy Picnic (up to 10 guests)', PIC.price, incG, 'Food, paper plates and tableware (glasses and cutlery) not included']);
     } else if (s.cld) {
@@ -783,6 +798,7 @@ var WT = (function () {
     if (s.up === 'fb') lines.push([fbFaux() ? 'Full Bloom special (colored faux flowers, no placemats or name cards)' : 'Full Bloom', fbPrice(t), incG, 'Tableware (plates, glasses and cutlery) not included']);
     if (s.layer && R) lines.push([R2 ? 'Layering: ' + R2.name : 'Layering: second color to choose', layerFee(t)]);
     if (s.taper) lines.push(['Pink LED taper candles', TAPER[t]]);
+    if (s.gerb) lines.push(['Gerbera vases (swap)', GERB[t]]);
     if (s.pic && s.picTable) lines.push(['Extra wooden table (90 × 60 cm)', PIC.table]);
     if (s.pic && s.picCloth) lines.push(['White satin tablecloth', PIC.cloth]);
     if (s.gm) lines.push(['Setup: Fairy Godmother Service', gmPrice(t)]);
@@ -854,6 +870,7 @@ var WT = (function () {
     ml.push(first);
     if (R2) ml.push('Layered runner: ' + P(layerFee(t)));
     if (s.taper) ml.push('Pink LED taper candles (swap): ' + P(TAPER[t]));
+    if (s.gerb) ml.push('Gerbera vases (swap): ' + P(GERB[t]));
     if (s.pic && s.picTable) ml.push('Extra wooden table (90 × 60 cm): ' + P(PIC.table));
     if (s.pic && s.picCloth) ml.push('White satin tablecloth: ' + P(PIC.cloth));
     if (s.gm) ml.push('Fairy Godmother Service (setup & pack-down): ' + P(gmPrice(t)));

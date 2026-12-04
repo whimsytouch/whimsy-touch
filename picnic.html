@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261204c">
+<link rel="stylesheet" href="styles.css?v=20261204h">
 <style>
 .sv{text-align:center;padding:6px 0 10px}
 .sv-back{display:inline-block;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin:4px 0 18px}
@@ -176,7 +176,7 @@
 </style>
 <section class="cld">
   <div class="wrap"><div class="sv"><a class="sv-back" href="catalog.html">← Catalog</a><div class="sv-k">New · Picnic</div><h1 class="sv-n">Whimsy Picnic</h1><div class="sv-p">₱4,000 <span>· up to 10 guests</span></div><div class="sv-p2">Pickup only · delivery subject to availability</div><div class="sv-sl"><img src="img/pic-main-1.jpg" alt="" loading="eager"><img src="img/pic-main-6.jpg" alt="" loading="eager"><img src="img/pic-brown-2.jpg" alt="" loading="eager"><img src="img/pic-yellow-2.jpg" alt="" loading="eager"><img src="img/pic-main-2.jpg" alt="" loading="eager"><img src="img/pic-main-3.jpg" alt="" loading="eager"><img src="img/pic-main-4.jpg" alt="" loading="eager"><img src="img/pic-main-5.jpg" alt="" loading="eager"><img src="img/pic-main-7.jpg" alt="" loading="eager"><img src="img/pic-main-8.jpg" alt="" loading="eager"><img src="img/pic-brown-1.jpg" alt="" loading="eager"><img src="img/pic-brown-3.jpg" alt="" loading="eager"><img src="img/pic-brown-5.jpg" alt="" loading="eager"><img src="img/pic-brown-6.jpg" alt="" loading="eager"><img src="img/pic-brown-7.jpg" alt="" loading="eager"><img src="img/pic-brown-8.jpg" alt="" loading="eager"><img src="img/pic-brown-4.jpg" alt="" loading="eager"><img src="img/pic-yellow-1.jpg" alt="" loading="eager"><img src="img/pic-yellow-3.jpg" alt="" loading="eager"><img src="img/pic-yellow-4.jpg" alt="" loading="eager"><img src="img/pic-table.jpg" alt="" loading="eager"></div><div class="sv-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="sv-lead">A low table, soft blankets, cushions, flowers and candlelight on the grass.</p><a class="sv-btn" href="book.html?style=picnic">Book a Picnic</a></div></div>
-  <div class="cld-lb" id="cldLb"><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><img alt=""><button class="nx" aria-label="Next">›</button></div>
+  <div class="cld-lb" id="cldLb"><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><img loading="lazy" decoding="async" alt=""><button class="nx" aria-label="Next">›</button></div>
   <div class="cld-body">
     <p class="intro">Everything for a pretty picnic for up to 10, ready to take to the park, the beach or your own garden. A low wooden table, a waterproof mat with a soft blanket on top, cushions for everyone, and flowers and candlelight down the middle.</p>
     <div class="cld-orn">a touch of whimsy</div>
@@ -191,6 +191,7 @@
         <li><em>06</em>Small glass vases with your choice of flowers</li>
         <li><em>05</em>LED taper candles in short gold holders</li>
         <li><em>10</em>Jute placemats</li>
+        <li><em>10</em>White cloth napkins with leaf rings</li>
         <li style="font-style:italic;color:var(--muted);font-size:16px">The paper plates and food in the photos are not included.</li>
       </ul>
     </details>
@@ -203,7 +204,7 @@
       <small>Same price for both.</small>
     </div>
     <div class="pic-two">
-      <img src="img/pic-layered.jpg" alt="Two layers: a waterproof picnic mat underneath and a soft picnic blanket on top, with brown seat cushions">
+      <img loading="lazy" decoding="async" src="img/pic-layered.jpg" alt="Two layers: a waterproof picnic mat underneath and a soft picnic blanket on top, with brown seat cushions">
       <div><span class="k">Made for the grass</span><b>Two layers, dry &amp; comfy</b><p>A <strong>waterproof picnic mat</strong> goes down first to keep you dry, with a <strong>soft picnic blanket</strong> on top and <strong>10 brown cushions</strong> to sit on.</p></div>
     </div>
     <div class="pic-add">
@@ -250,7 +251,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261204c"></script>
+<script src="site.js?v=20261204h"></script>
 <script>document.querySelectorAll('.gm-more').forEach(function(m){function o(){m.classList.add('open');m.setAttribute('aria-expanded','true');m.closest('.cld-gm').classList.add('is-open');}m.addEventListener('click',o);var h=m.parentNode.querySelector('.gm-hint');if(h)h.addEventListener('click',o);m.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')o();});});</script>
 <script>(function(){var L=[].slice.call(document.querySelectorAll('.cld-grid a')),b=document.getElementById('cldLb');if(!b)return;var im=b.querySelector('img'),i=0,x0=null;function sh(k){i=(k+L.length)%L.length;im.src=L[i].href;}
 L.forEach(function(a,k){a.addEventListener('click',function(e){e.preventDefault();sh(k);b.classList.add('on');document.body.style.overflow='hidden';});});

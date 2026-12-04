@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261204c">
+<link rel="stylesheet" href="styles.css?v=20261204h">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -177,17 +177,17 @@
   </div>
 </footer>
 <script src="runners-data.js?v=20261116m"></script>
-<script src="site.js?v=20261204c"></script>
+<script src="site.js?v=20261204h"></script>
 <div class="xm-lb" id="xmLb"><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><img alt=""><button class="nx" aria-label="Next">›</button><div class="c"></div></div>
 <script>
 (function () {
   var D = {
     white: { name: 'White Christmas', n: 5, guests: ['8–10 guests'], price: [2500], runner: 'Pearl White', set: 'Christmas set: White Christmas',
-      inc: ['1 Pearl White cheesecloth runner', '1 snow garland (6 ft) with white berries and snow pinecones already attached', '8 glass candle holders', '8 cream LED taper candles', '10 LED tea lights', '10 sheer gold placemats'],
-      need: { 'Glass candle holders': 8, 'Cream LED taper candles': 8, 'LED tea lights': 10, 'Sheer gold placemats': 10 } },
+      inc: ['1 Pearl White cheesecloth runner', '1 snow garland (6 ft) with white berries and snow pinecones already attached', '8 glass candle holders', '8 cream LED taper candles', '10 LED tea lights', '10 sheer gold placemats', '10 white cloth napkins'],
+      need: { 'Glass candle holders': 8, 'Cream LED taper candles': 8, 'LED tea lights': 10, 'Sheer gold placemats': 10, 'White cloth napkins': 10 } },
     ember: { name: 'Ember', n: 5, guests: ['8–10 guests', '16–20 guests'], price: [2500, 4500], runner: 'Cherry Red', set: 'Christmas set: Ember',
-      inc: ['1 Cherry Red cheesecloth runner', '1 green garland (6 ft) with red berries and pinecones already attached', '8 tiered gold candle holders with velvet ribbon', '8 red LED taper candles', '10 LED tea lights', '10 sheer gold placemats'],
-      need: { 'Tiered gold candle holders': 8, 'Red LED taper candles': 8, 'LED tea lights': 10, 'Sheer gold placemats': 10 } },
+      inc: ['1 Cherry Red cheesecloth runner', '1 green garland (6 ft) with red berries and pinecones already attached', '8 tiered gold candle holders with velvet ribbon', '8 red LED taper candles', '10 LED tea lights', '10 sheer gold placemats', '10 white cloth napkins'],
+      need: { 'Tiered gold candle holders': 8, 'Red LED taper candles': 8, 'LED tea lights': 10, 'Sheer gold placemats': 10, 'White cloth napkins': 10 } },
     willow: { name: 'Willow', n: 6, guests: ['10–15 guests'], price: [3000], runner: '', set: 'Christmas set: Willow',
       inc: ['1 willow garland (2.7 m) with pinecones and holly berries already attached', '15 red LED taper candles', '15 tiered gold candle holders with velvet ribbon', '15 LED tea lights', '15 jute placemats', '15 white cloth napkins'],
       need: { 'Tiered gold candle holders': 15, 'Red LED taper candles': 15, 'LED tea lights': 15, 'Jute placemats': 15, 'White cloth napkins': 15 } }
@@ -205,7 +205,7 @@
   Object.keys(D).forEach(function (k) {
     var d = D[k];
     var t = document.createElement('a'); t.className = 'xm-tile'; t.href = '#' + k;
-    t.innerHTML = '<span class="xm-ti"><img src="img/xm-' + k + '-1-s.jpg" alt="' + d.name + ' Christmas table"></span><span class="xm-tn">' + d.name + '</span><span class="xm-tp">' + (d.price[1] ? 'from ' : '') + P(d.price[0]) + '</span><span class="xm-tg">' + (d.price[1] ? '8–20 guests' : d.guests[0]) + '</span>';
+    t.innerHTML = '<span class="xm-ti"><img loading="lazy" decoding="async" src="img/xm-' + k + '-1-s.jpg" alt="' + d.name + ' Christmas table"></span><span class="xm-tn">' + d.name + '</span><span class="xm-tp">' + (d.price[1] ? 'from ' : '') + P(d.price[0]) + '</span><span class="xm-tg">' + (d.price[1] ? '8–20 guests' : d.guests[0]) + '</span>';
     tiles.appendChild(t);
     var sl = '', dots = '';
     for (var i = 1; i <= d.n; i++) { sl += '<img src="img/xm-' + k + '-' + i + '.jpg" alt="" loading="lazy">'; dots += '<i></i>'; }

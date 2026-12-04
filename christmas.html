@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261125a">
+<link rel="stylesheet" href="styles.css?v=20261204c">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -127,7 +127,7 @@
   <div class="wrap">
     <h2 class="script-title" style="text-align:center">Book your Christmas table</h2>
     <form class="xm-form" id="xmForm" novalidate>
-      <h3>1 · Your design</h3>
+      <h3 id="xmH1">1 · Your design</h3>
       <div class="xm-opts" id="xmDesign"></div>
       <div id="xmSetsBox" hidden><h3>Ember size</h3><div class="xm-opts two" id="xmSets"></div></div>
       <h3>2 · Your event date</h3>
@@ -177,7 +177,7 @@
   </div>
 </footer>
 <script src="runners-data.js?v=20261116m"></script>
-<script src="site.js?v=20261125a"></script>
+<script src="site.js?v=20261204c"></script>
 <div class="xm-lb" id="xmLb"><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><img alt=""><button class="nx" aria-label="Next">›</button><div class="c"></div></div>
 <script>
 (function () {
@@ -228,7 +228,7 @@
     if (k) { s.k = k; s.sets = 1; try { render(); } catch (e) {} window.scrollTo(0, 0); }
   }
   window.addEventListener('hashchange', show);
-  grid.querySelectorAll('[data-pick]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); s.k = a.getAttribute('data-pick'); s.sets = 1; render(); $('xmBook').scrollIntoView({ behavior: 'smooth' }); }); });
+  grid.querySelectorAll('[data-pick]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); s.k = a.getAttribute('data-pick'); s.sets = 1; s.lock = true; render(); $('xmBook').scrollIntoView({ behavior: 'smooth' }); }); });
   grid.querySelectorAll('.xm-back').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); history.pushState('', '', location.pathname); show(); }); });
   setTimeout(show, 0);
 
@@ -272,7 +272,15 @@
   function price() { if (!s.k) return 0; var d = D[s.k]; return d.price[s.sets - 1] + (s.gm ? GM[s.sets - 1] : 0); }
   function render() {
     var box = $('xmDesign'); box.innerHTML = '';
-    Object.keys(D).forEach(function (k) {
+    if (s.lock && s.k) {
+      var w0 = why(s.k, 1), d0 = D[s.k];
+      box.style.gridTemplateColumns = '1fr';
+      var sum = document.createElement('div'); sum.className = 'xm-o'; sum.setAttribute('aria-pressed', 'true'); sum.style.display = 'flex'; sum.style.justifyContent = 'space-between'; sum.style.alignItems = 'center'; sum.style.cursor = 'default';
+      sum.innerHTML = '<span>' + d0.name + '<small>' + (w0 ? 'booked on ' + nice(s.date) : P(d0.price[0]) + ' · ' + d0.guests[0]) + '</small></span><a href="#" style="color:#E7E1D2;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase">Change</a>';
+      sum.querySelector('a').addEventListener('click', function (e) { e.preventDefault(); s.lock = false; render(); });
+      box.appendChild(sum);
+    } else box.style.gridTemplateColumns = '';
+    if (!(s.lock && s.k)) Object.keys(D).forEach(function (k) {
       var w = why(k, 1);
       box.appendChild(opt(D[k].name, w ? 'booked on ' + nice(s.date) : P(D[k].price[0]) + ' · ' + D[k].guests[0], s.k === k, function () { s.k = k; s.sets = 1; render(); }, !!w && s.k !== k));
     });

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Table — The Whimsy Touch</title>
+<meta name="description" content="Borrow the table of your dreams. Runners, LED candlelight and faux florals for gatherings of 10 to 40 guests in Davao City.">
+<meta property="og:title" content="The Whimsy Touch">
+<meta property="og:description" content="The table of your dreams, borrowed, not bought. Table décor rentals in Davao City.">
+<meta property="og:image" content="img/ts-std-1.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261204c">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+
+<header class="nav">
+  <div class="wrap">
+    <a class="nav-brand" href="index.html" aria-label="Whimsy Touch home"><img class="nav-logo" src="img/logo-script.webp" alt="Whimsy Touch" width="700" height="187"></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="nav-links" id="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="gatherings.html">Tablescapes</a></li>
+      <li><a href="runners.html">Runners</a></li>
+      <li><a href="upgrades.html">Upgrades</a></li>
+      <li class="nav-book"><a href="book.html" aria-current="page">Book a Table</a></li>
+      <li><a href="moments.html">Moments</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="faq.html">FAQs</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+<style>
+.st-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.st-opt{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;border:1.5px solid rgba(94,87,77,.2);background:var(--card);cursor:pointer;text-align:left;padding:0;font:inherit;color:var(--ink)}
+.st-opt img{aspect-ratio:1/1;width:100%;object-fit:cover}
+.st-opt span{padding:9px 10px 10px;font:400 15px var(--serif);line-height:1.2}.st-opt small{display:block;font:400 12.5px var(--sans);color:var(--muted);margin-top:2px}
+.st-opt[aria-pressed="true"]{border-color:var(--sage-deep);box-shadow:0 0 0 2px var(--sage-deep)}
+.st-opt[aria-pressed="true"] span{background:var(--sage-deep);color:#fff}.st-opt[aria-pressed="true"] small{color:#E7E3D6}
+.chipc{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 8px;border-radius:999px;border:1px solid rgba(94,87,77,.25);background:var(--card);font:400 14px var(--sans);color:var(--ink)}
+.chipc i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.chipc[aria-pressed="true"]{background:var(--sage-deep);color:#fff;border-color:var(--sage-deep)}.chipc.off{opacity:.35;text-decoration:line-through}
+@media (max-width:640px){.st-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="quote" id="quote">
+  <div class="wrap">
+    <div class="eyebrow"><img src="img/icon-treehouse.webp" alt="">Build Your Table</div>
+    <h2 class="script-title">Book your table</h2>
+    <p class="lead">Pick your options below. Your total updates as you go.</p>
+    <div class="q-grid">
+      <div class="q-steps">
+        <fieldset class="q-step"><legend><span>1</span>Tablescape style</legend><div class="st-row"><button type="button" class="st-opt" aria-pressed="false"><img src="img/ts-std-1.jpg" alt=""><span>Standard Whimsy<small>from ₱1,000</small></span></button><button type="button" class="st-opt" aria-pressed="false"><img src="img/ts-fd-1.jpg" alt=""><span>Fairy Dust<small>from ₱1,150</small></span></button><button type="button" class="st-opt" aria-pressed="true"><img src="img/ts-fb-1.jpg" alt=""><span>Full Bloom<small>from ₱2,200</small></span></button><button type="button" class="st-opt" aria-pressed="false"><img src="img/cld-main.jpg" alt=""><span>Calla Lily Dream<small>₱3,000 · special</small></span></button></div></fieldset>
+        <fieldset class="q-step"><legend><span>2</span>Guest count</legend><div class="q-opts"><button type="button" class="q-opt" aria-pressed="true">10–15 guests<small>₱2,200 · 1 table</small></button><button type="button" class="q-opt" aria-pressed="false">15–30 guests<small>₱4,000 · up to 3 tables</small></button><button type="button" class="q-opt" aria-pressed="false" disabled>30–40 guests<small>not for Full Bloom</small></button></div></fieldset>
+        <fieldset class="q-step"><legend><span>3</span>Event date</legend><div class="q-avail"><label>Your event date<input type="date" value="2026-11-28"></label><p class="q-note">Great, Full Bloom is available on Nov 28.</p></div></fieldset>
+        <fieldset class="q-step"><legend><span>4</span>Runner color</legend><div class="q-opts" style="gap:8px"><span class="chipc" aria-pressed="true"><i style="background:#F7F5F0"></i>Pearl White</span><span class="chipc" aria-pressed="false"><i style="background:#EFA9C5"></i>Blush Pink</span><span class="chipc" aria-pressed="false"><i style="background:#8FB29C"></i>Sage Green</span><span class="chipc" aria-pressed="false"><i style="background:#960A14"></i>Ruby Red</span><span class="chipc" aria-pressed="false"><i style="background:#F8DF6E"></i>Buttercup Yellow</span><span class="chipc" aria-pressed="false"><i style="background:#8DB7DA"></i>Aquamarine Blue</span><span class="chipc" aria-pressed="false"><i style="background:#F6A650"></i>Tangerine Orange</span><span class="chipc off" aria-pressed="false"><i style="background:#111111"></i>Midnight Black</span></div><p class="q-note">Crossed-out colors are booked that day. Your flowers are matched to your runner.</p></fieldset>
+        <fieldset class="q-step"><legend><span>5</span>Your style choices</legend><div class="q-subrow"><span class="q-sublabel" style="width:100%">Candle holder</span><button type="button" class="q-opt" aria-pressed="true">Tiered gold<small></small></button><button type="button" class="q-opt" aria-pressed="false">Glass<small></small></button></div><div class="q-subrow" style="margin-top:10px"><span class="q-sublabel" style="width:100%">Napkin</span><button type="button" class="q-opt" aria-pressed="true">White<small>leaf ring</small></button><button type="button" class="q-opt" aria-pressed="false">Red satin<small>gold ring</small></button></div></fieldset>
+        <fieldset class="q-step"><legend><span>6</span>Setup</legend><div class="q-opts"><button type="button" class="q-opt" aria-pressed="true">I’ll set it up<small>included · with our setup guide card</small></button><button type="button" class="q-opt" aria-pressed="false">Fairy Godmother Service<small>we set up &amp; pack down · +₱1,500</small></button></div></fieldset>
+      </div>
+      <aside class="q-summary">
+        <div class="q-photo"><img src="img/ts-fb-1.jpg" alt="Full Bloom"></div>
+        <div><h3>Your table</h3>
+        <ul><li class="has-inc"><span>Full Bloom · 10–15 guests<ul class="q-inc"><li>1 runner in Pearl White</li><li>4 glass vases of white flowers, ivory roses &amp; eucalyptus</li><li>4 LED pillar candles</li><li>8 cream LED taper candles in tiered gold holders</li><li>Placemats, white napkins and name cards for 15</li></ul></span><span>₱2,200</span></li>
+        <li><span>Security deposit<em class="q-inc-note">Refundable</em></span><span>+₱500</span></li></ul>
+        <div class="q-total"><span>Total</span><strong>₱2,700</strong></div>
+        <p class="q-fine">Includes the refundable security deposit.</p></div>
+        <div class="q-actions"><button type="button" class="btn">Book this table</button></div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="brand">Whimsy Touch</span>
+    <span>Davao City, Philippines</span>
+    <span>Prices in Philippine Pesos for a 24-hour rental, exclusive of security deposit &amp; delivery fee</span>
+    <a href="namecards.html" class="ft-nc">Send your guest names</a>
+    <a href="terms.html">Terms &amp; Conditions</a>
+  </div>
+</footer>
+
+
+
+</body>
+</html>

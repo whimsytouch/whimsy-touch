@@ -437,7 +437,7 @@ var WT = (function () {
   var SPECIAL_LINK = /[?&]special=bloom\b/.test(location.search);
   // Calla Lily Dream: a special setup (own price, 2 runners, 10–20 guests). Book page opens with it picked from calla-lily-dream.html.
   var CLD = { price: 3000, deposit: 500, runners: 2, colors: ['Pearl White', 'Blush Pink', 'Sage Green', 'Ruby Red', 'Buttercup Yellow', 'Midnight Black'], img: 'img/cld-main.jpg',
-    big: { price: 5500, deposit: 1000, runners: 4, colors: ['Pearl White', 'Blush Pink', 'Sage Green'] } };   // 20–40 guests: only colors with 4 runners
+    big: { price: 6000, deposit: 1000, runners: 4, colors: ['Pearl White', 'Blush Pink', 'Sage Green'] } };   // 20–40 guests: only colors with 4 runners
   // Fairy Godmother by guest count (change these when the rates change)
   var GM_RATE = { fb: [1500, 1500, 2000], cld: { 2: 2000, 3: 3000 } };
   function gmPrice(t) { return s.pic ? PIC.gm : s.cld ? GM_RATE.cld[t === 3 ? 3 : 2] : GM_RATE.fb[t]; }

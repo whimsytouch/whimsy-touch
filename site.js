@@ -397,7 +397,7 @@ var WT = (function () {
   function isBooked(r, n) { return !!(AV && AV['b' + n] && AV['b' + n].indexOf(r.name) >= 0); }
   function niceDate(v) { var p = String(v).split('-'); var mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return p.length === 3 ? mo[+p[1] - 1] + ' ' + (+p[2]) : v; }
   // Dates we're fully booked (no bookings at all on these days)
-  var BLOCKED = ['2026-11-27', '2026-11-28'], avBlocked = '';
+  var BLOCKED = ['2026-11-27', '2026-11-28', '2026-12-06', '2026-12-07'], avBlocked = '';
   // stock today (before a date is picked): extras that are sold out are not shown at all
   var STOCK0 = null;
   setTimeout(function () { try { if (window.WT_SHEETS_URL && document.getElementById('qAla')) fetch(window.WT_SHEETS_URL + '?avail=' + todayStr_()).then(function (r) { return r.json(); }).then(function (j) { if (j && j.items) { STOCK0 = j.items; try { render(); } catch (e) {} } }).catch(function () {}); } catch (e) {} }, 300);

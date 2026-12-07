@@ -169,8 +169,8 @@ var WT = (function () {
   // layering: ₱200 for every runner in the gathering
   function layerFee(t) { if (s.pic) return PIC.layer; return LAYER_PER_RUNNER * WT.nr(s.runner != null ? RUN[s.runner] : null, t); }
   var ALA = [
-    { id: 'cakestand', name: 'Gold cake stand', set: '25 cm wide × 20 cm tall', price: 100, max: 1 },
-    { id: 'napbow', name: 'Pink bow disposable napkins', set: 'pack of 10', price: 30 },
+    { id: 'cakestand', name: 'Gold cake stand', set: '25 cm wide × 20 cm tall', price: 100, max: 1, img: 'img/cake-stand.jpg' },
+    { id: 'napbow', name: 'Pink bow disposable napkins', set: 'pack of 10', price: 30, img: 'img/napkin-pink-bow.jpg' },
     { id: 'napflo', name: 'Floral disposable napkins', set: 'pack of 10', price: 30 }
   ], ALA_DEP = 200;
   // how many single pieces each à la carte set uses, for the stock check per date
@@ -474,7 +474,24 @@ var WT = (function () {
   }
   function todayStr_() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function sameDay_() { var di = document.getElementById('qDate'); return !s.alc && !!di && di.value === todayStr_(); }
+  // a small round photo of the chosen runner that stays on the side of the screen, so they can see it without scrolling
+  function updBubble() {
+    var b = document.getElementById('qBubble');
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'qBubble'; b.className = 'q-bubble'; b.setAttribute('aria-label', 'Your runner'); document.body.appendChild(b);
+      b.addEventListener('click', function () { b.classList.toggle('big'); }); }
+    var R1 = s.runner != null && !s.alc ? RUN[s.runner] : null, R2b = s.runner2 != null && s.layer ? RUN[s.runner2] : null;
+    var form = document.getElementById('quote'), fr = form ? form.getBoundingClientRect() : null;
+    var onForm = !!(fr && fr.top < innerHeight - 120 && fr.bottom > 160);
+    var ph = document.getElementById('qPhoto'), pr = ph ? ph.getBoundingClientRect() : null, photoSeen = !!(pr && pr.top < innerHeight && pr.bottom > 0 && pr.height > 50);
+    var show = !!(R1 && R1.img && onForm && !photoSeen);
+    b.hidden = !show; if (!show) return;
+    var key = R1.name + '|' + (R2b ? R2b.name : '');
+    if (b._k !== key) { b._k = key;
+      b.innerHTML = '<span class="q-bub-ph"><img src="' + R1.img + '" alt="">' + (R2b && R2b.img ? '<img class="l2" src="' + R2b.img + '" alt="">' : '') + '</span><span class="q-bub-t">' + R1.name + (R2b ? ' + ' + R2b.name : '') + '</span>'; }
+  }
+  addEventListener('scroll', function () { try { updBubble(); } catch (e) {} }, { passive: true });
   function render() {
+    setTimeout(function () { try { updBubble(); } catch (e) {} }, 0);
     try { var sn = document.getElementById('qSameNote'); if (sn) sn.hidden = !(avDate && avDate === todayStr_()); } catch (e) {}
     if (!fbOpen() && s.up === 'fb') s.up = 'none';
     if (GM_PAUSED) s.gm = false;
@@ -501,7 +518,7 @@ var WT = (function () {
     var ab = $('qAla'); ab.innerHTML = '';
     ALA.forEach(function (it) {
       var q = s.ala[it.id] || 0;
-      var row = WT.el('div', 'q-ala-row' + (q ? ' on' : ''), '<span class="q-ala-name">' + it.name + '<small>' + it.set + ' · ' + WT.peso(it.price) + '</small></span>');
+      var row = WT.el('div', 'q-ala-row' + (q ? ' on' : ''), (it.img ? '<img class="q-ala-img" src="' + it.img + '" alt="">' : '') + '<span class="q-ala-name">' + it.name + '<small>' + it.set + ' · ' + WT.peso(it.price) + '</small></span>');
       var st = WT.el('span', 'q-step-qty');
       var minus = WT.el('button', '', '−'); minus.type = 'button'; minus.setAttribute('aria-label', 'Remove one ' + it.name); minus.disabled = !q;
       minus.addEventListener('click', function () { s.ala[it.id] = Math.max(0, q - 1); render(); });

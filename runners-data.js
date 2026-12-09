@@ -15,7 +15,7 @@ window.RUNNER_GROUPS = [
     { name: "Blush Pink",         fabric: "Cheesecloth", m: 4, hex: "#EFA9C5", max: 3, layer: true, img: "img/runner-pink.jpg" },
     { name: "Pearl White",        fabric: "Cheesecloth", m: 4, hex: "#F7F5F0", max: 3, layer: true, img: "img/runner-white.jpg" },
     { name: "Marigold Yellow",     fabric: "Cheesecloth", m: 4, hex: "#F2D22E", max: 1, img: "img/runner-marigold.jpg" },
-    { name: "Mocha Brown", fabric: "Cheesecloth", m: 4, hex: "#4A2618", max: 1, img: "img/runner-coffee-brown.jpg" },
+    { name: "Coffee Brown", fabric: "Cheesecloth", m: 4, hex: "#4A2618", max: 1, img: "img/runner-coffee-brown.jpg" },
     { name: "Rust Brown",   fabric: "Cheesecloth", m: 4, hex: "#6B2014", max: 1, img: "img/runner-rust-brown.jpg" },
     { name: "Cherry Red",   fabric: "Cheesecloth", m: 3.4, hex: "#B3121F", max: 1, img: "img/runner-red-cheesecloth.jpg" },
     { name: "Midnight Black", fabric: "Cheesecloth", m: 3.4, hex: "#111111", max: 1, img: "img/runner-black-cheesecloth.jpg" },

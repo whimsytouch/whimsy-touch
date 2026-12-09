@@ -183,7 +183,7 @@ var WT = (function () {
   // Full Bloom flowers match the runner: each vase gets 3 flowers in the runner's color, 3 ivory carnations and 3 eucalyptus.
   // Flowers are booked as a whole set per color per day (one Full Bloom per flower color per day).
   var FLOWER_OF = { 'Sage Green': 'Mint Green', 'Dusty Sage': 'Mint Green', 'Aquamarine Blue': 'Baby Blue', 'Buttercup Yellow': 'Yellow', 'Marigold Yellow': 'Yellow',
-    'Tangerine Orange': 'Burnt Orange', 'Blush Pink': 'Baby Pink', 'Pearl White': 'White', 'Mocha Brown': 'Brown', 'Rust Brown': 'Brown',
+    'Tangerine Orange': 'Burnt Orange', 'Blush Pink': 'Baby Pink', 'Pearl White': 'White', 'Coffee Brown': 'Brown', 'Rust Brown': 'Brown',
     'Cherry Red': 'Red', 'Ruby Red': 'Red', 'Midnight Black': 'Black', 'Lilac Purple': 'Purple' };
   var FLOWER_STOCK = { 'Mint Green': 12, 'Baby Blue': 12, 'Yellow': 24, 'Burnt Orange': 12, 'Baby Pink': 36, 'White': 36, 'Brown': 24, 'Red': 36, 'Black': 25, 'Purple': 12 };   // backup if the sheet can't be reached
   function flowerKey(c) { return 'Faux flowers: ' + c; }
@@ -268,7 +268,7 @@ var WT = (function () {
   var RUN = WT.runners();
   var s = { tier: 1, runner: null, vase: 'acrylic', up: 'none', holder: 'tiered', mat: 'gold', nap: 'white', ring: 'leaf', layer: false, runner2: null, ribbon: 'match', ribbonColor: '', taper: false, gm: false, alc: false, ala: {}, pic: false, picFl: 'gerbera', picTable: false, picCloth: false, picHow: 'pickup' };
   var q = new URLSearchParams(location.search).get('runner');
-  var OLDNAME = { 'Green': 'Sage Green', 'Blue': 'Aquamarine Blue', 'Buttercup': 'Buttercup Yellow', 'Orange': 'Tangerine Orange', 'Pink': 'Blush Pink', 'White': 'Pearl White', 'Marigold': 'Marigold Yellow', 'Coffee Brown': 'Mocha Brown', 'Purple': 'Lilac Purple' };
+  var OLDNAME = { 'Green': 'Sage Green', 'Blue': 'Aquamarine Blue', 'Buttercup': 'Buttercup Yellow', 'Orange': 'Tangerine Orange', 'Pink': 'Blush Pink', 'White': 'Pearl White', 'Marigold': 'Marigold Yellow', 'Mocha Brown': 'Coffee Brown', 'Purple': 'Lilac Purple' };
   if (q) { q = OLDNAME[q] || q; RUN.forEach(function (r, i) { if (r.name === q) s.runner = i; }); }
   // runner availability for the chosen date (from the bookings sheet)
   var AV = null, avDate = '', avBusy = false, avLost = '', avAt = 0;
@@ -444,7 +444,7 @@ var WT = (function () {
   function cldX(k) { return s.tier === 3 ? CLD.big[k] : CLD[k]; }
   if (/[?&]special=calla\b/.test(location.search)) { s.cld = true; s.tier = 2; }
   // Whimsy Picnic: up to 10 guests, 1 runner, one picnic a day, pickup at Deca Cabantian (delivery on request, subject to availability; Fairy Godmother within the picnic area)
-  var PIC = { price: 4000, deposit: 800, gm: 1500, table: 300, cloth: 100, layer: 100, img: { gerbera: 'img/pic-main-1.jpg', roses: 'img/pic-brown-1.jpg' } };
+  var PIC = { price: 4000, deposit: 800, gm: 1500, table: 300, cloth: 100, layer: 200, img: { gerbera: 'img/pic-main-1.jpg', roses: 'img/pic-brown-1.jpg' } };
   function picBooked() { return !!(AV && (AV.picnic || 0) >= 1); }
   // Tablescape styles (Book a Table step 1). ?style=std|fd|fb|calla picks one from the Tablescapes page.
   var STYLE_NAME = { none: 'Standard Whimsy', fd: 'Fairy Dust', fb: 'Full Bloom' };

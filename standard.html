@@ -151,7 +151,7 @@ box.innerHTML=all.map(function(r){return '<i title="'+r.name+'" style="backgroun
 <script>document.querySelectorAll("tr.px").forEach(function(r){r.addEventListener("click",function(){var d=r.nextElementSibling;d.hidden=!d.hidden;r.classList.toggle("on");});});</script>
 <script>document.querySelectorAll('.sv-sl').forEach(function(sl){var d=sl.nextElementSibling.querySelectorAll('i');if(d[0])d[0].className='on';
 /* every photo sits in the same frame: portrait fills it, landscape shows in full on a soft blur of itself (no crop, no white bars) */
-sl.querySelectorAll('img').forEach(function(m){var f=document.createElement('span');f.className='sv-f';m.parentNode.insertBefore(f,m);var b=document.createElement('span');b.className='sv-bg';b.style.backgroundImage='url("'+m.getAttribute('src')+'")';f.appendChild(b);f.appendChild(m);});
+sl.querySelectorAll('img').forEach(function(m){var f=document.createElement('span');f.className='sv-f';m.parentNode.insertBefore(f,m);var b=document.createElement('span');b.className='sv-bg';b.style.backgroundImage='url("'+m.getAttribute('src')+'")';f.appendChild(b);f.appendChild(m);var ck=function(){if(m.naturalHeight>=m.naturalWidth)f.classList.add('pt');};if(m.complete&&m.naturalWidth)ck();else m.addEventListener('load',ck);});
 function idx(){return Math.round(sl.scrollLeft/sl.clientWidth);}
 sl.addEventListener('scroll',function(){var n=idx();d.forEach(function(x,j){x.className=j===n?'on':''});},{passive:true});
 d.forEach(function(x,j){x.addEventListener('click',function(){sl.scrollTo({left:j*sl.clientWidth,behavior:'smooth'})})});});</script>

@@ -161,7 +161,7 @@ var WT = (function () {
   var root = document.getElementById('quote');
   if (!root || !window.RUNNER_GROUPS) return;
   var BASE = [500, 1000, 2000, 3000], GUESTS = ['2 guests', '10–15 guests', '15–30 guests', '30–40 guests'];
-  var FD = { tiered: [60, 200, 250], glass: [100, 200, 500] }, FB = [700, 1000, 2000];
+  var FD = { tiered: [60, 200, 250], glass: [100, 350, 400] }, FB = [700, 1000, 2000];
   // Full Bloom price change: bookings made from Dec 1, 2026 use the new rate (10–15 ₱2,500 · 15–30 stays ₱4,000)
   
   var GERB = [0, 300, 0, 0];   // gerbera vase swap, 10–15 guests only (stock: 30 gerberas)
@@ -692,7 +692,7 @@ var WT = (function () {
       }
       if (s.up === 'fb' && !fbFaux()) {
         var row2 = WT.el('div', 'q-subrow', '<span class="lbl">Placemat</span>');
-        row2.appendChild(opt('<img class="pm-thumb" src="img/placemat-gold.jpg" alt="">Sheer Gold', goldMatOut ? 'fully booked on ' + niceDate(avDate) : '', s.mat === 'gold', function () { s.mat = 'gold'; render(); }, goldMatOut && s.mat !== 'gold'));
+        row2.appendChild(opt('<img class="pm-thumb" src="img/placemat-gold.jpg" alt="">Gold paper', goldMatOut ? 'fully booked on ' + niceDate(avDate) : '', s.mat === 'gold', function () { s.mat = 'gold'; render(); }, goldMatOut && s.mat !== 'gold'));
         row2.appendChild(opt('<img class="pm-thumb" src="img/placemat-jute.jpg" alt="">Jute', juteOut ? 'fully booked on ' + niceDate(avDate) : '', s.mat === 'jute', function () { s.mat = 'jute'; render(); }, juteOut && s.mat !== 'jute'));
         sub.appendChild(row2);
       }
@@ -703,7 +703,7 @@ var WT = (function () {
         sub.appendChild(row3);
         var row4 = WT.el('div', 'q-subrow', '<span class="lbl">Napkin ring</span>');
         row4.appendChild(opt('Leaf', leafOut ? 'fully booked on ' + niceDate(avDate) : '', s.ring === 'leaf', function () { s.ring = 'leaf'; render(); }, leafOut && s.ring !== 'leaf'));
-        row4.appendChild(opt('Gold', goldRingOff ? 'up to 15 guests only' : goldRingOut ? 'fully booked on ' + niceDate(avDate) : '', s.ring === 'gold', function () { s.ring = 'gold'; render(); }, (goldRingOff || goldRingOut) && s.ring !== 'gold'));
+        row4.appendChild(opt('Gold', goldRingOff ? 'up to 15 guests only' : goldRingOut ? 'fully booked on ' + niceDate(avDate) : 'Limited', s.ring === 'gold', function () { s.ring = 'gold'; render(); }, (goldRingOff || goldRingOut) && s.ring !== 'gold'));
         sub.appendChild(row4);
         if (!fbFaux() && todayStr_() < FB_NEW.from) sub.appendChild(WT.el('p', 'q-note', 'Full Bloom for 10–15 guests goes up to ₱2,500 for bookings made from Dec 1. Book now to keep today’s rate.'));
         if (goldRingOut) sub.appendChild(WT.el('p', 'q-note', 'Gold napkin rings are fully booked on ' + niceDate(avDate) + ', so only leaf rings are available.'));
@@ -802,7 +802,7 @@ var WT = (function () {
       NV + (NV > 1 ? ' LED pillar candles, one at every vase' : ' LED pillar candle'), [0, 10, 20, 20][t] + ' LED tea lights');
     incG.push(NT + ' ' + (s.taper ? 'pink' : 'cream') + ' LED taper candles');
     incG.push(s.up === 'none' ? NT + ' gold candle holders' : holderTxt);
-    if (s.up === 'fb') incG.push.apply(incG, fbFaux() ? [napTxt()] : [(s.mat === 'gold' ? 'Sheer gold' : 'Jute') + ' placemats', napTxt(), 'Printed name cards with your guests’ names']);
+    if (s.up === 'fb') incG.push.apply(incG, fbFaux() ? [napTxt()] : [(s.mat === 'gold' ? 'Gold paper' : 'Jute') + ' placemats', napTxt(), 'Printed name cards with your guests’ names']);
     incG.push('Spare batteries and a setup guide card');
     incG.push('24-hour rental, starting when you receive the items');
     if (s.pic) {
@@ -884,7 +884,7 @@ var WT = (function () {
       if (s.up === 'fd') { bits.push(holderTxt); price += FD[s.holder][t]; }
       if (s.up === 'fb') {
         bits.push(holderTxt);
-        if (!fbFaux()) bits.push((s.mat === 'gold' ? 'sheer gold' : 'jute') + ' placemats');
+        if (!fbFaux()) bits.push((s.mat === 'gold' ? 'gold paper' : 'jute') + ' placemats');
         bits.push((s.nap === 'red' ? 'red satin' : 'white') + ' napkins with ' + (s.ring === 'gold' ? 'gold' : 'leaf') + ' rings');
         price += fbPrice(t);
       }
@@ -1530,15 +1530,3 @@ var WT = (function () {
   document.querySelectorAll('[data-until]').forEach(function (el) { if (today >= el.getAttribute('data-until')) el.style.display = 'none'; });
 })();
 
-// Phones: the menu links as visible buttons under the logo (no need to find the ☰ menu)
-(function () {
-  try {
-    var nav = document.querySelector('header.nav'); if (!nav || nav.querySelector('.nav-quick')) return;
-    var here = location.pathname.split('/').pop() || 'index.html';
-    var L = [['catalog.html', 'Catalog'], ['christmas.html', 'Christmas'], ['runners.html', 'Runners'], ['moments.html', 'Moments'], ['events.html', 'Events'], ['faq.html', 'FAQs'], ['about.html', 'About'], ['book.html', 'Book a Table']];
-    var q = document.createElement('div'); q.className = 'nav-quick';
-    q.innerHTML = L.map(function (x) { return '<a href="' + x[0] + '"' + (x[0] === here ? ' aria-current="page"' : '') + (x[0] === 'book.html' ? ' class="bk"' : '') + '>' + x[1] + '</a>'; }).join('');
-    nav.appendChild(q);
-    var on = q.querySelector('[aria-current]'); if (on) q.scrollLeft = Math.max(0, on.offsetLeft - 16);
-  } catch (e) {}
-})();

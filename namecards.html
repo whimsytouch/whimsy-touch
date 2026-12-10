@@ -180,6 +180,17 @@
   $('ncFind').addEventListener('click', find);
   try { var pre = (location.search.match(/[?&]ref=([^&]+)/) || [])[1]; if (pre) { $('ncRef').value = decodeURIComponent(pre).toUpperCase(); setTimeout(find, 300); } } catch (e) {}
   $('ncRef').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); find(); } });
+  // Special booking (Dec 14, Full Bloom with Fairy Godmother): namecards.html?special=dec14
+  var SPECIAL = { dec14: { ref: 'SPECIAL-DEC14', when: 'December 14', tables: [{ shape: 'long', seats: 18 }, { shape: 'long', seats: 6 }, { shape: 'long', seats: 7 }] } };
+  var sp = SPECIAL[(q.get('special') || '').toLowerCase()];
+  if (sp) setTimeout(function () {
+    document.querySelector('.nc-find').style.display = 'none'; $('ncRef').required = false;
+    verifiedRef = sp.ref; gatheringName = 'Full Bloom';
+    maxGuests = sp.tables.reduce(function (n, t) { return n + t.seats; }, 0);
+    tables = sp.tables.map(function (t) { return { shape: t.shape, seats: t.seats, names: [] }; });
+    status('Your <b>Full Bloom</b> tables for <b>' + sp.when + '</b> are set below: the long table (18 seats), plus tables of 6 and 7. Type each guest’s name at their seat and we’ll set every card in its place.');
+    setMode('seat'); $('ncRest').hidden = false;
+  }, 0);
 
   var gatheringName = '';
   function listNames() { return Array.prototype.map.call($('ncNames').querySelectorAll('input'), function (i) { return i.value.trim(); }).filter(Boolean); }

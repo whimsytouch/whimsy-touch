@@ -65,6 +65,9 @@
 .xm-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .xm-opts.two{grid-template-columns:repeat(2,1fr)}
 .xm-o{border:1.5px solid rgba(94,87,77,.25);background:#fff;border-radius:14px;padding:12px;text-align:left;font:400 17px var(--serif);color:var(--ink);cursor:pointer}
+#xmName,#xmNap{grid-template-columns:repeat(3,1fr)}
+@media (max-width:560px){#xmName,#xmNap,#xmLay{grid-template-columns:repeat(2,1fr)}}
+.xm-o .xm-th{display:block;width:100%;max-width:150px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:8px}
 .xm-o small{display:block;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .xm-o[aria-pressed="true"]{border-color:var(--sage-deep);background:var(--sage-deep);color:#fff}.xm-o[aria-pressed="true"] small{color:#E7E1D2}
 .xm-o:disabled{opacity:.45;cursor:default}
@@ -141,7 +144,14 @@
       <h3>3 · Setup</h3>
       <div class="xm-opts two" id="xmSetup"></div>
       <p class="xm-msg" id="xmSetupNote"></p>
-      <h3>4 · Delivery &amp; pickup</h3>
+      <h3>4 · Name &amp; napkin cards</h3>
+      <p class="xm-msg" style="margin:0 0 8px">Name cards</p>
+      <div class="xm-opts two" id="xmName"></div>
+      <p class="xm-msg" style="margin:14px 0 8px">Napkin cards <span style="opacity:.7">(optional)</span></p>
+      <div class="xm-opts" id="xmNap"></div>
+      <div class="xm-opts two" id="xmLay" hidden style="margin-top:10px"></div>
+      <p class="xm-msg" id="xmCardNote"></p>
+      <h3>5 · Delivery &amp; pickup</h3>
       <div class="xm-2"><label>Delivery arrival time<input type="time" name="time" required></label>
       <label>Pickup<select name="pickup_when"><option>Same day, after the event</option><option>Next day, within 24 hours of receiving the items</option></select></label></div>
       <label>Pickup time<input type="time" name="pickup_time" required></label>
@@ -154,7 +164,7 @@
           <label>Google Maps pin of the return pickup<input name="ret_link" id="xmRetLink" placeholder="Paste the Google Maps link"></label>
         </div>
       </div>
-      <h3>5 · Your details</h3>
+      <h3>6 · Your details</h3>
       <label>Your name<input name="name" required autocomplete="name"></label>
       <div class="xm-2"><label>Mobile number<input name="phone" type="tel" required placeholder="09XX XXX XXXX"></label>
       <label>Email<input name="email" type="email" required placeholder="you@email.com"></label></div>
@@ -197,14 +207,14 @@
 (function () {
   var D = {
     white: { name: 'White Christmas', n: 5, guests: ['8–10 guests'], price: [2500], runner: 'Pearl White', set: 'Christmas set: White Christmas',
-      inc: ['1 Pearl White cheesecloth runner', '1 snow garland (6 ft) with white berries and snow pinecones already attached', '8 glass candle holders', '8 cream LED taper candles', '10 LED tea lights', '10 sheer gold placemats', '10 white cloth napkins'],
-      need: { 'Glass candle holders': 8, 'Cream LED taper candles': 8, 'LED tea lights': 10, 'Sheer gold placemats': 10, 'White cloth napkins': 10 } },
+      inc: ['1 Pearl White cheesecloth runner', '1 snow garland (6 ft) with white berries and snow pinecones already attached', '8 glass candle holders', '8 cream LED taper candles', '10 LED tea lights', '10 gold placemats', '10 white cloth napkins', '10 printed name cards with holders'],
+      need: { 'Glass candle holders': 8, 'Cream LED taper candles': 8, 'LED tea lights': 10, 'Sheer gold placemats': 10, 'White cloth napkins': 10, 'Name card holders': 10 } },
     ember: { name: 'Ember', n: 5, guests: ['8–10 guests', '16–20 guests'], price: [2500, 4500], runner: 'Cherry Red', set: 'Christmas set: Ember',
-      inc: ['1 Cherry Red cheesecloth runner', '1 green garland (6 ft) with red berries and pinecones already attached', '8 tiered gold candle holders with velvet ribbon', '8 red LED taper candles', '10 LED tea lights', '10 sheer gold placemats', '10 white cloth napkins'],
-      need: { 'Tiered gold candle holders': 8, 'Red LED taper candles': 8, 'LED tea lights': 10, 'Sheer gold placemats': 10, 'White cloth napkins': 10 } },
+      inc: ['1 Cherry Red cheesecloth runner', '1 green garland (6 ft) with red berries and pinecones already attached', '8 tiered gold candle holders with velvet ribbon', '8 red LED taper candles', '10 LED tea lights', '10 gold placemats', '10 white cloth napkins', '10 printed name cards with holders'],
+      need: { 'Tiered gold candle holders': 8, 'Red LED taper candles': 8, 'LED tea lights': 10, 'Sheer gold placemats': 10, 'White cloth napkins': 10, 'Name card holders': 10 } },
     willow: { name: 'Willow', n: 6, guests: ['10–15 guests'], price: [3000], runner: '', set: 'Christmas set: Willow',
-      inc: ['1 willow garland (2.7 m) with pinecones and holly berries already attached', '15 red LED taper candles', '15 tiered gold candle holders with velvet ribbon', '15 LED tea lights', '15 jute placemats', '15 white cloth napkins'],
-      need: { 'Tiered gold candle holders': 15, 'Red LED taper candles': 15, 'LED tea lights': 15, 'Jute placemats': 15, 'White cloth napkins': 15 } }
+      inc: ['1 willow garland (2.7 m) with pinecones and holly berries already attached', '15 red LED taper candles', '15 tiered gold candle holders with velvet ribbon', '15 LED tea lights', '15 jute placemats', '15 white cloth napkins', '15 printed name cards with holders'],
+      need: { 'Tiered gold candle holders': 15, 'Red LED taper candles': 15, 'LED tea lights': 15, 'Jute placemats': 15, 'White cloth napkins': 15, 'Name card holders': 15 } }
   };
   var DEP = 500, GM = [1500, 2000], GM_OFF = [['2026-12-15', '2026-12-19']];
   var P = function (n) { return '₱' + Number(n).toLocaleString('en-US'); };
@@ -212,7 +222,14 @@
   function nice(v) { var d = new Date(v + 'T00:00:00'); return MO[d.getMonth()] + ' ' + d.getDate(); }
   function t12(v) { if (!v) return ''; var p = v.split(':'), h = +p[0]; return (h % 12 || 12) + ':' + p[1] + (h < 12 ? ' AM' : ' PM'); }
   var $ = function (id) { return document.getElementById(id); };
-  var s = { k: null, sets: 1, gm: false, date: '', av: null, busy: false };
+  var s = { k: null, sets: 1, gm: false, date: '', av: null, busy: false, card: 'wood', nap: 'none', lay: 'own' };
+  // name cards (wooden holders included) and napkin cards
+  var NAPSHAPE = { oval: 'Oval', arch: 'Arch', wavy: 'Wavy', rect: 'Rectangle' };
+  function guestsN() { return s.k === 'willow' ? 15 : 10 * s.sets; }
+  function foldP() { return guestsN() * 10; }
+  function napP(lay) { var own = { 10: 150, 15: 250, 20: 300 }[guestsN()]; return own + ((lay || s.lay) === 'design' ? 100 : 0); }
+  function cardsP() { return (s.card === 'fold' ? foldP() : 0) + (s.nap !== 'none' ? napP() : 0); }
+  function napTxt() { return 'Napkin cards · ' + NAPSHAPE[s.nap] + (s.lay === 'design' ? ' · designed by us' : ' · your layout'); }
 
   // design tiles (overview) + one detail view at a time
   var grid = $('xmGrid'), tiles = document.createElement('div'); tiles.className = 'xm-tiles'; grid.parentNode.insertBefore(tiles, grid);
@@ -286,7 +303,7 @@
     var b = document.createElement('button'); b.type = 'button'; b.className = 'xm-o'; b.innerHTML = label + (sub ? '<small>' + sub + '</small>' : '');
     b.setAttribute('aria-pressed', on ? 'true' : 'false'); if (dis) b.disabled = true; else b.addEventListener('click', fn); return b;
   }
-  function price() { if (!s.k) return 0; var d = D[s.k]; return d.price[s.sets - 1] + (s.gm ? GM[s.sets - 1] : 0); }
+  function price() { if (!s.k) return 0; var d = D[s.k]; return d.price[s.sets - 1] + (s.gm ? GM[s.sets - 1] : 0) + cardsP(); }
   function render() {
     var box = $('xmDesign'); box.innerHTML = '';
     if (s.lock && s.k) {
@@ -323,11 +340,25 @@
     su.appendChild(opt('I’ll set it up', 'DIY · with our setup guide card', !s.gm, function () { s.gm = false; render(); }));
     if (!gmOff()) su.appendChild(opt('Fairy Godmother Service', 'we set up & pack down · +' + P(GM[s.sets - 1]), s.gm, function () { s.gm = true; render(); }));
     $('xmSetupNote').textContent = gmOff() ? 'Fairy Godmother Service isn’t available on ' + nice(s.date) + ', so this date is DIY setup with our setup guide card.' : s.gm ? 'Delivery and pickup are included within Roxas–Lanang–Indangan. Farther venues are ₱25/km each way, and we’ll confirm it with you.' : 'Our rider delivers and picks up. The fee follows the Grab rate to your venue and is paid directly to the rider.';
+    var nb = $('xmName'), np = $('xmNap'), nl = $('xmLay'); nb.innerHTML = ''; np.innerHTML = ''; nl.innerHTML = '';
+    var th = function (src) { return '<img class="xm-th" src="' + src + '" alt="">'; };
+    nb.appendChild(opt(th('img/namecard-wood.jpg') + 'Wooden holder', 'included', s.card !== 'fold', function () { s.card = 'wood'; render(); }));
+    nb.appendChild(opt(th('img/namecard-fold.jpg') + 'Folded card', s.k ? '+' + P(foldP()) : 'small add-on', s.card === 'fold', function () { s.card = 'fold'; render(); }));
+    var nn = opt('None', '', s.nap === 'none', function () { s.nap = 'none'; render(); }); nn.style.cssText = 'display:flex;align-items:center;justify-content:center;text-align:center'; np.appendChild(nn);
+    Object.keys(NAPSHAPE).forEach(function (k) { np.appendChild(opt(th('img/napcard-' + k + '.jpg') + NAPSHAPE[k], s.k ? 'from +' + P(napP('own')) : '', s.nap === k, function () { s.nap = k; render(); })); });
+    nl.hidden = s.nap === 'none';
+    if (s.nap !== 'none') {
+      nl.appendChild(opt('I’ll send my layout', s.k ? '+' + P(napP('own')) : '', s.lay !== 'design', function () { s.lay = 'own'; render(); }));
+      nl.appendChild(opt('Design it for me', s.k ? '+' + P(napP('design')) : '', s.lay === 'design', function () { s.lay = 'design'; render(); }));
+    }
+    $('xmCardNote').textContent = (s.nap === 'none' ? 'Napkin cards sit on each napkin with your event name and the guest’s name.' : s.lay === 'design' ? 'We’ll design your napkin cards and send a preview for you to approve.' : 'Send your napkin card layout as an HD file (9 × 13 cm) through a Google Drive link or by email, at least 3 days before your event. Please don’t send it through Messenger, as it lowers the quality.') + ' After booking, send your guest names on our Name Cards page.';
     var sum = $('xmSum');
     if (!s.k) { sum.innerHTML = '<div>Pick a design to see your total.</div>'; return; }
     var d = D[s.k], rent = price(), dp = Math.round(rent / 2);
     sum.innerHTML = '<div><span>' + d.name + ' · ' + d.guests[s.sets - 1] + '</span><span>' + P(d.price[s.sets - 1]) + '</span></div>' +
       (s.gm ? '<div><span>Fairy Godmother Service</span><span>' + P(GM[s.sets - 1]) + '</span></div>' : '') +
+      (s.card === 'fold' ? '<div><span>Folded name cards</span><span>' + P(foldP()) + '</span></div>' : '') +
+      (s.nap !== 'none' ? '<div><span>' + napTxt() + '</span><span>' + P(napP()) + '</span></div>' : '') +
       '<div><span>Security deposit (refundable)</span><span>' + P(DEP) + '</span></div>' +
       '<div class="t"><span>Total</span><span>' + P(rent + DEP) + '</span></div>' +
       '<div style="font-size:14.5px;color:var(--muted)"><span>Downpayment now: ' + P(dp) + ' · the rest (' + P(rent - dp + DEP) + ') is due 1 day before</span></div>';
@@ -367,8 +398,9 @@
     var order = 'WHIMSY CHRISTMAS: ' + d.name + ' · ' + d.guests[k - 1] + (s.k === 'ember' ? ' · ' + k + (k > 1 ? ' sets' : ' set') : '') + ': ' + P(d.price[k - 1]) + '\n' +
       inc.map(function (x) { return '   – ' + x; }).join('\n') + '\n' +
       (s.gm ? '• Setup: Fairy Godmother Service — ' + P(GM[k - 1]) + '\n' : '• Setup: DIY with our setup guide card\n') +
+      (s.card === 'fold' ? '• Folded name cards — +' + P(foldP()) + '\n' : '') + (s.nap !== 'none' ? '• ' + napTxt() + ' — +' + P(napP()) + '\n' : '') +
       '• Security deposit (refundable): ' + P(DEP) + '\nTotal: ' + P(rent + DEP) + ' (' + P(rent) + ' rental + ' + P(DEP) + ' refundable deposit)\nPickup: ' + pick;
-    var summary = 'Booking summary (Ref: ' + ref + ')\n• ' + d.name + ' Christmas table for ' + d.guests[k - 1] + ': ' + P(d.price[k - 1]) + '\n' + (s.gm ? '• Fairy Godmother Service: ' + P(GM[k - 1]) + '\n' : '') +
+    var summary = 'Booking summary (Ref: ' + ref + ')\n• ' + d.name + ' Christmas table for ' + d.guests[k - 1] + ': ' + P(d.price[k - 1]) + '\n' + (s.gm ? '• Fairy Godmother Service: ' + P(GM[k - 1]) + '\n' : '') + (s.card === 'fold' ? '• Folded name cards: ' + P(foldP()) + '\n' : '') + (s.nap !== 'none' ? '• ' + napTxt() + ': ' + P(napP()) + '\n' : '') +
       '• Security deposit (refundable): ' + P(DEP) + '\nTotal: ' + P(rent + DEP) + '\n\nDate: ' + MO[dd.getMonth()] + ' ' + dd.getDate() + ', ' + dd.getFullYear() + '\nDelivery: ' + t12(fd.get('time')) + ' at ' + fd.get('venue_name') + '\nPickup: ' + pick + '\n' +
       (s.gm ? '' : 'Delivery fee is paid directly to the rider (Grab rate).\n');
     var pay = 'Hi ' + first + '! Thank you for booking with Whimsy Touch 🌸\n\n' + summary + '\nTo lock in your date, please send the ' + P(dp) + ' downpayment through the QR above. The remaining ' + P(rest) + ' is due on ' + dueTxt + '.';

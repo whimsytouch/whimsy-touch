@@ -159,16 +159,16 @@
     fetch(window.WT_SHEETS_URL + '?booking=' + encodeURIComponent(ref)).then(function (r) { return r.json(); }).then(function (b) {
       btn.disabled = false; btn.textContent = 'Find my booking';
       if (!b || !b.found) { status('We couldn’t find that booking. Please check the reference, or message us on Instagram or Facebook.', true); return; }
-      if (!b.fullBloom) { status('Hi ' + esc(b.first) + '! Name cards come with our <b>Full Bloom</b> upgrade. If you’d like to add it, just message us on Instagram or Facebook.', true); return; }
+      if (!b.fullBloom) { status('Hi ' + esc(b.first) + '! Name cards come with Full Bloom, Calla Lily Dream and our Christmas tables. If you’d like to add them, just message us on Instagram or Facebook.', true); return; }
       var CAP = { 'sweetheart': 2, 'storybook': 15, 'once upon': 30, 'ever after': 40 };
       verifiedRef = ref; maxGuests = CAP[String(b.gathering || '').toLowerCase()] || b.maxGuests || 30;
       gatheringName = b.gathering || ''; drawNameBoxes();
       if (b.first && !$('ncName').value) $('ncName').value = b.first;
       if (b.fairyGodmother) {
-        status('Hi ' + esc(b.first) + '! Your <b>' + esc(b.gathering) + '</b> table has Full Bloom with <b>Fairy Godmother Service</b>, so we’ll set each card at its seat. Please fill in your seating plan below.');
+        status('Hi ' + esc(b.first) + '! Your <b>' + esc(b.gathering) + '</b> table includes name cards and <b>Fairy Godmother Service</b>, so we’ll set each card at its seat. Please fill in your seating plan below.');
         setMode('seat');
       } else {
-        status('Hi ' + esc(b.first) + '! Your <b>' + esc(b.gathering) + '</b> table has <b>Full Bloom</b>. Just list your guests below and we’ll prepare a card for each of them.');
+        status('Hi ' + esc(b.first) + '! Your <b>' + esc(b.gathering) + '</b> table includes <b>name cards</b>. Just list your guests below and we’ll prepare a card for each of them.');
         setMode('list');
       }
       $('ncRest').hidden = false;

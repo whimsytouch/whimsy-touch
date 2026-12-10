@@ -338,6 +338,14 @@ section{padding:96px 0}
 .q-sub{margin-top:12px;display:flex;flex-direction:column;gap:10px}
 .q-subrow{align-items:center}
 .q-subrow .lbl{width:112px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+/* option rows: wrapped options line up under the first option, not under the label */
+.q-subrow{position:relative;padding-left:120px;align-items:stretch}
+.q-subrow .lbl{position:absolute;left:0;top:14px}
+.q-subrow .q-opt{flex:0 1 auto}
+.q-subrow .q-opt.q-none{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:78px;min-width:0;padding-left:8px;padding-right:8px;text-align:center}
+.q-subrow.q-two{display:grid;grid-template-columns:1fr 1fr}
+.q-subrow.q-two .q-opt{min-width:0}
+@media (max-width:480px){.q-subrow{padding-left:96px}.q-subrow .lbl{width:90px;font-size:11px;letter-spacing:.1em}}
 .q-checks{display:flex;flex-direction:column;gap:10px}
 .q-check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--card);cursor:pointer;font-size:15px}
 .q-check input{width:20px;height:20px;accent-color:var(--sage-deep);margin-top:1px;flex-shrink:0}

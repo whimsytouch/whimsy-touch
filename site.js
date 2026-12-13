@@ -413,16 +413,18 @@ var WT = (function () {
   function niceDate(v) { var p = String(v).split('-'); var mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return p.length === 3 ? mo[+p[1] - 1] + ' ' + (+p[2]) : v; }
   // Dates we're fully booked (no bookings at all on these days)
   var BLOCKED = ['2026-11-27', '2026-11-28', '2026-12-06', '2026-12-07'], avBlocked = '';
+  var CLOSED = [['2026-12-14', '2026-12-19']];   // we're closed on these dates (no bookings)
+  function isClosed(v) { return CLOSED.some(function (r) { return v >= r[0] && v <= r[1]; }); }
   // stock today (before a date is picked): extras that are sold out are not shown at all
   var STOCK0 = null;
   setTimeout(function () { try { if (window.WT_SHEETS_URL && document.getElementById('qAla')) fetch(window.WT_SHEETS_URL + '?avail=' + todayStr_()).then(function (r) { return r.json(); }).then(function (j) { if (j && j.items) { STOCK0 = j.items; try { render(); } catch (e) {} } }).catch(function () {}); } catch (e) {} }, 300);
   function soldOut(k, n) { var f = (AV && AV.items) || STOCK0; return !!(f && typeof f[k] === 'number' && f[k] < n); }
   function checkAvail(v, done) {
-    if (BLOCKED.indexOf(v) >= 0) {
+    if (BLOCKED.indexOf(v) >= 0 || isClosed(v)) {
       avBlocked = v; AV = null; avDate = '';
       ['qAvDate', 'qDate'].forEach(function (id) { var x = document.getElementById(id); if (x) x.value = ''; });
       var er = document.getElementById('qErr'), fm = document.getElementById('qForm');
-      if (er && fm && !fm.hidden) { er.hidden = false; er.textContent = 'Sorry, we’re fully booked on ' + niceDate(v) + '. Please pick another date.'; }
+      if (er && fm && !fm.hidden) { er.hidden = false; er.textContent = isClosed(v) ? 'Sorry, we’re closed on ' + niceDate(v) + ' and not taking bookings for that date. Please pick another date.' : 'Sorry, we’re fully booked on ' + niceDate(v) + '. Please pick another date.'; }
       render(); if (done) done(); return;
     }
     avBlocked = '';
@@ -578,7 +580,7 @@ var WT = (function () {
     var avN = $('qAvNote');
     if (avN) {
       avN.classList.toggle('warn', !!avLost || !!avBlocked);
-      avN.textContent = avBlocked ? 'Sorry, we’re fully booked on ' + niceDate(avBlocked) + '. Please pick another date.' : avBusy ? 'Checking what’s available on ' + niceDate(avDate) + '…' :
+      avN.textContent = avBlocked ? (isClosed(avBlocked) ? 'Sorry, we’re closed on ' + niceDate(avBlocked) + ' and not taking bookings for that date. Please pick another date.' : 'Sorry, we’re fully booked on ' + niceDate(avBlocked) + '. Please pick another date.') : avBusy ? 'Checking what’s available on ' + niceDate(avDate) + '…' :
         avLost ? 'Sorry, ' + avLost + ' is already booked on ' + niceDate(avDate) + '. Please pick another color.' :
         AV && RUN.some(function (r) { return mx(r) >= t && isBooked(r, need(r)); }) ? 'Faded colors are booked on ' + niceDate(avDate) + '.' :
         AV || avDate ? '' : 'Pick your event date first to see which runners are available.';

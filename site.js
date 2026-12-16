@@ -219,7 +219,7 @@ var WT = (function () {
     if (c.cld) {   // Calla Lily Dream pieces
       var k = c.t === 3 ? 2 : 1;   // 20–40 guests is double
       add('Glass candle holders', 10 * k); add('Cream LED taper candles', 10 * k); add('LED pillar candles', 9 * k);
-      add('White cloth napkins', 20 * k); add('Name card holders', 20 * k); add('Calla lilies', 12 * k); add('Ivory carnations', 15 * k); add('Glass vases', 9 * k);
+      add('White cloth napkins', 20 * k); add('Jute placemats', 20 * k); if (s.card === 'wood' || sameDay_()) add('Name card holders', 20 * k); add('Calla lilies', 12 * k); add('Ivory carnations', 15 * k); add('Glass vases', 9 * k);
       if (c.ala) ALA.forEach(function (it) { var q = (s.ala[it.id] || 0) + (extra === it.id ? 1 : 0); if (q) add(SETS[it.id][0], q * SETS[it.id][1]); });
       return n;
     }
@@ -299,11 +299,11 @@ var WT = (function () {
   function cardsOk() { return !s.alc && !sameDay_(); }   // no card add-ons for same-day bookings (included wooden name cards stay)
   function ncIncluded() { return !s.pic && (s.cld || (s.up === 'fb' && !fbFaux())); }
   function ct() { return s.pic ? 1 : s.tier; }
-  function cardKind() { var k = s.card === 'auto' ? (ncIncluded() ? 'wood' : 'none') : s.card; return k === 'none' && ncIncluded() ? 'wood' : k; }
+  function cardKind() { var cf = s.cld && !s.pic, k = s.card === 'auto' ? (cf ? 'fold' : ncIncluded() ? 'wood' : 'none') : s.card; return k === 'none' && ncIncluded() ? (cf ? 'fold' : 'wood') : k; }   // Calla Lily Dream: folded name cards by default
   function namePrice(kind) {
     var t = ct(); kind = kind || cardKind();
     if (kind === 'none') return 0;
-    if (s.cld && !s.pic) return kind === 'fold' ? (t === 3 ? 400 : 200) : 0;
+    if (s.cld && !s.pic) return 0;
     return ncIncluded() ? (kind === 'fold' ? FOLD[t] : 0) : NC_ADD[t] + (kind === 'fold' ? FOLD_X[t] : 0);
   }
   function napCardPrice(t, lay) { var own = (lay || s.napLay) !== 'design'; if (s.cld && !s.pic) return t === 3 ? (own ? 600 : 700) : (own ? 300 : 400); return NAPC[own ? 'own' : 'design'][s.pic ? 1 : t]; }
@@ -456,7 +456,7 @@ var WT = (function () {
   var CLD = { price: 3000, deposit: 500, runners: 2, colors: ['Pearl White', 'Blush Pink', 'Sage Green', 'Ruby Red', 'Buttercup Yellow', 'Midnight Black'], img: 'img/cld-main.jpg',
     big: { price: 6000, deposit: 1000, runners: 4, colors: ['Pearl White', 'Blush Pink', 'Sage Green'] } };   // 20–40 guests: only colors with 4 runners
   // Fairy Godmother by guest count (change these when the rates change)
-  var GM_RATE = { fb: [1500, 1500, 2000], cld: { 2: 1500, 3: 3000 } };
+  var GM_RATE = { fb: [1500, 1500, 2000], cld: { 2: 1500, 3: 2500 } };
   function gmPrice(t) { return s.pic ? PIC.gm : s.cld ? GM_RATE.cld[t === 3 ? 3 : 2] : GM_RATE.fb[t]; }
   function cldX(k) { return s.tier === 3 ? CLD.big[k] : CLD[k]; }
   if (/[?&]special=calla\b/.test(location.search)) { s.cld = true; s.tier = 2; }
@@ -726,7 +726,7 @@ var WT = (function () {
         if (goldRingOut) sub.appendChild(WT.el('p', 'q-note', 'Gold napkin rings are fully booked on ' + niceDate(avDate) + ', so only leaf rings are available.'));
       }
     }
-    if (!s.alc && sameDay_()) sub.appendChild(WT.el('p', 'q-note', 'Folded name cards and napkin cards aren’t available for same-day bookings.' + (ncIncluded() ? ' Your name cards come in wooden holders as usual.' : '')));
+    if (!s.alc && sameDay_()) sub.appendChild(WT.el('p', 'q-note', 'Folded name cards and napkin cards aren’t available for same-day bookings.' + (ncIncluded() ? ' Your name cards come in wooden holders' + (s.cld ? '.' : ' as usual.') : '')));
     if (cardsOk()) {
       var inc0 = ncIncluded(), kind = cardKind(), sg = function (k) { var p = namePrice(k); return p ? '+' + WT.peso(p) : 'included'; };
       var rc = WT.el('div', 'q-subrow', '<span class="lbl">Name card</span>');
@@ -853,7 +853,7 @@ var WT = (function () {
     } else if (s.cld) {
       var ck = t === 3 ? 2 : 1, cg = t === 3 ? 40 : 20;
       incG = [cldX('runners') + ' runners' + (R ? ' in ' + R.name : ''), (9 * ck) + ' glass vases: ' + (4 * ck) + ' with calla lilies (3 each), ' + (5 * ck) + ' with carnations (3 each)', (10 * ck) + ' cream LED taper candles in glass holders',
-        (9 * ck) + ' LED pillar candles', 'Table napkins for up to ' + cg + ' guests', 'Printed name cards in holders for up to ' + cg + ' guests, with your guests’ names', 'Spare batteries and a setup guide card', '24-hour rental, starting when you receive the items'];
+        (9 * ck) + ' LED pillar candles', cg + ' jute placemats', 'Table napkins for up to ' + cg + ' guests', (sameDay_() || s.card === 'wood' ? 'Printed name cards in wooden holders' : 'Folded name cards') + ' for up to ' + cg + ' guests, with your guests’ names', 'Spare batteries and a setup guide card', '24-hour rental, starting when you receive the items'];
       lines.push(['Calla Lily Dream (special setup, ' + (t === 3 ? '20–40' : '10–20') + ' guests)', cldX('price'), incG, 'Tableware (plates, glasses and cutlery) not included']);
     } else
     lines.push([(s.up === 'none' ? 'Standard Whimsy · ' : '') + GUESTS[t] + ' · ' + WT.TIERS[t] + ' gathering', BASE[t], s.up === 'none' ? incG : null, null, s.up === 'none' ? 'Standard Whimsy · ' + GUESTS[t] : 'Table for ' + GUESTS[t]]);

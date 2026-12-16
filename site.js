@@ -1035,10 +1035,18 @@ var WT = (function () {
   function showPayment(ref, mm) {
     var box = document.getElementById('qPay'); if (!box || !mm) return;
     box.hidden = false;
-    document.getElementById('qPayAmt').textContent = WT.peso(mm.due);
-    document.getElementById('qPayWhat').textContent = mm.rush ? 'Full payment (your event is very soon)' : '50% downpayment';
-    var restEl = document.getElementById('qPayRest');
-    if (restEl) { restEl.hidden = !mm.rest; if (mm.rest) restEl.innerHTML = '<span>Remaining balance' + (mm.restDue ? ', due ' + mm.restDue : '') + '<small>' + ['rental balance', mm.df ? 'delivery' : '', 'refundable security deposit'].filter(String).join(' + ') + '</small></span><b>' + WT.peso(mm.rest) + '</b>'; }
+    var restEl = document.getElementById('qPayRest'), plan = 'dp', payNow = mm.due;
+    function paint() {
+      var full = plan === 'full' || mm.rush;
+      payNow = full ? mm.due + mm.rest : mm.due;
+      document.getElementById('qPayAmt').textContent = WT.peso(payNow);
+      document.getElementById('qPayWhat').textContent = mm.rush ? 'Full payment (your event is very soon)' : full ? 'Full payment' : '50% downpayment';
+      if (restEl) { restEl.hidden = full || !mm.rest; if (!full && mm.rest) restEl.innerHTML = '<span>Remaining balance' + (mm.restDue ? ', due ' + mm.restDue : '') + '<small>' + ['rental balance', mm.df ? 'delivery' : '', 'refundable security deposit'].filter(String).join(' + ') + '</small></span><b>' + WT.peso(mm.rest) + '</b>'; }
+      var po = document.getElementById('qPayOpt');
+      if (po) { po.hidden = !!mm.rush || !mm.rest; po.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.p === plan); }); }
+    }
+    (function () { var po = document.getElementById('qPayOpt'); if (po) po.querySelectorAll('button').forEach(function (b) { b.onclick = function () { plan = b.dataset.p; paint(); }; }); })();
+    paint();
     var fileIn = document.getElementById('qRcpt'), btn = document.getElementById('qRcptSend'), note = document.getElementById('qRcptNote');
     var pdl = document.getElementById('qPayDlv');
     if (pdl && s.pic && !s.alc && !s.gm) pdl.innerHTML = s.gm ? '<b>Delivery and setup</b> are included with your Fairy Godmother Service.' : s.picHow === 'grab' ? '<b>Delivery</b> is not included above. It is subject to availability, and the fee follows the Grab Car rate for your location.' : '<b>Pickup</b> is at Deca Cabantian. We’ll send you the full address.';
@@ -1056,7 +1064,7 @@ var WT = (function () {
           var k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
           c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
           c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          var body = new URLSearchParams(); body.set('type', 'receipt'); body.set('ref', ref); body.set('amount', WT.peso(mm.due));
+          var body = new URLSearchParams(); body.set('type', 'receipt'); body.set('ref', ref); body.set('amount', WT.peso(payNow)); body.set('plan', plan === 'full' || mm.rush ? 'full' : 'dp');
           body.set('file', c.toDataURL('image/jpeg', 0.85).split(',')[1]);
           fetch(window.WT_SHEETS_URL, { method: 'POST', mode: 'no-cors', body: body }).then(function () {
             btn.textContent = 'Receipt sent ✓'; fileIn.disabled = true;

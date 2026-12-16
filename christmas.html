@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261207a">
+<link rel="stylesheet" href="styles.css?v=20261216a">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -180,7 +180,9 @@
     <div class="xm-form xm-done" id="xmDone" hidden>
       <h2 class="script-title" style="margin:0">Thank you!</h2>
       <p>Your booking reference is</p><p class="xm-ref" id="xmRef"></p>
-      <p>To secure your date, please send the <b id="xmDp"></b> downpayment:</p>
+      <div class="q-pay-opt" id="xmPayOpt"><button type="button" data-p="dp" class="on">Downpayment (50%)</button><button type="button" data-p="full">Full payment</button></div>
+      <p>To secure your date, please send the <b id="xmDp"></b>:</p>
+      <p class="xm-msg" id="xmRest"></p>
       <img src="pay-qr.png" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='img/pay-qr.png';}" alt="InstaPay QR code for Whimsy Touch" style="width:210px;max-width:75%;display:block;margin:10px auto">
       <p>MariBank · <b>Jinnalyn Olbinar</b><br>Account no. <b>1545 4836 781</b></p>
       <p class="xm-msg">Scan with any bank or e-wallet app through InstaPay, then upload your receipt below.</p>
@@ -422,7 +424,9 @@
     b.set('delivery_fee', '0'); b.set('delivery_info', s.gm ? 'Fairy Godmother · free within Roxas–Lanang–Indangan, ₱25/km beyond (to confirm)' : 'Our rider · Grab rate, paid to rider before each trip');
     go.disabled = true; go.textContent = 'Sending…';
     fetch(window.WT_SHEETS_URL, { method: 'POST', mode: 'no-cors', body: b }).then(function () {
-      $('xmRef').textContent = ref; $('xmDp').textContent = P(dp); f.hidden = true; $('xmDone').hidden = false; window.scrollTo(0, $('xmDone').getBoundingClientRect().top + window.scrollY - 90);
+      $('xmRef').textContent = ref; var plan = 'dp', payNow = dp;
+      var paintPay = function () { payNow = plan === 'full' ? rent + DEP : dp; $('xmDp').textContent = P(payNow) + (plan === 'full' ? ' full payment' : ' downpayment'); $('xmRest').textContent = plan === 'full' ? 'This includes your ' + P(DEP) + ' refundable security deposit.' : 'The remaining ' + P(rest) + ' is due 1 day before your event.'; $('xmPayOpt').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.p === plan); }); };
+      $('xmPayOpt').querySelectorAll('button').forEach(function (x) { x.onclick = function () { plan = x.dataset.p; paintPay(); }; }); paintPay(); f.hidden = true; $('xmDone').hidden = false; window.scrollTo(0, $('xmDone').getBoundingClientRect().top + window.scrollY - 90);
       $('xmRcptGo').onclick = function () {
         var file = $('xmRcpt').files && $('xmRcpt').files[0], note = $('xmRcptNote'), btn = this;
         if (!file) { note.textContent = 'Please choose a screenshot of your receipt first.'; note.classList.add('warn'); return; }
@@ -430,7 +434,7 @@
         var rd = new FileReader(); rd.onload = function () { var img = new Image(); img.onload = function () {
           var q = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * q); c.height = Math.round(img.height * q);
           c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          var rb = new URLSearchParams(); rb.set('type', 'receipt'); rb.set('ref', ref); rb.set('amount', P(dp)); rb.set('file', c.toDataURL('image/jpeg', 0.85).split(',')[1]);
+          var rb = new URLSearchParams(); rb.set('type', 'receipt'); rb.set('ref', ref); rb.set('amount', P(payNow)); rb.set('plan', plan); rb.set('file', c.toDataURL('image/jpeg', 0.85).split(',')[1]);
           fetch(window.WT_SHEETS_URL, { method: 'POST', mode: 'no-cors', body: rb }).then(function () { btn.textContent = 'Receipt sent ✓'; note.textContent = 'Thank you! Your table is held for your date while we check your payment. We’ll email your invoice shortly.'; })
             .catch(function () { btn.disabled = false; btn.textContent = 'Send my receipt'; note.textContent = 'Sorry, that didn’t go through. Please try again, or send your receipt to us on Instagram or Facebook.'; note.classList.add('warn'); });
         }; img.src = rd.result; }; rd.readAsDataURL(file);

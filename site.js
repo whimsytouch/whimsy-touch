@@ -1138,6 +1138,12 @@ var WT = (function () {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var self = this, fdate = dateIn ? dateIn.value : '';
+    var tmIn = form.querySelector('[name="time"]'), dIn = document.getElementById('qDate');
+    var OPEN_FROM = { '2026-12-20': '12:00' };   // first day back: deliveries from this time only
+    if (dIn && OPEN_FROM[dIn.value] && tmIn && tmIn.value && tmIn.value < OPEN_FROM[dIn.value]) {
+      var er8 = document.getElementById('qErr'); er8.hidden = false; er8.textContent = 'On December 20, we deliver from 12:00 PM onwards. Please pick a delivery time from 12:00 PM.';
+      tmIn.focus(); return;
+    }
     if (!venueName.value.trim()) {
       var er3 = document.getElementById('qErr'); er3.hidden = false; er3.textContent = 'Please add your venue name at the top.';
       venueName.focus(); return;

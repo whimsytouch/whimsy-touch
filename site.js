@@ -379,8 +379,8 @@ var WT = (function () {
     if (et) et.textContent = 'Next day, from another place';
     q.textContent = picR ? (s.picHow === 'grab' ? 'Return (we collect it)' : 'Return to Deca Cabantian') : 'Pickup';
     try { var vh = document.getElementById('qVenueH'); if (vh) vh.textContent = s.pic && !s.alc ? 'Picnic spot & return' : 'Venue & pickup'; var tl = document.getElementById('qTimeLbl'), tn = document.getElementById('qTimeNote'); var pu = s.pic && !s.alc && !gm && s.picHow !== 'grab';
-      if (tl) tl.textContent = pu ? 'Pickup time (Deca Cabantian)' : 'Delivery arrival time';
-      if (tn) tn.textContent = pu ? 'This is when you’ll pick up the picnic in Cabantian. The table is about 9 kg, so bring a car.' : 'This is when your items arrive at the venue, so pick a time that gives you enough time to set up before your event starts.';
+      if (tl) tl.textContent = pu ? 'Pickup time (Deca Cabantian)' : gm ? 'Reservation time' : 'Delivery arrival time';
+      if (tn) tn.textContent = pu ? 'This is when you’ll pick up the picnic in Cabantian. The table is about 9 kg, so bring a car.' : gm ? 'Your reservation or event start time. We’ll arrive 1–2 hours before to set up your table.' : 'This is when your items arrive at the venue, so pick a time that gives you enough time to set up before your event starts.';
       var vn = document.getElementById('qVenueName'); if (vn) vn.placeholder = s.pic && !s.alc ? 'Where’s your picnic? e.g. your garden, a park' : 'e.g. Rustica Bistro, Lanang branch'; } catch (e) {}
     var w = document.querySelector('input[name="pickup_when"]:checked'), v = w ? w.value : '';
     var el = gm && v.indexOf('Picked') === 0, nv = gm && v.indexOf('Next') === 0;
@@ -993,7 +993,7 @@ var WT = (function () {
     var tm = String(f.get('time') || ''), tt = '';
     if (/^\d{1,2}:\d{2}/.test(tm)) { var h = +tm.split(':')[0], m = tm.split(':')[1]; tt = (h % 12 || 12) + ':' + m + ' ' + (h < 12 ? 'AM' : 'PM'); }
     var vname = String(f.get('venue') || '').replace(/\s*·?\s*https?:\/\/\S+/g, '').trim();
-    var dateLine = 'Date: ' + when + '\nDelivery: ' + (tt ? tt + ' at ' : '') + vname;
+    var dateLine = 'Date: ' + when + '\n' + (s.gm ? 'Reservation: ' + (tt ? tt + ' at ' : '') + vname + ' (we\'ll arrive 1–2 hours before to set up)' : 'Delivery: ' + (tt ? tt + ' at ' : '') + vname);
     var venue = (pickupText() ? 'Pickup: ' + pickupText() : '') + (!M.delivery && !s.gm ? (pickupText() ? '\n' : '') + 'Delivery fee is paid directly to the rider (Grab rate).' : '');
     var picPU = s.pic && !s.alc && !s.gm && s.picHow !== 'grab';
     if (s.pic && !s.alc && !s.gm) {
@@ -1010,13 +1010,13 @@ var WT = (function () {
     var LF = M.layer || 0, DF = M.delivery || 0, half = Math.round((M.total - LF - DF) / 2), rest = M.total - LF - DF - half;
     var layerBit = (DF ? ' + ' + peso(DF) + ' delivery' : '') + (LF ? ' + ' + peso(LF) + ' layering, once your second color is confirmed' : '');
     var closer = s.pic && !s.alc ? (s.gm ? 'We can\'t wait to set up your picnic!' : 'We hope you have the loveliest picnic!') : s.gm ? 'We can\'t wait to set your table!' : 'We hope you have the loveliest time setting up your table!';
-    var pinAsk = picPU ? 'We\'ll send you the full pickup address in Deca Cabantian.' : 'Please send your exact Google Maps pin so we can confirm delivery.';
+    var pinAsk = picPU ? 'We\'ll send you the full pickup address in Deca Cabantian.' : '';
     var pay = 'Hi ' + first + '! Thank you for booking with Whimsy Touch 🌸\n\n' + summary + '\n\n' + dateLine + (venue ? '\n' + venue.replace(/^\n/, '') : '') + '\n\n' +
       'To lock in your date, please send the ' + peso(half) + ' downpayment through the QR above. The remaining ' + peso(rest + LF + DF + M.deposit) + ' is due on ' + due + '.\n\n' +
       nc + 'Thank you po! ☺️';
     var conf = 'Hi ' + first + '! We\'ve received your ' + peso(half) + ' downpayment, so your date is officially booked 🌸\n\n' +
       'Your invoice has been sent to your email (Ref: ' + ref + '). Your total remaining balance of ' + peso(rest + LF + DF + M.deposit) + (DF || LF ? ' (including ' + [DF ? peso(DF) + ' delivery' : '', LF ? peso(LF) + ' layering, once your second color is confirmed' : ''].filter(String).join(' and ') + ')' : '') + ' is due on ' + due + ', one day before your event.\n\n' +
-      pinAsk + ' ' + closer + ' Thank you po! ☺️';
+      (pinAsk ? pinAsk + ' ' : '') + closer + ' Thank you po! ☺️';
     // event today or tomorrow: full payment + deposit now
     var rush = false, dayWord = '';
     if (d.length === 3) {
@@ -1031,7 +1031,7 @@ var WT = (function () {
         (nc ? 'Please send us your guests\' names as soon as you can for the name cards. ' : '') + 'Thank you po! ☺️';
       conf = 'Hi ' + first + '! We\'ve received your full payment of ' + peso(full) + ', so your date is officially booked 🌸\n\n' +
         'Your invoice has been sent to your email (Ref: ' + ref + '). Your ' + peso(M.deposit) + ' security deposit will be returned once every piece is back safe and sound.\n\n' +
-        pinAsk + ' ' + closer + ' Thank you po! ☺️';
+        (pinAsk ? pinAsk + ' ' : '') + closer + ' Thank you po! ☺️';
     }
     return { pay: pay, conf: conf, due: rush ? M.total + M.deposit : half, rush: rush, rest: rush ? 0 : rest + LF + DF + M.deposit, restDue: due, df: DF, dep: M.deposit };
   }

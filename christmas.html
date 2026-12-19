@@ -152,7 +152,7 @@
       <div class="xm-opts two" id="xmLay" hidden style="margin-top:10px"></div>
       <p class="xm-msg" id="xmCardNote"></p>
       <h3>5 · Delivery &amp; pickup</h3>
-      <div class="xm-2"><label>Delivery arrival time<input type="time" name="time" required></label>
+      <div class="xm-2"><label><span id="xmTimeLbl">Delivery arrival time</span><input type="time" name="time" required><small id="xmTimeNote" style="display:block;font-size:13px;opacity:.75;margin-top:4px"></small></label>
       <label>Pickup<select name="pickup_when"><option>Same day, after the event</option><option>Next day, within 24 hours of receiving the items</option></select></label></div>
       <label>Pickup time<input type="time" name="pickup_time" required></label>
       <label>Venue name<input name="venue_name" required></label>
@@ -348,6 +348,7 @@
     var su = $('xmSetup'); su.innerHTML = '';
     su.appendChild(opt('I’ll set it up', 'DIY · with our setup guide card', !s.gm, function () { s.gm = false; render(); }));
     if (!gmOff()) su.appendChild(opt('Fairy Godmother Service', 'we set up & pack down · +' + P(GM[s.sets - 1]), s.gm, function () { s.gm = true; render(); }));
+    $('xmTimeLbl').textContent = s.gm ? 'Reservation time' : 'Delivery arrival time'; $('xmTimeNote').textContent = s.gm ? 'Your reservation or event start time. We’ll arrive 1–2 hours before to set up your table.' : '';
     $('xmSetupNote').textContent = gmOff() ? 'Fairy Godmother Service isn’t available on ' + nice(s.date) + ', so this date is DIY setup with our setup guide card.' : s.gm ? 'Delivery and pickup are included within Roxas–Lanang–Indangan. Farther venues are ₱25/km each way, and we’ll confirm it with you.' : 'Our rider delivers and picks up. The fee follows the Grab rate to your venue and is paid directly to the rider.';
     var nb = $('xmName'), np = $('xmNap'), nl = $('xmLay'); nb.innerHTML = ''; np.innerHTML = ''; nl.innerHTML = '';
     var th = function (src) { return '<img class="xm-th" src="' + src + '" alt="">'; };
@@ -412,7 +413,7 @@
       (s.card === 'fold' ? '• Folded name cards — +' + P(foldP()) + '\n' : '') + (s.nap !== 'none' ? '• ' + napTxt() + ' — +' + P(napP()) + '\n' : '') +
       '• Security deposit (refundable): ' + P(DEP) + '\nTotal: ' + P(rent + DEP) + ' (' + P(rent) + ' rental + ' + P(DEP) + ' refundable deposit)\nPickup: ' + pick;
     var summary = 'Booking summary (Ref: ' + ref + ')\n• ' + d.name + ' Christmas table for ' + d.guests[k - 1] + ': ' + P(d.price[k - 1]) + '\n' + (s.gm ? '• Fairy Godmother Service: ' + P(GM[k - 1]) + '\n' : '') + (s.card === 'fold' ? '• Folded name cards: ' + P(foldP()) + '\n' : '') + (s.nap !== 'none' ? '• ' + napTxt() + ': ' + P(napP()) + '\n' : '') +
-      '• Security deposit (refundable): ' + P(DEP) + '\nTotal: ' + P(rent + DEP) + '\n\nDate: ' + MO[dd.getMonth()] + ' ' + dd.getDate() + ', ' + dd.getFullYear() + '\nDelivery: ' + t12(fd.get('time')) + ' at ' + fd.get('venue_name') + '\nPickup: ' + pick + '\n' +
+      '• Security deposit (refundable): ' + P(DEP) + '\nTotal: ' + P(rent + DEP) + '\n\nDate: ' + MO[dd.getMonth()] + ' ' + dd.getDate() + ', ' + dd.getFullYear() + (s.gm ? '\nReservation: ' + t12(fd.get('time')) + ' at ' + fd.get('venue_name') + ' (we\'ll arrive 1–2 hours before to set up)' : '\nDelivery: ' + t12(fd.get('time')) + ' at ' + fd.get('venue_name')) + '\nPickup: ' + pick + '\n' +
       (s.gm ? '' : 'Delivery fee is paid directly to the rider (Grab rate).\n');
     var pay = 'Hi ' + first + '! Thank you for booking with Whimsy Touch 🌸\n\n' + summary + '\nTo lock in your date, please send the ' + P(dp) + ' downpayment through the QR above. The remaining ' + P(rest) + ' is due on ' + dueTxt + '.';
     var conf = 'Hi ' + first + '! We\'ve received your downpayment of ' + P(dp) + ', so your date is officially booked 🌸\n\nYour invoice has been sent to your email (Ref: ' + ref + '). Your total remaining balance of ' + P(rest) + ' (' + P(rent - dp) + ' rental balance + ' + P(DEP) + ' refundable security deposit) is due on ' + dueTxt + ', one day before your event.\n\nPlease send your exact Google Maps pin so we can arrange delivery. Thank you po! ☺️';

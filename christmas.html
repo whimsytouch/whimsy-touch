@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Whimsy Christmas — The Whimsy Touch</title>
-<meta name="description" content="Christmas tablescape rentals in Davao City: White Christmas, Ember and Willow. December only.">
+<meta name="description" content="Christmas tablescape rentals in Davao City: White Christmas, Ember and Willow. until January.">
 <meta property="og:title" content="Whimsy Christmas — The Whimsy Touch">
-<meta property="og:description" content="Three Christmas tables, ready for your holiday dinner. December only.">
+<meta property="og:description" content="Three Christmas tables, ready for your holiday dinner. until January.">
 <meta property="og:image" content="img/xm-ember-1.jpg">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -119,7 +119,7 @@
 </style>
 <section class="xm-hero">
   <div class="wrap">
-    <div class="xm-tag">Christmas Collection · December only</div>
+    <div class="xm-tag">Christmas Collection · Until January</div>
     <h2 class="script-title">Whimsy Christmas</h2>
     <p class="lead">Three Christmas tables for your noche buena, reunion or holiday dinner. Delivered for you to set up, or let us set it up for you.</p>
   </div>
@@ -139,7 +139,7 @@
       <div class="xm-opts" id="xmDesign"></div>
       <div id="xmSetsBox" hidden><h3>Ember size</h3><div class="xm-opts two" id="xmSets"></div></div>
       <h3>2 · Your event date</h3>
-      <input type="date" name="date" id="xmDate" min="2026-12-08" max="2026-12-31" required>
+      <input type="date" name="date" id="xmDate" min="2026-12-08" max="2027-01-31" required>
       <p class="xm-msg" id="xmAv">Pick your date to check if your table is available.</p>
       <h3>3 · Setup</h3>
       <div class="xm-opts two" id="xmSetup"></div>
@@ -415,7 +415,7 @@
       '• Security deposit (refundable): ' + P(DEP) + '\nTotal: ' + P(rent + DEP) + '\n\nDate: ' + MO[dd.getMonth()] + ' ' + dd.getDate() + ', ' + dd.getFullYear() + '\nDelivery: ' + t12(fd.get('time')) + ' at ' + fd.get('venue_name') + '\nPickup: ' + pick + '\n' +
       (s.gm ? '' : 'Delivery fee is paid directly to the rider (Grab rate).\n');
     var pay = 'Hi ' + first + '! Thank you for booking with Whimsy Touch 🌸\n\n' + summary + '\nTo lock in your date, please send the ' + P(dp) + ' downpayment through the QR above. The remaining ' + P(rest) + ' is due on ' + dueTxt + '.';
-    var conf = 'Hi ' + first + '! We\'ve received your downpayment of ' + P(dp) + ', so your date is officially booked 🌸\n\nAttached is your invoice (Ref: ' + ref + '). Your total remaining balance of ' + P(rest) + ' (' + P(rent - dp) + ' rental balance + ' + P(DEP) + ' refundable security deposit) is due on ' + dueTxt + ', one day before your event.\n\nPlease send your exact Google Maps pin so we can arrange delivery. Thank you po! ☺️';
+    var conf = 'Hi ' + first + '! We\'ve received your downpayment of ' + P(dp) + ', so your date is officially booked 🌸\n\nYour invoice has been sent to your email (Ref: ' + ref + '). Your total remaining balance of ' + P(rest) + ' (' + P(rent - dp) + ' rental balance + ' + P(DEP) + ' refundable security deposit) is due on ' + dueTxt + ', one day before your event.\n\nPlease send your exact Google Maps pin so we can arrange delivery. Thank you po! ☺️';
     var b = new URLSearchParams();
     b.set('ref', ref); b.set('name', fd.get('name')); b.set('phone', fd.get('phone')); b.set('email', fd.get('email')); b.set('social', social); b.set('pickup_place', place);
     b.set('date', s.date); b.set('time', fd.get('time')); b.set('venue', fd.get('venue_name') + ' · ' + fd.get('venue_link')); b.set('order', order); b.set('total', String(rent));

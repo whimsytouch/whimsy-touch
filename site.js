@@ -164,6 +164,7 @@ var WT = (function () {
   var FD = { tiered: [60, 200, 250], glass: [100, 350, 500] }, FB = [700, 1000, 2000];
   // Full Bloom price change: bookings made from Dec 1, 2026 use the new rate (10–15 ₱2,500 · 15–30 stays ₱4,000)
   
+  var XFL = [0, 150, 300, 450], XFL_UNTIL = '2027-01-31';   // Full Bloom Christmas flower swap (pine, red berries, eucalyptus), until end of January
   var GERB = [0, 300, 0, 0];   // gerbera vase swap, 10–15 guests only (stock: 30 gerberas)
   var TAPER = [50, 150, 300, 450], GM = [1000, 1000, 1500], LAYER_PER_RUNNER = 200;
   // layering: ₱200 for every runner in the gathering
@@ -197,6 +198,7 @@ var WT = (function () {
   }
   // why Full Bloom can't be booked with these flowers ('' = it can)
   function fbFlowerIssue(t) {
+    if (s.xfl) return '';   // Christmas flowers: no peonies needed
     if (s.runner == null) return '';
     var fl = fbFlowers(t); if (!fl) return 'not with ' + RUN[s.runner].name;
     var own = (AV && AV.flowers) || FLOWER_STOCK, cols = Object.keys(fl), need = 3 * [1, 4, 8, 12][t];
@@ -229,17 +231,18 @@ var WT = (function () {
     if (c.up !== 'fb') { add('Ivory roses', 3 * NV); add('Eucalyptus stems', 3 * NV); add('Ivory carnations', 3 * NV); }
     }
     if (c.up === 'fb') {
-      add('Ivory carnations', 3 * NV); add('Eucalyptus stems', 3 * NV);
+      if (c.xfl) add('Christmas flower vases', NV); else add('Ivory carnations', 3 * NV);
+      add('Eucalyptus stems', 3 * NV);
       add('LED pillar candles', NV); add('LED tea lights', [0, 10, 20, 20][t]); if (!fbFaux()) add(c.mat === 'jute' ? 'Jute placemats' : 'Sheer gold placemats', G);
       add(c.nap === 'red' ? 'Red satin napkins' : 'White cloth napkins', G); add(c.ring === 'gold' ? 'Gold napkin rings' : 'Leaf napkin rings', G);
       if (!fbFaux()) add('Name card holders', G);
     }
-    add(c.taper ? 'Pink LED taper candles' : 'Cream LED taper candles', NT);
+    add(c.taper === 'red' ? 'Red LED taper candles' : c.taper ? 'Pink LED taper candles' : 'Cream LED taper candles', NT);
     add(c.up === 'none' ? 'Gold candle holders' : (c.holder === 'glass' ? 'Glass candle holders' : 'Tiered gold candle holders'), NT);
     if (c.ala) ALA.forEach(function (it) { var q = (s.ala[it.id] || 0) + (extra === it.id ? 1 : 0); if (q) add(SETS[it.id][0], q * SETS[it.id][1]); });
     return n;
   }
-  function cur() { return { t: s.tier, up: s.up, holder: s.holder, taper: s.taper, gerb: !!s.gerb, mat: s.mat, nap: s.nap, ring: s.ring, ala: true, cld: !!s.cld, pic: !!s.pic, picFl: s.picFl, picCloth: !!s.picCloth }; }
+  function cur() { return { t: s.tier, up: s.up, holder: s.holder, taper: s.taper, gerb: !!s.gerb, mat: s.mat, nap: s.nap, ring: s.ring, ala: true, cld: !!s.cld, pic: !!s.pic, picFl: s.picFl, picCloth: !!s.picCloth, xfl: !!s.xfl && s.up === 'fb' }; }
   function needs(extra) { return needFor(cur(), extra); }
   function freeOf(k) { var f = AV && AV.items; return f && typeof f[k] === 'number' ? f[k] : Infinity; }
   function fits(c) { var n = needFor(c); return Object.keys(n).every(function (k) { return n[k] <= freeOf(k); }); }
@@ -314,6 +317,7 @@ var WT = (function () {
     if (!s.cld && s.layer && s.runner != null) v += layerFee(t);
     if (!s.cld && !s.pic && s.taper) v += TAPER[t];
     if (!s.cld && !s.pic && s.up !== 'fb' && s.gerb) v += GERB[t];
+    if (s.up === 'fb' && s.xfl) v += XFL[t];
     if (s.pic) v += (s.picTable ? PIC.table : 0) + (s.picCloth ? PIC.cloth : 0);
     v += (s.ala.cakestand || 0) * 100;
     return v;
@@ -661,7 +665,7 @@ var WT = (function () {
       var sNote0 = $('qStyleNote'); if (sNote0) { sNote0.textContent = styleMsg; sNote0.classList.toggle('warn', !!styleMsg); }
     } else if (stB) {
       stB.innerHTML = '';
-      var xm = WT.el('a', 'st-opt st-xmas', '<img src="img/xm-ember-1-s.jpg" alt=""><span>Whimsy Christmas<small>from ₱2,500 · December only</small></span>'); xm.href = 'christmas.html';
+      var xm = WT.el('a', 'st-opt st-xmas', '<img src="img/xm-ember-1-s.jpg" alt=""><span>Whimsy Christmas<small>from ₱2,500 · until January</small></span>'); xm.href = 'christmas.html';
       stB.appendChild(xm);
       [['cld', 'Calla Lily Dream', 'img/cld-main-s.jpg', WT.peso(CLD.price) + ' · special', false],
        ['fb', 'Full Bloom', 'img/ts-fb-1-s.jpg', t === 3 ? 'not available for 30–40 guests' : !fbOpen() ? 'not available on ' + niceDate(avDate) : fbItemsOut ? 'fully booked on ' + niceDate(avDate) : 'from ' + WT.peso(BASE[1] + fbPrice(1)) + (fbFaux() ? ' · special' : ''), t === 3 || !fbOpen() || fbItemsOut],
@@ -752,9 +756,12 @@ var WT = (function () {
     // 4 extras
     var eb = $('qExtras'); eb.innerHTML = '';
     var creamOut = stockOn && freeOf('Cream LED taper candles') < NTt, pinkOut = stockOn && freeOf('Pink LED taper candles') < NTt;
-    var pinkOk = !pinkOut, pinkForced = creamOut && !pinkOut;
-    if (pinkForced) s.taper = true;
-    if (!pinkOk) s.taper = false;
+    var redOut = stockOn && freeOf('Red LED taper candles') < NTt, redOk = !redOut;
+    var pinkOk = !pinkOut, pinkForced = creamOut && !pinkOut && s.taper !== 'red';
+    if (s.taper === true) s.taper = 'pink';
+    if (pinkForced) s.taper = 'pink';
+    if (!pinkOk && s.taper === 'pink') s.taper = false;
+    if (!redOk && s.taper === 'red') s.taper = false;
     if (s.up !== 'fb' && !s.cld && !s.pic) s.gm = false;
     function check(label, price, on, ok, why, set, locked) {
       if (!ok && !on) return;   // not available: not shown
@@ -771,7 +778,9 @@ var WT = (function () {
       check('<img src="img/pic-table-s.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Extra wooden table <small style="display:inline">(90 × 60 cm, about 10 kg)</small>', PIC.table, s.picTable, true, '', function (v) { s.picTable = v; });
       check('White satin tablecloth', PIC.cloth, s.picCloth, !clothOut, 'Fully booked on ' + niceDate(avDate) + '.', function (v) { s.picCloth = v; });
     }
-    if (!s.cld && !s.pic) check('🌸 Swap to pink LED taper candles <small style="display:block;font-style:italic;opacity:.75">instead of cream, same number of candles</small>', TAPER[t], s.taper, pinkOk, pinkForced ? 'Our cream candles are fully booked on ' + niceDate(avDate) + ', so your table comes with pink LED taper candles.' : 'Pink candles are fully booked on ' + niceDate(avDate) + '.', function (v) { s.taper = v; }, pinkForced);
+    if (!s.cld && !s.pic) check('<img src="img/taper-pink.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Swap to pink LED taper candles <small style="display:block;font-style:italic;opacity:.75">instead of cream, same number of candles</small>', TAPER[t], s.taper === 'pink', pinkOk, pinkForced ? 'Our cream candles are fully booked on ' + niceDate(avDate) + ', so your table comes with pink LED taper candles.' : 'Pink candles are fully booked on ' + niceDate(avDate) + '.', function (v) { s.taper = v ? 'pink' : false; }, pinkForced);
+    try { if (!s.cld && !s.pic && eb.lastChild) eb.lastChild.classList.add('q-swap'); } catch (e) {}
+    if (!s.cld && !s.pic) check('<img src="img/taper-red.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Swap to red LED taper candles <small style="display:block;font-style:italic;opacity:.75">instead of cream, same number of candles</small>', TAPER[t], s.taper === 'red', redOk, 'Red candles are fully booked on ' + niceDate(avDate) + '.', function (v) { s.taper = v ? 'red' : false; });
     try { if (!s.cld && !s.pic && eb.lastChild) eb.lastChild.classList.add('q-swap'); } catch (e) {}
     if (!s.cld && !s.pic && !s.alc && (s.up === 'none' || s.up === 'fd')) {
       var gerbStockOk = !stockOn || (freeOf('Gerberas') >= 16 && freeOf('Small glass vases') >= 8);
@@ -781,6 +790,15 @@ var WT = (function () {
         t !== 1 ? 'Available for 10–15 guests only.' : 'Gerberas are fully booked on ' + niceDate(avDate) + '.', function (v) { s.gerb = v; });
       try { eb.lastChild.classList.add('q-swap'); } catch (e) {}
     } else s.gerb = false;
+    if (s.up === 'fb' && !fbFaux() && !s.alc && !s.cld && !s.pic) {
+      var xflSeason = !avDate || avDate <= XFL_UNTIL, xflOk = xflSeason && (!stockOn || freeOf('Christmas flower vases') >= NVt);
+      if (!xflOk) s.xfl = false;
+      if (xflSeason) {
+        check('<img src="img/fb-xmas-vase.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Swap to Christmas flowers <small style="display:block;font-style:italic;opacity:.75">pine, red berries and eucalyptus in every vase, instead of peonies and carnations</small>', XFL[t], !!s.xfl, xflOk,
+          'Christmas flowers are fully booked on ' + niceDate(avDate) + '.', function (v) { s.xfl = v; });
+        try { eb.lastChild.classList.add('q-swap'); } catch (e) {}
+      }
+    } else s.xfl = false;
     var xw = $('qXday');
     if (xw) {
       if (s.alc || !avDate) { xw.innerHTML = ''; xw._d = ''; }
@@ -837,10 +855,11 @@ var WT = (function () {
       NR + (NR > 1 ? ' runners' : ' runner') + (R ? ' in ' + runnerName : ''),
       s.gerb && s.up !== 'fb' ? (2 * NV) + ' small glass vases with faux gerberas (2 each)' : NV + (s.up === 'fb' ? (NV > 1 ? ' glass vases' : ' glass vase') : (NV > 1 ? ' clear acrylic vases' : ' clear acrylic vase')) + (s.up === 'fb' ? '' : ' with faux flowers (3 ivory roses, 3 eucalyptus, 3 ivory carnations each)')
     ];
-    if (s.up === 'fb') incG.push(
+    if (s.up === 'fb' && s.xfl) incG.push(NV + (NV > 1 ? ' Christmas flower arrangements, one at every vase' : ' Christmas flower arrangement') + ' (pine, red berries and eucalyptus)');
+    else if (s.up === 'fb') incG.push(
       NV + (NV > 1 ? ' faux flower arrangements, one at every vase' : ' faux flower arrangement') + ' (3 ' + (fbFlowers(t) ? Object.keys(fbFlowers(t)).join(' + ').toLowerCase() : 'colored') + (fbFlowers(t) && Object.keys(fbFlowers(t)).join() === 'Black' ? ' roses' : ' peonies') + ' to match your runner, 3 ivory carnations and 3 eucalyptus each)',
       NV + (NV > 1 ? ' LED pillar candles, one at every vase' : ' LED pillar candle'), [0, 10, 20, 20][t] + ' LED tea lights');
-    incG.push(NT + ' ' + (s.taper ? 'pink' : 'cream') + ' LED taper candles');
+    incG.push(NT + ' ' + (s.taper === 'red' ? 'red' : s.taper ? 'pink' : 'cream') + ' LED taper candles');
     incG.push(s.up === 'none' ? NT + ' gold candle holders' : holderTxt);
     if (s.up === 'fb') incG.push.apply(incG, fbFaux() ? [napTxt()] : [(s.mat === 'gold' ? 'Gold' : 'Jute') + ' placemats', napTxt(), 'Printed name cards with your guests’ names']);
     incG.push('Spare batteries and a setup guide card');
@@ -860,8 +879,9 @@ var WT = (function () {
     if (s.up === 'fd') lines.push(['Fairy Dust', FD[s.holder][t], incG]);
     if (s.up === 'fb') lines.push([fbFaux() ? 'Full Bloom special (colored faux flowers, no placemats or name cards)' : 'Full Bloom', fbPrice(t), incG, 'Tableware (plates, glasses and cutlery) not included']);
     if (s.layer && R) lines.push([R2 ? 'Layering: ' + R2.name : 'Layering: second color to choose', layerFee(t)]);
-    if (s.taper) lines.push(['Pink LED taper candles', TAPER[t]]);
+    if (s.taper) lines.push([(s.taper === 'red' ? 'Red' : 'Pink') + ' LED taper candles', TAPER[t]]);
     if (s.gerb) lines.push(['Gerbera vases (swap)', GERB[t]]);
+    if (s.up === 'fb' && s.xfl) lines.push(['Christmas flowers (swap)', XFL[t]]);
     if (s.pic && s.picTable) lines.push(['Extra wooden table (90 × 60 cm)', PIC.table]);
     if (s.pic && s.picCloth) lines.push(['White satin tablecloth', PIC.cloth]);
     if (cardsOk() && namePrice()) lines.push([nameLine(), namePrice()]);
@@ -934,8 +954,9 @@ var WT = (function () {
     }
     ml.push(first);
     if (R2) ml.push('Layered runner: ' + P(layerFee(t)));
-    if (s.taper) ml.push('Pink LED taper candles (swap): ' + P(TAPER[t]));
+    if (s.taper) ml.push((s.taper === 'red' ? 'Red' : 'Pink') + ' LED taper candles (swap): ' + P(TAPER[t]));
     if (s.gerb) ml.push('Gerbera vases (swap): ' + P(GERB[t]));
+    if (s.up === 'fb' && s.xfl) ml.push('Christmas flowers (swap): ' + P(XFL[t]));
     if (s.pic && s.picTable) ml.push('Extra wooden table (90 × 60 cm): ' + P(PIC.table));
     if (s.pic && s.picCloth) ml.push('White satin tablecloth: ' + P(PIC.cloth));
     if (cardsOk() && namePrice()) ml.push(nameLine() + ': ' + P(namePrice()));
@@ -994,7 +1015,7 @@ var WT = (function () {
       'To lock in your date, please send the ' + peso(half) + ' downpayment through the QR above. The remaining ' + peso(rest + LF + DF + M.deposit) + ' is due on ' + due + '.\n\n' +
       nc + 'Thank you po! ☺️';
     var conf = 'Hi ' + first + '! We\'ve received your ' + peso(half) + ' downpayment, so your date is officially booked 🌸\n\n' +
-      'Attached is your invoice for your records (Ref: ' + ref + '). Your total remaining balance of ' + peso(rest + LF + DF + M.deposit) + (DF || LF ? ' (including ' + [DF ? peso(DF) + ' delivery' : '', LF ? peso(LF) + ' layering, once your second color is confirmed' : ''].filter(String).join(' and ') + ')' : '') + ' is due on ' + due + ', one day before your event.\n\n' +
+      'Your invoice has been sent to your email (Ref: ' + ref + '). Your total remaining balance of ' + peso(rest + LF + DF + M.deposit) + (DF || LF ? ' (including ' + [DF ? peso(DF) + ' delivery' : '', LF ? peso(LF) + ' layering, once your second color is confirmed' : ''].filter(String).join(' and ') + ')' : '') + ' is due on ' + due + ', one day before your event.\n\n' +
       pinAsk + ' ' + closer + ' Thank you po! ☺️';
     // event today or tomorrow: full payment + deposit now
     var rush = false, dayWord = '';
@@ -1009,7 +1030,7 @@ var WT = (function () {
         'Since your event is ' + dayWord + ', please send the full ' + peso(full) + ' today through the QR above to lock in your date.\n\n' +
         (nc ? 'Please send us your guests\' names as soon as you can for the name cards. ' : '') + 'Thank you po! ☺️';
       conf = 'Hi ' + first + '! We\'ve received your full payment of ' + peso(full) + ', so your date is officially booked 🌸\n\n' +
-        'Attached is your invoice for your records (Ref: ' + ref + '). Your ' + peso(M.deposit) + ' security deposit will be returned once every piece is back safe and sound.\n\n' +
+        'Your invoice has been sent to your email (Ref: ' + ref + '). Your ' + peso(M.deposit) + ' security deposit will be returned once every piece is back safe and sound.\n\n' +
         pinAsk + ' ' + closer + ' Thank you po! ☺️';
     }
     return { pay: pay, conf: conf, due: rush ? M.total + M.deposit : half, rush: rush, rest: rush ? 0 : rest + LF + DF + M.deposit, restDue: due, df: DF, dep: M.deposit };

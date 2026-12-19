@@ -180,7 +180,7 @@ footer{text-align:center;padding:24px 0 40px;color:var(--muted);font-size:15px}
       '• Special rate: ₱16,000\n• Security deposit (refundable): ₱1,500\nTotal: ₱17,500\n\n' +
       'Date: ' + nice(d) + '\nSetup: ' + t12(fd.get('time')) + ' at ' + fd.get('venue_name') + '\nPack-down: ' + t12(fd.get('packdown'));
     var pay = 'Hi ' + first + '! Thank you for booking with Whimsy Touch 🌸\n\n' + summary + '\n\nTo lock in your date, please send the ₱8,000 downpayment through the QR above. The remaining ₱9,500 (₱8,000 balance + ₱1,500 refundable security deposit) is due on ' + MO[due.getMonth()] + ' ' + due.getDate() + '.';
-    var conf = 'Hi ' + first + '! We\'ve received your downpayment of ₱8,000, so your date is officially booked 🌸\n\nAttached is your invoice (Ref: ' + ref + '). Your total remaining balance of ₱9,500 (₱8,000 rental balance + ₱1,500 refundable security deposit) is due on ' + MO[due.getMonth()] + ' ' + due.getDate() + ', one day before your event. Thank you po! ☺️';
+    var conf = 'Hi ' + first + '! We\'ve received your downpayment of ₱8,000, so your date is officially booked 🌸\n\nYour invoice has been sent to your email (Ref: ' + ref + '). Your total remaining balance of ₱9,500 (₱8,000 rental balance + ₱1,500 refundable security deposit) is due on ' + MO[due.getMonth()] + ' ' + due.getDate() + ', one day before your event. Thank you po! ☺️';
     var b = new URLSearchParams();
     b.set('ref', ref); b.set('name', fd.get('name')); b.set('phone', fd.get('phone')); b.set('email', fd.get('email')); b.set('social', fd.get('social'));
     b.set('date', fd.get('date')); b.set('time', fd.get('time')); b.set('venue', venue); b.set('order', order); b.set('total', '16000');

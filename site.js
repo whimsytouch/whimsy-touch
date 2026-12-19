@@ -708,6 +708,7 @@ var WT = (function () {
           ri.value = s.ribbonColor; ri.setAttribute('aria-label', 'Ribbon color');
           ri.addEventListener('input', function () { s.ribbonColor = ri.value; });
           ri.addEventListener('change', function () { s.ribbonColor = ri.value; render(); });
+          ri.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); s.ribbonColor = ri.value; ri.blur(); } });
           sub.appendChild(ri);
         }
       }
@@ -778,15 +779,15 @@ var WT = (function () {
       check('<img src="img/pic-table-s.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Extra wooden table <small style="display:inline">(90 × 60 cm, about 10 kg)</small>', PIC.table, s.picTable, true, '', function (v) { s.picTable = v; });
       check('White satin tablecloth', PIC.cloth, s.picCloth, !clothOut, 'Fully booked on ' + niceDate(avDate) + '.', function (v) { s.picCloth = v; });
     }
-    if (!s.cld && !s.pic) check('<img src="img/taper-pink.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Swap to pink LED taper candles <small style="display:block;font-style:italic;opacity:.75">instead of cream, same number of candles</small>', TAPER[t], s.taper === 'pink', pinkOk, pinkForced ? 'Our cream candles are fully booked on ' + niceDate(avDate) + ', so your table comes with pink LED taper candles.' : 'Pink candles are fully booked on ' + niceDate(avDate) + '.', function (v) { s.taper = v ? 'pink' : false; }, pinkForced);
+    if (!s.cld && !s.pic) check('<img src="img/taper-pink.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Upgrade to pink LED taper candles <small style="display:block;font-style:italic;opacity:.75">instead of cream, same number of candles</small>', TAPER[t], s.taper === 'pink', pinkOk, pinkForced ? 'Our cream candles are fully booked on ' + niceDate(avDate) + ', so your table comes with pink LED taper candles.' : 'Pink candles are fully booked on ' + niceDate(avDate) + '.', function (v) { s.taper = v ? 'pink' : false; }, pinkForced);
     try { if (!s.cld && !s.pic && eb.lastChild) eb.lastChild.classList.add('q-swap'); } catch (e) {}
-    if (!s.cld && !s.pic) check('<img src="img/taper-red.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Swap to red LED taper candles <small style="display:block;font-style:italic;opacity:.75">instead of cream, same number of candles</small>', TAPER[t], s.taper === 'red', redOk, 'Red candles are fully booked on ' + niceDate(avDate) + '.', function (v) { s.taper = v ? 'red' : false; });
+    if (!s.cld && !s.pic) check('<img src="img/taper-red.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Upgrade to red LED taper candles <small style="display:block;font-style:italic;opacity:.75">instead of cream, same number of candles</small>', TAPER[t], s.taper === 'red', redOk, 'Red candles are fully booked on ' + niceDate(avDate) + '.', function (v) { s.taper = v ? 'red' : false; });
     try { if (!s.cld && !s.pic && eb.lastChild) eb.lastChild.classList.add('q-swap'); } catch (e) {}
     if (!s.cld && !s.pic && !s.alc && (s.up === 'none' || s.up === 'fd')) {
       var gerbStockOk = !stockOn || (freeOf('Gerberas') >= 16 && freeOf('Small glass vases') >= 8);
       var gerbOk = t === 1 && gerbStockOk;
       if (!gerbOk) s.gerb = false;
-      check('🌼 Swap to gerbera vases <small style="display:block;font-style:italic;opacity:.75">each acrylic vase becomes 2 small glass vases with 2 faux gerberas each</small>', GERB[1], s.gerb, gerbOk,
+      check('🌼 Upgrade to gerbera vases <small style="display:block;font-style:italic;opacity:.75">each acrylic vase becomes 2 small glass vases with 2 faux gerberas each</small>', GERB[1], s.gerb, gerbOk,
         t !== 1 ? 'Available for 10–15 guests only.' : 'Gerberas are fully booked on ' + niceDate(avDate) + '.', function (v) { s.gerb = v; });
       try { eb.lastChild.classList.add('q-swap'); } catch (e) {}
     } else s.gerb = false;
@@ -794,7 +795,7 @@ var WT = (function () {
       var xflSeason = !avDate || avDate <= XFL_UNTIL, xflOk = xflSeason && (!stockOn || freeOf('Christmas flower vases') >= NVt);
       if (!xflOk) s.xfl = false;
       if (xflSeason) {
-        check('<img src="img/fb-xmas-vase.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Swap to Christmas flowers <small style="display:block;font-style:italic;opacity:.75">pine, red berries and eucalyptus in every vase, instead of peonies and carnations</small>', XFL[t], !!s.xfl, xflOk,
+        check('<img src="img/fb-xmas-vase.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Upgrade to Christmas flowers <small style="display:block;font-style:italic;opacity:.75">pine, red berries and eucalyptus in every vase, instead of peonies and carnations</small>', XFL[t], !!s.xfl, xflOk,
           'Christmas flowers are fully booked on ' + niceDate(avDate) + '.', function (v) { s.xfl = v; });
         try { eb.lastChild.classList.add('q-swap'); } catch (e) {}
       }
@@ -879,9 +880,9 @@ var WT = (function () {
     if (s.up === 'fd') lines.push(['Fairy Dust', FD[s.holder][t], incG]);
     if (s.up === 'fb') lines.push([fbFaux() ? 'Full Bloom special (colored faux flowers, no placemats or name cards)' : 'Full Bloom', fbPrice(t), incG, 'Tableware (plates, glasses and cutlery) not included']);
     if (s.layer && R) lines.push([R2 ? 'Layering: ' + R2.name : 'Layering: second color to choose', layerFee(t)]);
-    if (s.taper) lines.push([(s.taper === 'red' ? 'Red' : 'Pink') + ' LED taper candles', TAPER[t]]);
-    if (s.gerb) lines.push(['Gerbera vases (swap)', GERB[t]]);
-    if (s.up === 'fb' && s.xfl) lines.push(['Christmas flowers (swap)', XFL[t]]);
+    if (s.taper) lines.push([(s.taper === 'red' ? 'Red' : 'Pink') + ' LED taper candles (upgrade)', TAPER[t]]);
+    if (s.gerb) lines.push(['Gerbera vases (upgrade)', GERB[t]]);
+    if (s.up === 'fb' && s.xfl) lines.push(['Christmas flowers (upgrade)', XFL[t]]);
     if (s.pic && s.picTable) lines.push(['Extra wooden table (90 × 60 cm)', PIC.table]);
     if (s.pic && s.picCloth) lines.push(['White satin tablecloth', PIC.cloth]);
     if (cardsOk() && namePrice()) lines.push([nameLine(), namePrice()]);
@@ -954,9 +955,9 @@ var WT = (function () {
     }
     ml.push(first);
     if (R2) ml.push('Layered runner: ' + P(layerFee(t)));
-    if (s.taper) ml.push((s.taper === 'red' ? 'Red' : 'Pink') + ' LED taper candles (swap): ' + P(TAPER[t]));
-    if (s.gerb) ml.push('Gerbera vases (swap): ' + P(GERB[t]));
-    if (s.up === 'fb' && s.xfl) ml.push('Christmas flowers (swap): ' + P(XFL[t]));
+    if (s.taper) ml.push((s.taper === 'red' ? 'Red' : 'Pink') + ' LED taper candles (upgrade): ' + P(TAPER[t]));
+    if (s.gerb) ml.push('Gerbera vases (upgrade): ' + P(GERB[t]));
+    if (s.up === 'fb' && s.xfl) ml.push('Christmas flowers (upgrade): ' + P(XFL[t]));
     if (s.pic && s.picTable) ml.push('Extra wooden table (90 × 60 cm): ' + P(PIC.table));
     if (s.pic && s.picCloth) ml.push('White satin tablecloth: ' + P(PIC.cloth));
     if (cardsOk() && namePrice()) ml.push(nameLine() + ': ' + P(namePrice()));

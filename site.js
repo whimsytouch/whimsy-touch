@@ -457,7 +457,7 @@ var WT = (function () {
   var FB_FAUX = { date: '2026-11-03', price: [0, 800, 1500] };
   var SPECIAL_LINK = /[?&]special=bloom\b/.test(location.search);
   // Calla Lily Dream: a special setup (own price, 2 runners, 10–20 guests). Book page opens with it picked from calla-lily-dream.html.
-  var CLD = { price: 3000, deposit: 500, runners: 2, colors: ['Pearl White', 'Blush Pink', 'Sage Green', 'Ruby Red', 'Buttercup Yellow', 'Midnight Black'], img: 'img/cld-main.jpg',
+  var CLD = { price: 3000, deposit: 500, runners: 2, colors: ['Pearl White', 'Blush Pink', 'Sage Green', 'Ruby Red', 'Cherry Red', 'Buttercup Yellow', 'Midnight Black'], img: 'img/cld-main.jpg',
     big: { price: 6000, deposit: 1000, runners: 4, colors: ['Pearl White', 'Blush Pink', 'Sage Green'] } };   // 20–40 guests: only colors with 4 runners
   // Fairy Godmother by guest count (change these when the rates change)
   var GM_RATE = { fb: [1500, 1500, 2000], cld: { 2: 1500, 3: 2500 } };
@@ -693,6 +693,14 @@ var WT = (function () {
       sub.appendChild(WT.el('p', 'q-note', 'Same price for both. Every picnic comes with 10 brown seat cushions.'));
     }
     if (s.up !== 'none') {
+      if (s.up === 'fb' && !fbFaux() && (!avDate || avDate <= XFL_UNTIL)) {   // Christmas flowers (until end of January)
+        var xOk0 = !stockOn || freeOf('Christmas flower vases') >= NVt;
+        if (!xOk0) s.xfl = false;
+        var rf = WT.el('div', 'q-subrow', '<span class="lbl">Flowers</span>');
+        rf.appendChild(opt('<img class="pm-thumb" src="img/ts-fb-1-s.jpg" alt="" style="width:110px;height:110px">Peonies', 'matched to your runner', !s.xfl, function () { s.xfl = false; render(); }));
+        rf.appendChild(opt('<img class="pm-thumb" src="img/fb-xmas-vase.jpg" alt="" style="width:110px;height:110px;object-position:center center">Christmas', xOk0 ? 'pine & red berries · +' + WT.peso(XFL[t]) : 'fully booked on ' + niceDate(avDate), !!s.xfl, function () { s.xfl = true; render(); }, !xOk0 && !s.xfl));
+        sub.appendChild(rf);
+      }
       var row = WT.el('div', 'q-subrow', '<span class="lbl">Candle holder</span>');
       row.appendChild(opt('<img class="pm-thumb hd-thumb" src="img/holder-tiered.jpg" alt="">Tiered gold', tieredOut ? 'fully booked on ' + niceDate(avDate) : s.up === 'fd' ? WT.peso(FD.tiered[t]) : '', s.holder === 'tiered', function () { s.holder = 'tiered'; render(); }, tieredOut && s.holder !== 'tiered'));
       row.appendChild(opt('<img class="pm-thumb hd-thumb" src="img/holder-glass.jpg" alt="">Glass', glassOut ? 'fully booked on ' + niceDate(avDate) : s.up === 'fd' ? WT.peso(FD.glass[t]) : '', s.holder === 'glass', function () { s.holder = 'glass'; render(); }, glassOut && s.holder !== 'glass'));
@@ -794,11 +802,6 @@ var WT = (function () {
     if (s.up === 'fb' && !fbFaux() && !s.alc && !s.cld && !s.pic) {
       var xflSeason = !avDate || avDate <= XFL_UNTIL, xflOk = xflSeason && (!stockOn || freeOf('Christmas flower vases') >= NVt);
       if (!xflOk) s.xfl = false;
-      if (xflSeason) {
-        check('<img src="img/fb-xmas-vase.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Upgrade to Christmas flowers <small style="display:block;font-style:italic;opacity:.75">pine, red berries and eucalyptus in every vase, instead of peonies and carnations</small>', XFL[t], !!s.xfl, xflOk,
-          'Christmas flowers are fully booked on ' + niceDate(avDate) + '.', function (v) { s.xfl = v; });
-        try { eb.lastChild.classList.add('q-swap'); } catch (e) {}
-      }
     } else s.xfl = false;
     var xw = $('qXday');
     if (xw) {
@@ -862,7 +865,7 @@ var WT = (function () {
       NV + (NV > 1 ? ' LED pillar candles, one at every vase' : ' LED pillar candle'), [0, 10, 20, 20][t] + ' LED tea lights');
     incG.push(NT + ' ' + (s.taper === 'red' ? 'red' : s.taper ? 'pink' : 'cream') + ' LED taper candles');
     incG.push(s.up === 'none' ? NT + ' gold candle holders' : holderTxt);
-    if (s.up === 'fb') incG.push.apply(incG, fbFaux() ? [napTxt()] : [(s.mat === 'gold' ? 'Gold' : 'Jute') + ' placemats', napTxt(), 'Printed name cards with your guests’ names']);
+    if (s.up === 'fb') incG.push.apply(incG, fbFaux() ? [napTxt()] : [(s.mat === 'gold' ? 'Gold' : 'Jute') + ' placemats', napTxt(), (cardsOk() && cardKind() === 'fold' ? 'Folded name cards' : 'Name cards in wooden holders') + ', printed with your guests’ names']);
     incG.push('Spare batteries and a setup guide card');
     incG.push('24-hour rental, starting when you receive the items');
     if (s.pic) {

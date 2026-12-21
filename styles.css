@@ -973,3 +973,6 @@ input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and
 /* lining numbers everywhere (no small old-style digits) */
 body{font-variant-numeric:lining-nums}
 .q-opt small{display:block}.q-opt small::first-letter{text-transform:uppercase}
+
+/* photo rows (flowers, candles) on phones: label above, 3 cards across the full width */
+@media (max-width:480px){.q-subrow.q-uni{padding-left:0;gap:8px}.q-subrow.q-uni .lbl{position:static;grid-column:1/-1;width:auto;margin:6px 0 0}}

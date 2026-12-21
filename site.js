@@ -225,14 +225,14 @@ var WT = (function () {
       if (c.ala) ALA.forEach(function (it) { var q = (s.ala[it.id] || 0) + (extra === it.id ? 1 : 0); if (q) add(SETS[it.id][0], q * SETS[it.id][1]); });
       return n;
     }
-    if (c.gerb && c.up !== 'fb') { add('Small glass vases', 2 * NV); add('Gerberas', 4 * NV); }   // gerbera swap: each acrylic vase -> 2 small glass vases, 2 gerberas each
+    if (c.gerb) { add('Small glass vases', 2 * NV); add('Gerberas', 4 * NV); }   // gerbera swap: each vase -> 2 small glass vases, 2 gerberas each (Standard, Fairy Dust, Full Bloom)
     else {
     add(c.up === 'fb' ? 'Glass vases' : 'Clear acrylic vases', NV);   // Full Bloom uses glass vases
     if (c.up !== 'fb') { add('Ivory roses', 3 * NV); add('Eucalyptus stems', 3 * NV); add('Ivory carnations', 3 * NV); }
     }
     if (c.up === 'fb') {
-      if (c.xfl) add('Christmas flower vases', NV); else add('Ivory carnations', 3 * NV);
-      add('Eucalyptus stems', 3 * NV);
+      if (!c.gerb) { if (c.xfl) add('Christmas flower vases', NV); else add('Ivory carnations', 3 * NV);
+      add('Eucalyptus stems', 3 * NV); }
       add('LED pillar candles', NV); add('LED tea lights', [0, 10, 20, 20][t]); if (!fbFaux()) add(c.mat === 'jute' ? 'Jute placemats' : 'Sheer gold placemats', G);
       add(c.nap === 'red' ? 'Red satin napkins' : 'White cloth napkins', G); add(c.ring === 'gold' ? 'Gold napkin rings' : 'Leaf napkin rings', G);
       if (!fbFaux() && !napReplaces()) add('Name card holders', G);
@@ -320,8 +320,8 @@ var WT = (function () {
     var t = s.tier, v = tsPrice();
     if (!s.cld && s.layer && s.runner != null) v += layerFee(t);
     if (!s.cld && !s.pic && s.taper) v += TAPER[t];
-    if (!s.cld && !s.pic && s.up !== 'fb' && s.gerb) v += GERB[t];
-    if (s.up === 'fb' && s.xfl) v += XFL[t];
+    if (!s.cld && !s.pic && s.gerb) v += GERB[t];
+    if (s.up === 'fb' && s.xfl && !s.gerb) v += XFL[t];
     if (s.pic) v += (s.picTable ? PIC.table : 0) + (s.picCloth ? PIC.cloth : 0);
     v += (s.ala.cakestand || 0) * 100;
     return v;
@@ -696,24 +696,52 @@ var WT = (function () {
       sub.appendChild(pf);
       sub.appendChild(WT.el('p', 'q-note', 'Same price for both. Every picnic comes with 10 brown seat cushions.'));
     }
+    function uniRow(r) {   // photo rows (flowers, candles): same 3-column grid and same card size for every style
+      r.classList.add('q-uni'); r.style.display = 'grid'; r.style.gridTemplateColumns = 'repeat(3,minmax(0,1fr))';
+      [].forEach.call(r.querySelectorAll('.q-opt'), function (b) { b.style.minWidth = '0'; b.style.padding = '9px 10px'; var im = b.querySelector('img'); if (im) { im.style.width = '100%'; im.style.height = 'auto'; im.style.aspectRatio = '1'; } });
+    }
+    function candleRow() {   // Candles: cream (default), pink or red (+₱150 / ₱300 / ₱450), in Your style choices
+      if (s.cld || s.pic || s.alc) return;
+      var cOut = stockOn && freeOf('Cream LED taper candles') < NTt, pOut = stockOn && freeOf('Pink LED taper candles') < NTt, rOut = stockOn && freeOf('Red LED taper candles') < NTt;
+      if (s.taper === true) s.taper = 'pink';
+      if (cOut && !pOut && s.taper !== 'red') s.taper = 'pink';
+      if (pOut && s.taper === 'pink') s.taper = false;
+      if (rOut && s.taper === 'red') s.taper = false;
+      var cr = WT.el('div', 'q-subrow', '<span class="lbl">Candles</span>');
+      var th = function (f) { return '<img class="pm-thumb" src="img/' + f + '" alt="" style="width:110px;height:110px">'; };
+      cr.appendChild(opt(th('taper-cream.jpg') + 'Cream', cOut ? 'Fully booked on ' + niceDate(avDate) : 'Default', !s.taper, function () { s.taper = false; render(); }, cOut && !!s.taper));
+      cr.appendChild(opt(th('taper-pink.jpg') + 'Pink', pOut ? 'Fully booked on ' + niceDate(avDate) : '+' + WT.peso(TAPER[t]), s.taper === 'pink', function () { s.taper = 'pink'; render(); }, pOut && s.taper !== 'pink'));
+      cr.appendChild(opt(th('taper-red.jpg') + 'Red', rOut ? 'Fully booked on ' + niceDate(avDate) : '+' + WT.peso(TAPER[t]), s.taper === 'red', function () { s.taper = 'red'; render(); }, rOut && s.taper !== 'red'));
+      uniRow(cr);
+      sub.appendChild(cr);
+    }
     if (!s.cld && !s.pic && !s.alc && (s.up === 'none' || s.up === 'fd')) {   // Flowers: roses (included) or gerberas (+₱300, 10–15 guests)
       var gOk0 = t === 1 && (!stockOn || (freeOf('Gerberas') >= 16 && freeOf('Small glass vases') >= 8));
       if (!gOk0) s.gerb = false;
       var rfs = WT.el('div', 'q-subrow', '<span class="lbl">Flowers</span>');
       rfs.appendChild(opt('<img class="pm-thumb" src="img/rose-vase.jpg" alt="" style="width:110px;height:110px">Roses & carnations', 'Default', !s.gerb, function () { s.gerb = false; render(); }));
       rfs.appendChild(opt('<img class="pm-thumb" src="img/gerbera-vase.jpg" alt="" style="width:110px;height:110px">Gerberas', t !== 1 ? 'For 10–15 guests only' : gOk0 ? '+' + WT.peso(GERB[1]) + '<span style="display:block;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;opacity:.85;margin-top:3px">Each vase becomes 2 small vases with 2 gerberas each</span>' : 'fully booked on ' + niceDate(avDate), !!s.gerb, function () { s.gerb = true; render(); }, !gOk0 && !s.gerb));
+      uniRow(rfs);
       sub.appendChild(rfs);
     }
+    if (s.up === 'none') candleRow();
     if (s.up !== 'none') {
-      if (s.up === 'fb' && !fbFaux() && (!avDate || avDate <= XFL_UNTIL)) {   // Christmas flowers (until end of January)
-        var xOk0 = !stockOn || freeOf('Christmas flower vases') >= NVt;
+      if (s.up === 'fb' && !fbFaux()) {   // Full Bloom flowers: peonies (default), gerberas (+₱300, 10–15 guests), Christmas (until end of January)
+        var xSeason = !avDate || avDate <= XFL_UNTIL;
+        var xOk0 = xSeason && (!stockOn || freeOf('Christmas flower vases') >= NVt);
         if (!xOk0) s.xfl = false;
+        var gOkF = t === 1 && (!stockOn || (freeOf('Gerberas') >= 16 && freeOf('Small glass vases') >= 8));
+        if (!gOkF) s.gerb = false;
+        if (s.gerb) s.xfl = false;
         var rf = WT.el('div', 'q-subrow', '<span class="lbl">Flowers</span>');
         var pfl = fbFlowers(t), pcol = pfl ? Object.keys(pfl) : [];
-        rf.appendChild(opt('<img class="pm-thumb" src="img/fb-peony-vase.jpg" alt="" style="width:110px;height:110px">Peonies', 'Default · ' + (pcol.length ? pcol.join(' & ') + ' to match your runner' + (pcol.length > 1 ? 's' : '') : 'Colors match your runner(s)'), !s.xfl, function () { s.xfl = false; render(); }));
-        rf.appendChild(opt('<img class="pm-thumb" src="img/fb-xmas-vase.jpg" alt="" style="width:110px;height:110px;object-position:center center">Christmas', xOk0 ? '+' + WT.peso(XFL[t]) : 'fully booked on ' + niceDate(avDate), !!s.xfl, function () { s.xfl = true; render(); }, !xOk0 && !s.xfl));
+        rf.appendChild(opt('<img class="pm-thumb" src="img/fb-peony-vase.jpg" alt="" style="width:110px;height:110px">Peonies', 'Default · ' + (pcol.length ? pcol.join(' & ') + ' to match your runner' + (pcol.length > 1 ? 's' : '') : 'Colors match your runner(s)'), !s.xfl && !s.gerb, function () { s.xfl = false; s.gerb = false; render(); }));
+        rf.appendChild(opt('<img class="pm-thumb" src="img/gerbera-vase.jpg" alt="" style="width:110px;height:110px">Gerberas', t !== 1 ? 'For 10–15 guests only' : gOkF ? '+' + WT.peso(GERB[1]) + '<span style="display:block;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;opacity:.85;margin-top:3px">Each vase becomes 2 small vases with 2 gerberas each</span>' : 'Fully booked on ' + niceDate(avDate), !!s.gerb, function () { s.gerb = true; s.xfl = false; render(); }, !gOkF && !s.gerb));
+        if (xSeason) rf.appendChild(opt('<img class="pm-thumb" src="img/fb-xmas-vase.jpg" alt="" style="width:110px;height:110px;object-position:center center">Christmas', xOk0 ? '+' + WT.peso(XFL[t]) : 'Fully booked on ' + niceDate(avDate), !!s.xfl, function () { s.xfl = true; s.gerb = false; render(); }, !xOk0 && !s.xfl));
+        uniRow(rf);
         sub.appendChild(rf);
       }
+      candleRow();
       var row = WT.el('div', 'q-subrow', '<span class="lbl">Candle holder</span>');
       row.appendChild(opt('<img class="pm-thumb hd-thumb" src="img/holder-tiered.jpg" alt="">Tiered gold', tieredOut ? 'Fully booked on ' + niceDate(avDate) : s.up === 'fd' ? WT.peso(FD.tiered[t]) : '', s.holder === 'tiered', function () { s.holder = 'tiered'; render(); }, tieredOut && s.holder !== 'tiered'));
       row.appendChild(opt('<img class="pm-thumb hd-thumb" src="img/holder-glass.jpg" alt="">Glass', glassOut ? 'Fully booked on ' + niceDate(avDate) : s.up === 'fd' ? WT.peso(FD.glass[t]) : '', s.holder === 'glass', function () { s.holder = 'glass'; render(); }, glassOut && s.holder !== 'glass'));
@@ -806,16 +834,16 @@ var WT = (function () {
       check('<img src="img/pic-table-s.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Extra wooden table <small style="display:inline">(90 × 60 cm, about 10 kg)</small>', PIC.table, s.picTable, true, '', function (v) { s.picTable = v; });
       check('White satin tablecloth', PIC.cloth, s.picCloth, !clothOut, 'Fully booked on ' + niceDate(avDate) + '.', function (v) { s.picCloth = v; });
     }
-    if (!s.cld && !s.pic) check('<img src="img/taper-pink.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Upgrade to pink LED taper candles <small style="display:block;font-style:italic;opacity:.75">instead of cream, same number of candles</small>', TAPER[t], s.taper === 'pink', pinkOk, pinkForced ? 'Our cream candles are fully booked on ' + niceDate(avDate) + ', so your table comes with pink LED taper candles.' : 'Pink candles are fully booked on ' + niceDate(avDate) + '.', function (v) { s.taper = v ? 'pink' : false; }, pinkForced);
-    try { if (!s.cld && !s.pic && eb.lastChild) eb.lastChild.classList.add('q-swap'); } catch (e) {}
-    if (!s.cld && !s.pic) check('<img src="img/taper-red.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Upgrade to red LED taper candles <small style="display:block;font-style:italic;opacity:.75">instead of cream, same number of candles</small>', TAPER[t], s.taper === 'red', redOk, 'Red candles are fully booked on ' + niceDate(avDate) + '.', function (v) { s.taper = v ? 'red' : false; });
-    try { if (!s.cld && !s.pic && eb.lastChild) eb.lastChild.classList.add('q-swap'); } catch (e) {}
-    if (!s.cld && !s.pic && !s.alc && (s.up === 'none' || s.up === 'fd')) {
+    if (!s.cld && !s.pic && s.alc) check('<img src="img/taper-pink.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Upgrade to pink LED taper candles <small style="display:block;font-style:italic;opacity:.75">instead of cream, same number of candles</small>', TAPER[t], s.taper === 'pink', pinkOk, pinkForced ? 'Our cream candles are fully booked on ' + niceDate(avDate) + ', so your table comes with pink LED taper candles.' : 'Pink candles are fully booked on ' + niceDate(avDate) + '.', function (v) { s.taper = v ? 'pink' : false; }, pinkForced);
+    try { if (!s.cld && !s.pic && s.alc && eb.lastChild) eb.lastChild.classList.add('q-swap'); } catch (e) {}
+    if (!s.cld && !s.pic && s.alc) check('<img src="img/taper-red.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Upgrade to red LED taper candles <small style="display:block;font-style:italic;opacity:.75">instead of cream, same number of candles</small>', TAPER[t], s.taper === 'red', redOk, 'Red candles are fully booked on ' + niceDate(avDate) + '.', function (v) { s.taper = v ? 'red' : false; });
+    try { if (!s.cld && !s.pic && s.alc && eb.lastChild) eb.lastChild.classList.add('q-swap'); } catch (e) {}
+    if (!s.cld && !s.pic && !s.alc && (s.up === 'none' || s.up === 'fd' || (s.up === 'fb' && !fbFaux()))) {
       if (!(t === 1 && (!stockOn || (freeOf('Gerberas') >= 16 && freeOf('Small glass vases') >= 8)))) s.gerb = false;
     } else s.gerb = false;
     if (s.up === 'fb' && !fbFaux() && !s.alc && !s.cld && !s.pic) {
       var xflSeason = !avDate || avDate <= XFL_UNTIL, xflOk = xflSeason && (!stockOn || freeOf('Christmas flower vases') >= NVt);
-      if (!xflOk) s.xfl = false;
+      if (!xflOk || s.gerb) s.xfl = false;
     } else s.xfl = false;
     var xw = $('qXday');
     if (xw) {
@@ -871,9 +899,10 @@ var WT = (function () {
     var holderTxt = NT + ' ' + (s.holder === 'tiered' ? 'tiered gold' : 'glass') + ' candle holders with ' + ribTxt;
     var incG = [
       NR + (NR > 1 ? ' runners' : ' runner') + (R ? ' in ' + runnerName : ''),
-      s.gerb && s.up !== 'fb' ? (2 * NV) + ' small glass vases with faux gerberas (2 each)' : NV + (s.up === 'fb' ? (NV > 1 ? ' glass vases' : ' glass vase') : (NV > 1 ? ' clear acrylic vases' : ' clear acrylic vase')) + (s.up === 'fb' ? '' : ' with faux flowers (3 ivory roses, 3 eucalyptus, 3 ivory carnations each)')
+      s.gerb ? (2 * NV) + ' small glass vases with faux gerberas (2 each)' : NV + (s.up === 'fb' ? (NV > 1 ? ' glass vases' : ' glass vase') : (NV > 1 ? ' clear acrylic vases' : ' clear acrylic vase')) + (s.up === 'fb' ? '' : ' with faux flowers (3 ivory roses, 3 eucalyptus, 3 ivory carnations each)')
     ];
     if (s.up === 'fb' && s.xfl) incG.push(NV + (NV > 1 ? ' Christmas flower arrangements, one at every vase' : ' Christmas flower arrangement') + ' (pine, red berries and eucalyptus)');
+    else if (s.up === 'fb' && s.gerb) incG.push(NV + (NV > 1 ? ' LED pillar candles' : ' LED pillar candle'), [0, 10, 20, 20][t] + ' LED tea lights');
     else if (s.up === 'fb') incG.push(
       NV + (NV > 1 ? ' faux flower arrangements, one at every vase' : ' faux flower arrangement') + ' (3 ' + (fbFlowers(t) ? Object.keys(fbFlowers(t)).join(' + ').toLowerCase() : 'colored') + (fbFlowers(t) && Object.keys(fbFlowers(t)).join() === 'Black' ? ' roses' : ' peonies') + ' to match your runner, 3 ivory carnations and 3 eucalyptus each)',
       NV + (NV > 1 ? ' LED pillar candles, one at every vase' : ' LED pillar candle'), [0, 10, 20, 20][t] + ' LED tea lights');

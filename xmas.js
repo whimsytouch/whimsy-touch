@@ -20,9 +20,10 @@
   // name cards (wooden holders included) and napkin cards
   var NAPSHAPE = { oval: 'Oval', arch: 'Arch', wavy: 'Wavy', rect: 'Rectangle' };
   function guestsN() { return s.k === 'willow' ? 15 : 10 * s.sets; }
-  function foldP() { return guestsN() * 10; }
-  function napP(lay) { var own = { 10: 150, 15: 250, 20: 300 }[guestsN()]; return own + ((lay || s.lay) === 'design' ? 100 : 0); }
-  function cardsP() { return (s.card === 'fold' ? foldP() : 0) + (s.nap !== 'none' ? napP() : 0); }
+  function foldP() { return guestsN() <= 15 ? 100 : 150; }
+  function useFold() { return s.card === 'fold' && s.nap === 'none'; }   // napkin cards replace the name cards
+  function napP(lay) { var own = 300; return own + ((lay || s.lay) === 'design' ? 100 : 0); }
+  function cardsP() { return (useFold() ? foldP() : 0) + (s.nap !== 'none' ? napP() : 0); }
   function napTxt() { return 'Napkin cards · ' + NAPSHAPE[s.nap] + (s.lay === 'design' ? ' · designed by us' : ' · your layout'); }
 
   // design tiles (overview) + one detail view at a time
@@ -159,7 +160,10 @@
     var th = function (src) { return '<img class="xm-th" src="' + src + '" alt="">'; };
     nb.appendChild(opt(th('img/namecard-wood.jpg') + 'Wooden holder', 'Included', s.card !== 'fold', function () { s.card = 'wood'; render(); }));
     nb.appendChild(opt(th('img/namecard-fold.jpg') + 'Folded card', '+' + P(foldP()), s.card === 'fold', function () { s.card = 'fold'; render(); }));
-    var nd = $('xmNameDes'); if (nd) { nd.innerHTML = ''; nd.appendChild(opt('Designed by us', '<span style="display:block;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;opacity:.85;margin-top:3px">Our signature design</span>', !s.ncOwn, function () { s.ncOwn = false; render(); })); nd.appendChild(opt('I’ll send my design', '<span style="display:block;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;opacity:.85;margin-top:3px">Send your HD file after booking</span>', !!s.ncOwn, function () { s.ncOwn = true; render(); })); }
+    var rep = s.nap !== 'none'; nb.hidden = rep; if (nb.previousElementSibling) nb.previousElementSibling.hidden = rep;
+    var rn = $('xmNameRep'); if (!rn) { rn = document.createElement('p'); rn.id = 'xmNameRep'; rn.className = 'xm-msg'; nb.parentNode.insertBefore(rn, nb.nextSibling); } rn.hidden = !rep; rn.textContent = 'Your napkin cards replace the included name cards. Tap your napkin card again to go back to name cards.';
+    var nd = $('xmNameDes'); if (nd) { nd.hidden = rep; if (nd.previousElementSibling) nd.previousElementSibling.hidden = rep; }
+    if (nd) { nd.innerHTML = ''; nd.appendChild(opt('Designed by us', '<span style="display:block;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;opacity:.85;margin-top:3px">Our signature design</span>', !s.ncOwn, function () { s.ncOwn = false; render(); })); nd.appendChild(opt('I’ll send my design', '<span style="display:block;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;opacity:.85;margin-top:3px">Send your HD file after booking</span>', !!s.ncOwn, function () { s.ncOwn = true; render(); })); }
     Object.keys(NAPSHAPE).forEach(function (k) { np.appendChild(opt(th('img/napcard-' + k + '.jpg') + NAPSHAPE[k], 'From +' + P(napP('own')), s.nap === k, function () { s.nap = s.nap === k ? 'none' : k; render(); })); });
     nl.hidden = s.nap === 'none';
     if (s.nap !== 'none') {
@@ -172,7 +176,7 @@
     var d = D[s.k], rent = price(), dp = Math.round(rent / 2);
     sum.innerHTML = '<div><span>' + d.name + ' · ' + d.guests[s.sets - 1] + '</span><span>' + P(d.price[s.sets - 1]) + '</span></div>' +
       (s.gm ? '<div><span>Fairy Godmother Service</span><span>' + P(GM[s.sets - 1]) + '</span></div>' : '') +
-      (s.card === 'fold' ? '<div><span>Folded name cards</span><span>' + P(foldP()) + '</span></div>' : '') +
+      (useFold() ? '<div><span>Folded name cards</span><span>' + P(foldP()) + '</span></div>' : '') +
       (s.nap !== 'none' ? '<div><span>' + napTxt() + '</span><span>' + P(napP()) + '</span></div>' : '') +
       '<div><span>Security deposit (refundable)</span><span>' + P(DEP) + '</span></div>' +
       '<div class="t"><span>Total</span><span>' + P(rent + DEP) + '</span></div>' +
@@ -211,13 +215,14 @@
     var social = [fd.get('ig') ? 'IG: ' + String(fd.get('ig')).trim() : '', fd.get('fb') ? 'FB: ' + String(fd.get('fb')).trim() : ''].filter(String).join(' · ');
     var place = retPlace(fd);
     var pick = fd.get('pickup_when') + ', ' + t12(fd.get('pickup_time')) + (/^Next/.test(fd.get('pickup_when')) ? ' · pick up at: ' + place : '');
-    var inc = d.inc.map(function (x) { return x.replace(/^(\d+)/, function (n) { return String(+n * k); }).replace(/^1 (Pearl White|Cherry Red)/, k + ' $1').replace(/^1 green garland/, k + ' green garland'); });
+    var inc0 = s.nap !== 'none' ? d.inc.filter(function (x) { return !/name card/i.test(x); }).concat(['Napkin cards for every guest (instead of name cards)']) : d.inc;
+    var inc = inc0.map(function (x) { return x.replace(/^(\d+)/, function (n) { return String(+n * k); }).replace(/^1 (Pearl White|Cherry Red)/, k + ' $1').replace(/^1 green garland/, k + ' green garland'); });
     var order = 'WHIMSY CHRISTMAS: ' + d.name + ' · ' + d.guests[k - 1] + (s.k === 'ember' ? ' · ' + k + (k > 1 ? ' sets' : ' set') : '') + ': ' + P(d.price[k - 1]) + '\n' +
       inc.map(function (x) { return '   – ' + x; }).join('\n') + '\n' +
       (s.gm ? '• Setup: Fairy Godmother Service — ' + P(GM[k - 1]) + '\n' : '• Setup: DIY with our setup guide card\n') +
-      (s.card === 'fold' ? '• Folded name cards — +' + P(foldP()) + '\n' : '') + (s.ncOwn ? '• Name cards: your own design\n' : '') + (s.nap !== 'none' ? '• ' + napTxt() + ' — +' + P(napP()) + '\n' : '') +
+      (useFold() ? '• Folded name cards — +' + P(foldP()) + '\n' : '') + (s.ncOwn && s.nap === 'none' ? '• Name cards: your own design\n' : '') + (s.nap !== 'none' ? '• ' + napTxt() + ' — +' + P(napP()) + '\n' : '') +
       '• Security deposit (refundable): ' + P(DEP) + '\nTotal: ' + P(rent + DEP) + ' (' + P(rent) + ' rental + ' + P(DEP) + ' refundable deposit)\nPickup: ' + pick;
-    var summary = 'Booking summary (Ref: ' + ref + ')\n• ' + d.name + ' Christmas table for ' + d.guests[k - 1] + ': ' + P(d.price[k - 1]) + '\n' + (s.gm ? '• Fairy Godmother Service: ' + P(GM[k - 1]) + '\n' : '') + (s.card === 'fold' ? '• Folded name cards: ' + P(foldP()) + '\n' : '') + (s.nap !== 'none' ? '• ' + napTxt() + ': ' + P(napP()) + '\n' : '') +
+    var summary = 'Booking summary (Ref: ' + ref + ')\n• ' + d.name + ' Christmas table for ' + d.guests[k - 1] + ': ' + P(d.price[k - 1]) + '\n' + (s.gm ? '• Fairy Godmother Service: ' + P(GM[k - 1]) + '\n' : '') + (useFold() ? '• Folded name cards: ' + P(foldP()) + '\n' : '') + (s.nap !== 'none' ? '• ' + napTxt() + ': ' + P(napP()) + '\n' : '') +
       '• Security deposit (refundable): ' + P(DEP) + '\nTotal: ' + P(rent + DEP) + '\n\nDate: ' + MO[dd.getMonth()] + ' ' + dd.getDate() + ', ' + dd.getFullYear() + (s.gm ? '\nReservation: ' + t12(fd.get('time')) + ' at ' + fd.get('venue_name') + ' (we\'ll arrive 1–2 hours before to set up)' : '\nDelivery: ' + t12(fd.get('time')) + ' at ' + fd.get('venue_name')) + '\nPickup: ' + pick + '\n' +
       (s.gm ? '' : 'Delivery fee is paid directly to the rider (Grab rate).\n');
     var pay = 'Hi ' + first + '! Thank you for booking with Whimsy Touch 🌸\n\n' + summary + '\nTo lock in your date, please send the ' + P(dp) + ' downpayment through the QR above. The remaining ' + P(rest) + ' is due on ' + dueTxt + '.';

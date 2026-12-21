@@ -77,3 +77,4 @@
  .xm-dn{font-size:44px}}
 .q-grid[hidden]{display:none!important}
 .xm-o small::first-letter{text-transform:uppercase}
+.xm-opts[hidden],.xm-msg[hidden]{display:none!important}

@@ -164,7 +164,7 @@ var WT = (function () {
   var FD = { tiered: [60, 200, 250], glass: [100, 350, 500] }, FB = [700, 1000, 2000];
   // Full Bloom price change: bookings made from Dec 1, 2026 use the new rate (10–15 ₱2,500 · 15–30 stays ₱4,000)
   
-  var XFL = [0, 150, 300, 450], XFL_UNTIL = '2027-01-31';   // Full Bloom Christmas flower swap (pine, red berries, eucalyptus), until end of January
+  var XFL = [0, 300, 500, 700], XFL_UNTIL = '2027-01-31';   // Full Bloom Christmas flower swap (pine, red berries, eucalyptus), until end of January
   var GERB = [0, 300, 0, 0];   // gerbera vase swap, 10–15 guests only (stock: 30 gerberas)
   var TAPER = [50, 150, 300, 450], GM = [1000, 1000, 1500], LAYER_PER_RUNNER = 200;
   // layering: ₱200 for every runner in the gathering
@@ -203,7 +203,7 @@ var WT = (function () {
     var fl = fbFlowers(t); if (!fl) return 'not with ' + RUN[s.runner].name;
     var own = (AV && AV.flowers) || FLOWER_STOCK, cols = Object.keys(fl), need = 3 * [1, 4, 8, 12][t];
     var owned = cols.reduce(function (a, c) { return a + (own[c] || 0); }, 0);
-    if (owned < need) return 'not available for ' + GUESTS[t] + ' in this color';
+    if (owned < need) return 'Not available for ' + GUESTS[t] + ' in this color';
     if (avDate && cols.some(function (c) { return freeOf(flowerKey(c)) < (own[c] || 0); })) return 'flowers fully booked on ' + niceDate(avDate);
     return '';
   }
@@ -310,7 +310,7 @@ var WT = (function () {
     return ncIncluded() ? (kind === 'fold' ? FOLD[t] : 0) : NC_ADD[t] + (kind === 'fold' ? FOLD_X[t] : 0);
   }
   function napCardPrice(t, lay) { var own = (lay || s.napLay) !== 'design'; if (s.cld && !s.pic) return t === 3 ? (own ? 600 : 700) : (own ? 300 : 400); return NAPC[own ? 'own' : 'design'][s.pic ? 1 : t]; }
-  function nameLine() { var k = cardKind(); return k === 'none' ? '' : k === 'fold' ? 'Folded name cards' : 'Name cards in wooden holders'; }
+  function nameLine() { var k = cardKind(); return k === 'none' ? '' : (k === 'fold' ? 'Folded name cards' : 'Name cards in wooden holders') + (s.ncOwn ? ' · your own design' : ''); }
   // rental items only: no security deposit, delivery, Fairy Godmother (labor) or disposable napkins
   function rentalItems() {
     var t = s.tier, v = tsPrice();
@@ -531,7 +531,7 @@ var WT = (function () {
       if (i === 0) return;   // Sweetheart is no longer offered
       var tOk = !avDate || tierOk(i), noUp = s.up !== 'none' && i === 3;
       var add = s.up === 'fd' ? FD.tiered[i] : s.up === 'fb' && i < 3 ? fbPrice(i) : 0;
-      var sub = noUp ? 'not available for ' + STYLE_NAME[s.up] : !tOk ? 'fully booked on ' + niceDate(avDate) : (s.up === 'fd' ? 'from ' : '') + WT.peso(BASE[i] + add) + ' · ' + ['', '1 table', 'up to 3 tables', 'up to 4 tables'][i];
+      var sub = noUp ? 'Not available for ' + STYLE_NAME[s.up] : !tOk ? 'Fully booked on ' + niceDate(avDate) : (s.up === 'fd' ? 'from ' : '') + WT.peso(BASE[i] + add) + ' · ' + ['', '1 table', 'up to 3 tables', 'up to 4 tables'][i];
       tierBox.appendChild(opt(GUESTS[i], sub, !s.alc && t === i, function () { s.tier = i; s.alc = false; render(); }, (noUp || !tOk) && t !== i));
     });
     document.querySelectorAll('.q-pkg').forEach(function (f) { f.hidden = s.alc; });
@@ -665,13 +665,13 @@ var WT = (function () {
       var sNote0 = $('qStyleNote'); if (sNote0) { sNote0.textContent = styleMsg; sNote0.classList.toggle('warn', !!styleMsg); }
     } else if (stB) {
       stB.innerHTML = '';
-      var xm = WT.el('a', 'st-opt st-xmas', '<img src="img/xm-ember-1-s.jpg" alt=""><span>Whimsy Christmas<small>from ₱2,500 · until January</small></span>'); xm.href = 'christmas.html';
+      var xm = WT.el('a', 'st-opt st-xmas', '<img src="img/xm-ember-1-s.jpg" alt=""><span>Whimsy Christmas<small>from ₱2,500 · until January</small></span>'); xm.href = 'christmas.html'; xm.addEventListener('click', function (e) { if (window.WT_XMAS_OPEN) { e.preventDefault(); window.WT_XMAS_OPEN(); } });
       stB.appendChild(xm);
       [['cld', 'Calla Lily Dream', 'img/cld-main-s.jpg', WT.peso(CLD.price) + ' · special', false],
-       ['fb', 'Full Bloom', 'img/ts-fb-1-s.jpg', t === 3 ? 'not available for 30–40 guests' : !fbOpen() ? 'not available on ' + niceDate(avDate) : fbItemsOut ? 'fully booked on ' + niceDate(avDate) : 'from ' + WT.peso(BASE[1] + fbPrice(1)) + (fbFaux() ? ' · special' : ''), t === 3 || !fbOpen() || fbItemsOut],
+       ['fb', 'Full Bloom', 'img/ts-fb-1-s.jpg', t === 3 ? 'not available for 30–40 guests' : !fbOpen() ? 'Not available on ' + niceDate(avDate) : fbItemsOut ? 'Fully booked on ' + niceDate(avDate) : 'from ' + WT.peso(BASE[1] + fbPrice(1)) + (fbFaux() ? ' · special' : ''), t === 3 || !fbOpen() || fbItemsOut],
        ['fd', 'Fairy Dust', 'img/ts-fd-1-s.jpg', 'from ' + WT.peso(BASE[1] + FD.tiered[1]), false],
        ['none', 'Standard Whimsy', 'img/ts-std-1-s.jpg', 'from ' + WT.peso(BASE[1]), shortGoldOut && t < 3 && !(tieredOut && glassOut)],
-       ['pic', 'Whimsy Picnic', 'img/pic-main-1-s.jpg', picBooked() ? 'fully booked on ' + niceDate(avDate) : WT.peso(PIC.price) + ' · up to 10', picBooked()]].forEach(function (x) {
+       ['pic', 'Whimsy Picnic', 'img/pic-main-1-s.jpg', picBooked() ? 'Fully booked on ' + niceDate(avDate) : WT.peso(PIC.price) + ' · up to 10', picBooked()]].forEach(function (x) {
         var on = x[0] === 'pic' ? !!s.pic : x[0] === 'cld' ? !!s.cld && !s.pic : !s.cld && !s.pic && !s.alc && s.up === x[0];
         var b = WT.el('button', 'st-opt', '<img src="' + x[2] + '" alt=""><span>' + x[1] + '<small>' + x[3] + '</small></span>');
         b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -687,23 +687,32 @@ var WT = (function () {
       if (s.picFl === 'gerbera' && gerOut && !roseOut) s.picFl = 'roses';
       if (s.picFl === 'roses' && roseOut && !gerOut) s.picFl = 'gerbera';
       var pf = WT.el('div', 'q-subrow', '<span class="lbl">Flowers</span>');
-      pf.appendChild(opt('<img class="pm-thumb" src="img/pic-main-8-s.jpg" alt="">Gerberas', gerOut ? 'fully booked on ' + niceDate(avDate) : '2 per vase', s.picFl === 'gerbera', function () { s.picFl = 'gerbera'; render(); }, gerOut && s.picFl !== 'gerbera'));
-      pf.appendChild(opt('<img class="pm-thumb" src="img/pic-brown-5-s.jpg" alt="">Ivory roses', roseOut ? 'fully booked on ' + niceDate(avDate) : '2 roses + 1 eucalyptus per vase', s.picFl === 'roses', function () { s.picFl = 'roses'; render(); }, roseOut && s.picFl !== 'roses'));
+      pf.appendChild(opt('<img class="pm-thumb" src="img/pic-main-8-s.jpg" alt="">Gerberas', gerOut ? 'Fully booked on ' + niceDate(avDate) : '2 per vase', s.picFl === 'gerbera', function () { s.picFl = 'gerbera'; render(); }, gerOut && s.picFl !== 'gerbera'));
+      pf.appendChild(opt('<img class="pm-thumb" src="img/pic-brown-5-s.jpg" alt="">Ivory roses', roseOut ? 'Fully booked on ' + niceDate(avDate) : '2 roses + 1 eucalyptus per vase', s.picFl === 'roses', function () { s.picFl = 'roses'; render(); }, roseOut && s.picFl !== 'roses'));
       sub.appendChild(pf);
       sub.appendChild(WT.el('p', 'q-note', 'Same price for both. Every picnic comes with 10 brown seat cushions.'));
+    }
+    if (!s.cld && !s.pic && !s.alc && (s.up === 'none' || s.up === 'fd')) {   // Flowers: roses (included) or gerberas (+₱300, 10–15 guests)
+      var gOk0 = t === 1 && (!stockOn || (freeOf('Gerberas') >= 16 && freeOf('Small glass vases') >= 8));
+      if (!gOk0) s.gerb = false;
+      var rfs = WT.el('div', 'q-subrow', '<span class="lbl">Flowers</span>');
+      rfs.appendChild(opt('<img class="pm-thumb" src="img/rose-vase.jpg" alt="" style="width:110px;height:110px">Roses & carnations', 'Default', !s.gerb, function () { s.gerb = false; render(); }));
+      rfs.appendChild(opt('<img class="pm-thumb" src="img/gerbera-vase.jpg" alt="" style="width:110px;height:110px">Gerberas', t !== 1 ? 'For 10–15 guests only' : gOk0 ? '+' + WT.peso(GERB[1]) + '<span style="display:block;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;opacity:.85;margin-top:3px">Each vase becomes 2 small vases with 2 gerberas each</span>' : 'fully booked on ' + niceDate(avDate), !!s.gerb, function () { s.gerb = true; render(); }, !gOk0 && !s.gerb));
+      sub.appendChild(rfs);
     }
     if (s.up !== 'none') {
       if (s.up === 'fb' && !fbFaux() && (!avDate || avDate <= XFL_UNTIL)) {   // Christmas flowers (until end of January)
         var xOk0 = !stockOn || freeOf('Christmas flower vases') >= NVt;
         if (!xOk0) s.xfl = false;
         var rf = WT.el('div', 'q-subrow', '<span class="lbl">Flowers</span>');
-        rf.appendChild(opt('<img class="pm-thumb" src="img/ts-fb-1-s.jpg" alt="" style="width:110px;height:110px">Peonies', 'matched to your runner', !s.xfl, function () { s.xfl = false; render(); }));
-        rf.appendChild(opt('<img class="pm-thumb" src="img/fb-xmas-vase.jpg" alt="" style="width:110px;height:110px;object-position:center center">Christmas', xOk0 ? 'pine & red berries · +' + WT.peso(XFL[t]) : 'fully booked on ' + niceDate(avDate), !!s.xfl, function () { s.xfl = true; render(); }, !xOk0 && !s.xfl));
+        var pfl = fbFlowers(t), pcol = pfl ? Object.keys(pfl) : [];
+        rf.appendChild(opt('<img class="pm-thumb" src="img/fb-peony-vase.jpg" alt="" style="width:110px;height:110px">Peonies', 'Default · ' + (pcol.length ? pcol.join(' & ') + ' to match your runner' + (pcol.length > 1 ? 's' : '') : 'Colors match your runner(s)'), !s.xfl, function () { s.xfl = false; render(); }));
+        rf.appendChild(opt('<img class="pm-thumb" src="img/fb-xmas-vase.jpg" alt="" style="width:110px;height:110px;object-position:center center">Christmas', xOk0 ? '+' + WT.peso(XFL[t]) : 'fully booked on ' + niceDate(avDate), !!s.xfl, function () { s.xfl = true; render(); }, !xOk0 && !s.xfl));
         sub.appendChild(rf);
       }
       var row = WT.el('div', 'q-subrow', '<span class="lbl">Candle holder</span>');
-      row.appendChild(opt('<img class="pm-thumb hd-thumb" src="img/holder-tiered.jpg" alt="">Tiered gold', tieredOut ? 'fully booked on ' + niceDate(avDate) : s.up === 'fd' ? WT.peso(FD.tiered[t]) : '', s.holder === 'tiered', function () { s.holder = 'tiered'; render(); }, tieredOut && s.holder !== 'tiered'));
-      row.appendChild(opt('<img class="pm-thumb hd-thumb" src="img/holder-glass.jpg" alt="">Glass', glassOut ? 'fully booked on ' + niceDate(avDate) : s.up === 'fd' ? WT.peso(FD.glass[t]) : '', s.holder === 'glass', function () { s.holder = 'glass'; render(); }, glassOut && s.holder !== 'glass'));
+      row.appendChild(opt('<img class="pm-thumb hd-thumb" src="img/holder-tiered.jpg" alt="">Tiered gold', tieredOut ? 'Fully booked on ' + niceDate(avDate) : s.up === 'fd' ? WT.peso(FD.tiered[t]) : '', s.holder === 'tiered', function () { s.holder = 'tiered'; render(); }, tieredOut && s.holder !== 'tiered'));
+      row.appendChild(opt('<img class="pm-thumb hd-thumb" src="img/holder-glass.jpg" alt="">Glass', glassOut ? 'Fully booked on ' + niceDate(avDate) : s.up === 'fd' ? WT.peso(FD.glass[t]) : '', s.holder === 'glass', function () { s.holder = 'glass'; render(); }, glassOut && s.holder !== 'glass'));
       sub.appendChild(row);
       {
         var rr = WT.el('div', 'q-subrow', '<span class="lbl">Ribbon</span>');
@@ -722,18 +731,18 @@ var WT = (function () {
       }
       if (s.up === 'fb' && !fbFaux()) {
         var row2 = WT.el('div', 'q-subrow', '<span class="lbl">Placemat</span>');
-        row2.appendChild(opt('<img class="pm-thumb" src="img/placemat-gold.jpg" alt="">Gold', goldMatOut ? 'fully booked on ' + niceDate(avDate) : '', s.mat === 'gold', function () { s.mat = 'gold'; render(); }, goldMatOut && s.mat !== 'gold'));
-        row2.appendChild(opt('<img class="pm-thumb" src="img/placemat-jute.jpg" alt="">Jute', juteOut ? 'fully booked on ' + niceDate(avDate) : '', s.mat === 'jute', function () { s.mat = 'jute'; render(); }, juteOut && s.mat !== 'jute'));
+        row2.appendChild(opt('<img class="pm-thumb" src="img/placemat-gold.jpg" alt="">Gold', goldMatOut ? 'Fully booked on ' + niceDate(avDate) : '', s.mat === 'gold', function () { s.mat = 'gold'; render(); }, goldMatOut && s.mat !== 'gold'));
+        row2.appendChild(opt('<img class="pm-thumb" src="img/placemat-jute.jpg" alt="">Jute', juteOut ? 'Fully booked on ' + niceDate(avDate) : '', s.mat === 'jute', function () { s.mat = 'jute'; render(); }, juteOut && s.mat !== 'jute'));
         sub.appendChild(row2);
       }
       if (s.up === 'fb') {
         var row3 = WT.el('div', 'q-subrow', '<span class="lbl">Napkin</span>');
-        row3.appendChild(opt('<img class="pm-thumb" src="img/napkin-white.jpg" alt="">White', whiteNapOut ? 'fully booked on ' + niceDate(avDate) : '', s.nap === 'white', function () { s.nap = 'white'; render(); }, whiteNapOut && s.nap !== 'white'));
-        row3.appendChild(opt('<img class="pm-thumb" src="img/napkin-red.jpg" alt="">Red satin', redNapOff ? 'up to 15 guests only' : redNapOut ? 'fully booked on ' + niceDate(avDate) : '', s.nap === 'red', function () { s.nap = 'red'; render(); }, (redNapOff || redNapOut) && s.nap !== 'red'));
+        row3.appendChild(opt('<img class="pm-thumb" src="img/napkin-white.jpg" alt="">White', whiteNapOut ? 'Fully booked on ' + niceDate(avDate) : '', s.nap === 'white', function () { s.nap = 'white'; render(); }, whiteNapOut && s.nap !== 'white'));
+        row3.appendChild(opt('<img class="pm-thumb" src="img/napkin-red.jpg" alt="">Red satin', redNapOff ? 'up to 15 guests only' : redNapOut ? 'Fully booked on ' + niceDate(avDate) : '', s.nap === 'red', function () { s.nap = 'red'; render(); }, (redNapOff || redNapOut) && s.nap !== 'red'));
         sub.appendChild(row3);
         var row4 = WT.el('div', 'q-subrow', '<span class="lbl">Napkin ring</span>');
-        row4.appendChild(opt('Leaf', leafOut ? 'fully booked on ' + niceDate(avDate) : '', s.ring === 'leaf', function () { s.ring = 'leaf'; render(); }, leafOut && s.ring !== 'leaf'));
-        row4.appendChild(opt('Gold', goldRingOff ? 'up to 15 guests only' : goldRingOut ? 'fully booked on ' + niceDate(avDate) : 'Limited', s.ring === 'gold', function () { s.ring = 'gold'; render(); }, (goldRingOff || goldRingOut) && s.ring !== 'gold'));
+        row4.appendChild(opt('Leaf', leafOut ? 'Fully booked on ' + niceDate(avDate) : '', s.ring === 'leaf', function () { s.ring = 'leaf'; render(); }, leafOut && s.ring !== 'leaf'));
+        row4.appendChild(opt('Gold', goldRingOff ? 'up to 15 guests only' : goldRingOut ? 'Fully booked on ' + niceDate(avDate) : 'Limited', s.ring === 'gold', function () { s.ring = 'gold'; render(); }, (goldRingOff || goldRingOut) && s.ring !== 'gold'));
         sub.appendChild(row4);
         if (!fbFaux() && todayStr_() < FB_NEW.from) sub.appendChild(WT.el('p', 'q-note', 'Full Bloom for 10–15 guests goes up to ₱2,500 for bookings made from Dec 1. Book now to keep today’s rate.'));
         if (goldRingOut) sub.appendChild(WT.el('p', 'q-note', 'Gold napkin rings are fully booked on ' + niceDate(avDate) + ', so only leaf rings are available.'));
@@ -741,27 +750,33 @@ var WT = (function () {
     }
     if (!s.alc && sameDay_()) sub.appendChild(WT.el('p', 'q-note', 'Folded name cards and napkin cards aren’t available for same-day bookings.' + (ncIncluded() ? ' Your name cards come in wooden holders' + (s.cld ? '.' : ' as usual.') : '')));
     if (cardsOk()) {
-      var inc0 = ncIncluded(), kind = cardKind(), sg = function (k) { var p = namePrice(k); return p ? '+' + WT.peso(p) : 'included'; };
+      var inc0 = ncIncluded(), kind = cardKind(), sg = function (k) { var p = namePrice(k); return p ? '+' + WT.peso(p) : 'Included'; };
       var rc = WT.el('div', 'q-subrow', '<span class="lbl">Name card</span>');
       if (!inc0) { var cn = opt('None', '', kind === 'none', function () { s.card = 'none'; render(); }); cn.classList.add('q-none'); rc.appendChild(cn); }
       rc.appendChild(opt('<img class="pm-thumb" src="img/namecard-wood.jpg" alt="">Wooden holder', sg('wood'), kind === 'wood', function () { s.card = 'wood'; render(); }));
       rc.appendChild(opt('<img class="pm-thumb" src="img/namecard-fold.jpg" alt="">Folded card', sg('fold'), kind === 'fold', function () { s.card = 'fold'; render(); }));
       sub.appendChild(rc);
+      if (kind !== 'none') {
+        var rd = WT.el('div', 'q-subrow q-two', '<span class="lbl">Name card design</span>');
+        rd.appendChild(opt('Designed by us', '<span style="display:block;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;opacity:.85;margin-top:3px">Our signature design</span>', !s.ncOwn, function () { s.ncOwn = false; render(); }));
+        rd.appendChild(opt('I’ll send my design', '<span style="display:block;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;opacity:.85;margin-top:3px">Send your HD file after booking</span>', !!s.ncOwn, function () { s.ncOwn = true; render(); }));
+        sub.appendChild(rd);
+      }
       var tN = s.pic ? 1 : t;
-      var rn = WT.el('div', 'q-subrow', '<span class="lbl">Napkin card</span>');
-      var nn = opt('None', '', s.napCard === 'none', function () { s.napCard = 'none'; render(); }); nn.classList.add('q-none'); rn.appendChild(nn);
+      var rn = WT.el('div', 'q-subrow', '<span class="lbl">Napkin card<small style="display:block;letter-spacing:.08em;opacity:.7;margin-top:2px">optional</small></span>');
       Object.keys(NAPSHAPE).forEach(function (k) {
-        rn.appendChild(opt('<img class="pm-thumb" src="img/napcard-' + k + '.jpg" alt="">' + NAPSHAPE[k], 'from +' + WT.peso(napCardPrice(tN, 'own')), s.napCard === k, function () { s.napCard = k; render(); }));
+        rn.appendChild(opt('<img class="pm-thumb" src="img/napcard-' + k + '.jpg" alt="">' + NAPSHAPE[k], 'From +' + WT.peso(napCardPrice(tN, 'own')), s.napCard === k, function () { s.napCard = s.napCard === k ? 'none' : k; render(); }));   // tap again to remove
       });
       sub.appendChild(rn);
       if (s.napCard !== 'none') {
-        var rl = WT.el('div', 'q-subrow q-two', '<span class="lbl">Card layout</span>');
-        rl.appendChild(opt('I’ll send my layout', '+' + WT.peso(napCardPrice(tN, 'own')), s.napLay !== 'design', function () { s.napLay = 'own'; render(); }));
-        rl.appendChild(opt('Design it for me', '+' + WT.peso(napCardPrice(tN, 'design')), s.napLay === 'design', function () { s.napLay = 'design'; render(); }));
+        var rl = WT.el('div', 'q-subrow q-two', '<span class="lbl">Napkin card layout</span>');
+        rl.appendChild(opt('I’ll send my layout', '+' + WT.peso(napCardPrice(tN, 'own')) + '<span style="display:block;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;opacity:.85;margin-top:3px">HD file (9 × 13 cm) via Google Drive or email</span>', s.napLay !== 'design', function () { s.napLay = 'own'; render(); }));
+        rl.appendChild(opt('Design it for me', '+' + WT.peso(napCardPrice(tN, 'design')) + '<span style="display:block;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;opacity:.85;margin-top:3px">Share your inspiration and we’ll send a draft for your review</span>', s.napLay === 'design', function () { s.napLay = 'design'; render(); }));
         sub.appendChild(rl);
       }
-      sub.appendChild(WT.el('p', 'q-note', (kind !== 'none' ? 'Name cards are printed with each guest’s name. ' : '') + (s.napCard === 'none' ? 'Napkin cards sit on each napkin with your event name and the guest’s name.' : s.napLay === 'design' ? 'We’ll design your napkin cards with your event name and each guest’s name, and send a preview for you to approve.' : 'Send your napkin card layout as an HD file (9 × 13 cm) through a Google Drive link or by email, at least 3 days before your event. Please don’t send it through Messenger, as it lowers the quality.') + (kind !== 'none' || s.napCard !== 'none' ? ' After booking, send your guest names on our Name Cards page.' : '')));
+      if (kind !== 'none' || s.napCard !== 'none') sub.appendChild(WT.el('p', 'q-note', 'Send your guest names on our Name Cards page after booking.'));
     }
+    try { var upFs3 = $('qUp').closest('fieldset'); if (upFs3 && !s.alc && sub.children.length) { upFs3.hidden = false; $('qUp').hidden = !!s.cld || (s.up === 'none' && !s.pic); } else if ($('qUp')) $('qUp').hidden = false; } catch (e) {}   // cards show for every style
     // 4 extras
     var eb = $('qExtras'); eb.innerHTML = '';
     var creamOut = stockOn && freeOf('Cream LED taper candles') < NTt, pinkOut = stockOn && freeOf('Pink LED taper candles') < NTt;
@@ -792,12 +807,7 @@ var WT = (function () {
     if (!s.cld && !s.pic) check('<img src="img/taper-red.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Upgrade to red LED taper candles <small style="display:block;font-style:italic;opacity:.75">instead of cream, same number of candles</small>', TAPER[t], s.taper === 'red', redOk, 'Red candles are fully booked on ' + niceDate(avDate) + '.', function (v) { s.taper = v ? 'red' : false; });
     try { if (!s.cld && !s.pic && eb.lastChild) eb.lastChild.classList.add('q-swap'); } catch (e) {}
     if (!s.cld && !s.pic && !s.alc && (s.up === 'none' || s.up === 'fd')) {
-      var gerbStockOk = !stockOn || (freeOf('Gerberas') >= 16 && freeOf('Small glass vases') >= 8);
-      var gerbOk = t === 1 && gerbStockOk;
-      if (!gerbOk) s.gerb = false;
-      check('🌼 Upgrade to gerbera vases <small style="display:block;font-style:italic;opacity:.75">each acrylic vase becomes 2 small glass vases with 2 faux gerberas each</small>', GERB[1], s.gerb, gerbOk,
-        t !== 1 ? 'Available for 10–15 guests only.' : 'Gerberas are fully booked on ' + niceDate(avDate) + '.', function (v) { s.gerb = v; });
-      try { eb.lastChild.classList.add('q-swap'); } catch (e) {}
+      if (!(t === 1 && (!stockOn || (freeOf('Gerberas') >= 16 && freeOf('Small glass vases') >= 8)))) s.gerb = false;
     } else s.gerb = false;
     if (s.up === 'fb' && !fbFaux() && !s.alc && !s.cld && !s.pic) {
       var xflSeason = !avDate || avDate <= XFL_UNTIL, xflOk = xflSeason && (!stockOn || freeOf('Christmas flower vases') >= NVt);
@@ -839,13 +849,13 @@ var WT = (function () {
     if (s.pic) {
       sb.appendChild(opt('I’ll pick it up', 'at Deca Cabantian · I set it up', !s.gm && s.picHow !== 'grab', function () { s.gm = false; s.picHow = 'pickup'; render(); }));
       sb.appendChild(opt('Request delivery', 'subject to availability · Grab Car rate', !s.gm && s.picHow === 'grab', function () { s.gm = false; s.picHow = 'grab'; render(); }));
-      sb.appendChild(opt('Fairy Godmother Service', GM_PAUSED ? 'paused for now' : gmOffDay ? 'not available on ' + niceDate(avDate) : 'we bring, set up & pack down · +' + WT.peso(PIC.gm), s.gm, function () { s.gm = true; render(); }, GM_PAUSED || gmOffDay));
+      sb.appendChild(opt('Fairy Godmother Service', GM_PAUSED ? 'paused for now' : gmOffDay ? 'Not available on ' + niceDate(avDate) : 'we bring, set up & pack down · +' + WT.peso(PIC.gm), s.gm, function () { s.gm = true; render(); }, GM_PAUSED || gmOffDay));
       $('qSetupNote').textContent = s.gm ? 'Only within our picnic area: free delivery between Crocodile Park, Azuela and Indangan. Farther venues are ₱25/km each way, worked out from your Google Maps pin on the next step.'
         : s.picHow === 'grab' ? 'The picnic is pickup only. Delivery is subject to availability, and the delivery fee follows the Grab Car rate for your location. We’ll confirm it with you after you book. You set up the picnic yourself.'
         : 'Pickup only, at Deca Cabantian. The full address is sent once your booking is confirmed. You set up the picnic yourself. The table is about 9 kg.';
     } else {
     sb.appendChild(opt('I’ll set it up', 'DIY setup · with our setup guide card', !s.gm, function () { s.gm = false; render(); }));
-    if (gmStyle) sb.appendChild(opt('Fairy Godmother Service', GM_PAUSED ? 'paused for now' : gmOffDay ? 'not available on ' + niceDate(avDate) : (t < 3 || s.cld) ? 'we set up & pack down · +' + WT.peso(gmPrice(t)) : 'not available for 30–40 guests', s.gm, function () { s.gm = true; render(); }, GM_PAUSED || !gmOk));
+    if (gmStyle) sb.appendChild(opt('Fairy Godmother Service', GM_PAUSED ? 'paused for now' : gmOffDay ? 'Not available on ' + niceDate(avDate) : (t < 3 || s.cld) ? 'we set up & pack down · +' + WT.peso(gmPrice(t)) : 'not available for 30–40 guests', s.gm, function () { s.gm = true; render(); }, GM_PAUSED || !gmOk));
     $('qSetupNote').textContent = !gmStyle ? 'You’ll set up the table yourself with our setup guide card. Setup is not included with ' + (s.up === 'fd' ? 'Fairy Dust' : 'Standard Whimsy') + '. Fairy Godmother Service (we set it up for you) is only available with Full Bloom, Calla Lily Dream and the Whimsy Picnic.' : GM_PAUSED ? 'Fairy Godmother Service is paused for now. Every table comes with our setup guide card to guide your setup.' : gmOffDay ? 'Fairy Godmother Service isn’t available on ' + niceDate(avDate) + ', but you can still book your table and set it up yourself with our setup guide card.' : gmOk ? 'Free delivery within Roxas–Lanang–Indangan. Farther venues have a delivery fee, shown when you enter your venue.' : (t < 3 ? 'Fairy Godmother Service is available with Full Bloom.' : '');
     }
     // summary
@@ -865,7 +875,7 @@ var WT = (function () {
       NV + (NV > 1 ? ' LED pillar candles, one at every vase' : ' LED pillar candle'), [0, 10, 20, 20][t] + ' LED tea lights');
     incG.push(NT + ' ' + (s.taper === 'red' ? 'red' : s.taper ? 'pink' : 'cream') + ' LED taper candles');
     incG.push(s.up === 'none' ? NT + ' gold candle holders' : holderTxt);
-    if (s.up === 'fb') incG.push.apply(incG, fbFaux() ? [napTxt()] : [(s.mat === 'gold' ? 'Gold' : 'Jute') + ' placemats', napTxt(), (cardsOk() && cardKind() === 'fold' ? 'Folded name cards' : 'Name cards in wooden holders') + ', printed with your guests’ names']);
+    if (s.up === 'fb') incG.push.apply(incG, fbFaux() ? [napTxt()] : [(s.mat === 'gold' ? 'Gold' : 'Jute') + ' placemats', napTxt(), (cardsOk() && cardKind() === 'fold' ? 'Folded name cards' : 'Name cards in wooden holders') + ', printed with your guests’ names' + (s.ncOwn ? ' (your own design)' : '')]);
     incG.push('Spare batteries and a setup guide card');
     incG.push('24-hour rental, starting when you receive the items');
     if (s.pic) {
@@ -876,7 +886,7 @@ var WT = (function () {
     } else if (s.cld) {
       var ck = t === 3 ? 2 : 1, cg = t === 3 ? 40 : 20;
       incG = [cldX('runners') + ' runners' + (R ? ' in ' + R.name : ''), (9 * ck) + ' glass vases: ' + (4 * ck) + ' with calla lilies (3 each), ' + (5 * ck) + ' with carnations (3 each)', (10 * ck) + ' cream LED taper candles in glass holders',
-        (9 * ck) + ' LED pillar candles', cg + ' jute placemats', 'Table napkins for up to ' + cg + ' guests', (sameDay_() || s.card === 'wood' ? 'Printed name cards in wooden holders' : 'Folded name cards') + ' for up to ' + cg + ' guests, with your guests’ names', 'Spare batteries and a setup guide card', '24-hour rental, starting when you receive the items'];
+        (9 * ck) + ' LED pillar candles', cg + ' jute placemats', 'Table napkins for up to ' + cg + ' guests', (sameDay_() || s.card === 'wood' ? 'Printed name cards in wooden holders' : 'Folded name cards') + ' for up to ' + cg + ' guests, with your guests’ names' + (s.ncOwn ? ' (your own design)' : ''), 'Spare batteries and a setup guide card', '24-hour rental, starting when you receive the items'];
       lines.push(['Calla Lily Dream (special setup, ' + (t === 3 ? '20–40' : '10–20') + ' guests)', cldX('price'), incG, 'Tableware (plates, glasses and cutlery) not included']);
     } else
     lines.push([(s.up === 'none' ? 'Standard Whimsy · ' : '') + GUESTS[t] + ' · ' + WT.TIERS[t] + ' gathering', BASE[t], s.up === 'none' ? incG : null, null, s.up === 'none' ? 'Standard Whimsy · ' + GUESTS[t] : 'Table for ' + GUESTS[t]]);
@@ -901,7 +911,7 @@ var WT = (function () {
     lines.forEach(function (l, i) {
       total += i ? l[1] : 0;
       var inc = (l[2] ? '<ul class="q-inc">' + l[2].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') + (l[3] ? '<em class="q-inc-note">' + l[3] + '</em>' : '');
-      ul.appendChild(WT.el('li', (l[2] ? 'has-inc' : '') + (i === 0 && !s.alc && s.up !== 'none' ? ' q-joined' : ''), '<span>' + (l[4] || l[0]) + inc + '</span><span>' + (i === 0 ? (s.alc ? '' : WT.peso(l[1])) : l[1] ? (s.alc ? WT.peso(l[1]) : '+' + WT.peso(l[1])) : (s.alc ? '' : 'included')) + '</span>'));
+      ul.appendChild(WT.el('li', (l[2] ? 'has-inc' : '') + (i === 0 && !s.alc && s.up !== 'none' ? ' q-joined' : ''), '<span>' + (l[4] || l[0]) + inc + '</span><span>' + (i === 0 ? (s.alc ? '' : WT.peso(l[1])) : l[1] ? (s.alc ? WT.peso(l[1]) : '+' + WT.peso(l[1])) : (s.alc ? '' : 'Included')) + '</span>'));
     });
     var depAmt = s.alc ? (alaLines.length ? ALA_DEP : 0) : s.pic ? PIC.deposit : s.cld ? cldX('deposit') : (s.up === 'fb' ? [500, 500, 600, 500] : [300, 300, 300, 500])[t];
     if (depAmt) ul.appendChild(WT.el('li', '', '<span>Security deposit<em class="q-inc-note">Refundable</em></span><span>+' + WT.peso(depAmt) + '</span>'));

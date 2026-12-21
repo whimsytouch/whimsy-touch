@@ -13,7 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&family=Pinyon+Script&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261216a">
+<link rel="stylesheet" href="styles.css?v=20261221a">
+<link rel="stylesheet" href="xmas.css?v=20261221a">
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +47,7 @@
     <div class="eyebrow"><img src="img/icon-treehouse.webp" alt="">Build Your Table</div>
     <h2 class="script-title">Book your table</h2>
     <p class="lead">Pick your style, guest count, date and color. Your total updates as you go.</p>
-    <p class="center" style="margin-top:8px;font-size:16px">🎄 Booking a Christmas table? <a href="christmas.html">Book White Christmas, Ember or Willow here</a></p>
+    <p class="center" style="margin-top:8px;font-size:16px">🎄 Booking a Christmas table? <a href="#" data-xmas>Book White Christmas, Ember or Willow here</a></p>
     <div class="q-grid">
       <div class="q-steps">
         <fieldset class="q-step q-pkg"><legend><span>1</span>Tablescape style</legend><div class="st-row" id="qStyle"></div><p class="q-note" id="qStyleNote"></p></fieldset>
@@ -178,6 +179,70 @@
   </div>
 </section>
 
+<section id="xmBook" style="padding-top:0" hidden>
+  <div class="wrap">
+    <a class="xm-bk-back" id="xmBkBack" href="#">← Back to all styles</a>
+    <h2 class="script-title" style="text-align:center">Book your Christmas table</h2>
+    <form class="xm-form" id="xmForm" novalidate>
+      <h3 id="xmH1">1 · Your design</h3>
+      <div class="xm-opts" id="xmDesign"></div>
+      <div id="xmSetsBox" hidden><h3>Ember size</h3><div class="xm-opts two" id="xmSets"></div></div>
+      <h3>2 · Your event date</h3>
+      <input type="date" name="date" id="xmDate" min="2026-12-08" max="2027-01-31" required>
+      <p class="xm-msg" id="xmAv">Pick your date to check if your table is available.</p>
+      <h3>3 · Setup</h3>
+      <div class="xm-opts two" id="xmSetup"></div>
+      <p class="xm-msg" id="xmSetupNote"></p>
+      <h3>4 · Name &amp; napkin cards</h3>
+      <p class="xm-msg" style="margin:0 0 8px">Name cards</p>
+      <div class="xm-opts two" id="xmName"></div>
+      <p class="xm-msg" style="margin:12px 0 8px">Name card design</p>
+      <div class="xm-opts two" id="xmNameDes"></div>
+      <p class="xm-msg" style="margin:14px 0 8px">Napkin cards <span style="opacity:.7">(optional)</span></p>
+      <div class="xm-opts" id="xmNap"></div>
+      <div class="xm-opts two" id="xmLay" hidden style="margin-top:10px"></div>
+      <p class="xm-msg" id="xmCardNote"></p>
+      <h3>5 · Delivery &amp; pickup</h3>
+      <div class="xm-2"><label><span id="xmTimeLbl">Delivery arrival time</span><input type="time" name="time" required><small id="xmTimeNote" style="display:block;font-size:13px;opacity:.75;margin-top:4px"></small></label>
+      <label>Pickup<select name="pickup_when"><option>Same day, after the event</option><option>Next day, within 24 hours of receiving the items</option></select></label></div>
+      <label>Pickup time<input type="time" name="pickup_time" required></label>
+      <label>Venue name<input name="venue_name" required></label>
+      <label>Google Maps pin of the venue<input name="venue_link" required placeholder="Paste the Google Maps link"></label>
+      <div id="xmRet" hidden>
+        <label class="xm-ag"><input type="checkbox" id="xmRetSame" checked> <span>Pick up the items from the same venue the next day</span></label>
+        <div id="xmRetBox" hidden>
+          <label>Return pickup address <small>(where we pick up the items the next day)</small><input name="ret_name" id="xmRetName" placeholder="e.g. our home in Lanang"></label>
+          <label>Google Maps pin of the return pickup<input name="ret_link" id="xmRetLink" placeholder="Paste the Google Maps link"></label>
+        </div>
+      </div>
+      <h3>6 · Your details</h3>
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <div class="xm-2"><label>Mobile number<input name="phone" type="tel" required placeholder="09XX XXX XXXX"></label>
+      <label>Email<input name="email" type="email" required placeholder="you@email.com"></label></div>
+      <p class="xm-sub">The account you message us from <small>(at least one)</small></p>
+      <div class="xm-2"><label>Instagram<input name="ig" id="xmIg" placeholder="@yourname" autocapitalize="off"></label>
+      <label>Facebook<input name="fb" id="xmFb" placeholder="Your Facebook name"></label></div>
+      <label>Anything else? <small>(optional)</small><textarea name="notes" rows="2"></textarea></label>
+      <div class="xm-sum" id="xmSum"></div>
+      <label class="xm-ag"><input type="checkbox" name="agree" required> <span>I’ve read and agree to the <a href="terms.html" target="_blank">Terms &amp; Conditions</a>, and I understand my date is only secured once my downpayment is confirmed.</span></label>
+      <button class="btn" type="submit" id="xmGo" style="width:100%;margin-top:16px">Book my Christmas table</button>
+      <p class="xm-msg warn" id="xmErr" hidden></p>
+    </form>
+    <div class="xm-form xm-done" id="xmDone" hidden>
+      <h2 class="script-title" style="margin:0">Thank you!</h2>
+      <p>Your booking reference is</p><p class="xm-ref" id="xmRef"></p>
+      <div class="q-pay-opt" id="xmPayOpt"><button type="button" data-p="dp" class="on">Downpayment (50%)</button><button type="button" data-p="full">Full payment</button></div>
+      <p>To secure your date, please send the <b id="xmDp"></b>:</p>
+      <p class="xm-msg" id="xmRest"></p>
+      <img src="pay-qr.png" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='img/pay-qr.png';}" alt="InstaPay QR code for Whimsy Touch" style="width:210px;max-width:75%;display:block;margin:10px auto">
+      <p>MariBank · <b>Jinnalyn Olbinar</b><br>Account no. <b>1545 4836 781</b></p>
+      <p class="xm-msg">Scan with any bank or e-wallet app through InstaPay, then upload your receipt below.</p>
+      <input type="file" accept="image/*" id="xmRcpt" style="margin-top:10px">
+      <button type="button" class="btn" id="xmRcptGo" style="margin-top:10px">Send my receipt</button>
+      <p class="xm-msg" id="xmRcptNote"></p>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="footer">
@@ -191,6 +256,8 @@
 </footer>
 
 <script src="runners-data.js?v=20261116m"></script>
-<script src="site.js?v=20261216a"></script>
+<script src="site.js?v=20261221a"></script>
+<div class="xm-lb" id="xmLb"><button class="x" aria-label="Close">×</button><button class="pv" aria-label="Previous">‹</button><img alt=""><button class="nx" aria-label="Next">›</button><div class="c"></div></div>
+<script src="xmas.js?v=20261221a"></script>
 </body>
 </html>

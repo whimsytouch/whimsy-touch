@@ -16,6 +16,7 @@
   function nice(v) { var d = new Date(v + 'T00:00:00'); return MO[d.getMonth()] + ' ' + d.getDate(); }
   function t12(v) { if (!v) return ''; var p = v.split(':'), h = +p[0]; return (h % 12 || 12) + ':' + p[1] + (h < 12 ? ' AM' : ' PM'); }
   var $ = function (id) { return document.getElementById(id); };
+  function xmGo(id) { setTimeout(function () { var el = $(id); if (!el || el.offsetParent === null) return; var h = el.previousElementSibling && /^H3$/.test(el.previousElementSibling.tagName) ? el.previousElementSibling : el; window.scrollTo({ top: h.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' }); }, 60); }   // jump to the next step
   var s = { k: null, sets: 1, gm: false, date: '', av: null, busy: false, card: 'wood', nap: 'none', lay: 'own' };
   // name cards (wooden holders included) and napkin cards
   var NAPSHAPE = { oval: 'Oval', arch: 'Arch', wavy: 'Wavy', rect: 'Rectangle' };
@@ -112,7 +113,7 @@
     fetch(window.WT_SHEETS_URL + '?avail=' + v).then(function (r) { return r.json(); }).then(function (j) { if (s.date !== v) return; s.av = j && j.b1 ? j : null; s.busy = false; render(); })
       .catch(function () { if (s.date !== v) return; s.busy = false; render(); });
   }
-  $('xmDate').addEventListener('change', check);
+  $('xmDate').addEventListener('change', function () { check(); if ($('xmDate').value) xmGo('xmSetup'); });
 
   function opt(label, sub, on, fn, dis) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'xm-o'; b.innerHTML = label + (sub ? '<small>' + sub + '</small>' : '');
@@ -132,7 +133,7 @@
     if (!(s.lock && s.k)) Object.keys(D).forEach(function (k) {
       var w = why(k, 1);
       if (w && s.k !== k) return;
-      box.appendChild(opt('<img class="xm-th" src="img/xm-' + k + '-1-s.jpg" alt="">' + D[k].name, w ? 'Booked on ' + nice(s.date) : P(D[k].price[0]) + ' · ' + D[k].guests[0], s.k === k, function () { s.k = k; s.sets = 1; render(); }, !!w && s.k !== k));
+      box.appendChild(opt('<img class="xm-th" src="img/xm-' + k + '-1-s.jpg" alt=""><b style="font-weight:600">' + D[k].name + '</b>', w ? 'Booked on ' + nice(s.date) : P(D[k].price[0]) + ' · ' + D[k].guests[0], s.k === k, function () { s.k = k; s.sets = 1; render(); xmGo(k === 'ember' ? 'xmSetsBox' : 'xmDate'); }, !!w && s.k !== k));
     });
     if (s.k && why(s.k, s.sets)) { if (s.sets === 2 && !why(s.k, 1)) s.sets = 1; }
     var sb = $('xmSetsBox'); sb.hidden = s.k !== 'ember';
@@ -141,7 +142,7 @@
       [1, 2].forEach(function (n) {
         var w = why('ember', n);
         if (w && s.sets !== n) return;
-        sx.appendChild(opt(n === 1 ? '1 table set' : '2 sets, connected', w ? 'Booked on ' + nice(s.date) : P(D.ember.price[n - 1]) + ' · ' + D.ember.guests[n - 1], s.sets === n, function () { s.sets = n; render(); }, !!w && s.sets !== n));
+        sx.appendChild(opt(n === 1 ? '1 table set' : '2 sets, connected', w ? 'Booked on ' + nice(s.date) : P(D.ember.price[n - 1]) + ' · ' + D.ember.guests[n - 1], s.sets === n, function () { s.sets = n; render(); xmGo('xmDate'); }, !!w && s.sets !== n));
       });
     }
     var am = $('xmAv'); am.classList.remove('warn');

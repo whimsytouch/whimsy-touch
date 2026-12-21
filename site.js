@@ -242,6 +242,7 @@ var WT = (function () {
     if (c.ala) ALA.forEach(function (it) { var q = (s.ala[it.id] || 0) + (extra === it.id ? 1 : 0); if (q) add(SETS[it.id][0], q * SETS[it.id][1]); });
     return n;
   }
+  function goTo(id) { setTimeout(function () { var el = document.getElementById(id), fs = el && (el.closest('fieldset') || el); if (fs && !fs.hidden) window.scrollTo({ top: fs.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); }, 60); }   // after each step, jump to the next one
   function cur() { return { t: s.tier, up: s.up, holder: s.holder, taper: s.taper, gerb: !!s.gerb, mat: s.mat, nap: s.nap, ring: s.ring, ala: true, cld: !!s.cld, pic: !!s.pic, picFl: s.picFl, picCloth: !!s.picCloth, xfl: !!s.xfl && s.up === 'fb' }; }
   function needs(extra) { return needFor(cur(), extra); }
   function freeOf(k) { var f = AV && AV.items; return f && typeof f[k] === 'number' ? f[k] : Infinity; }
@@ -525,17 +526,17 @@ var WT = (function () {
     var tierBox = $('qTier'); tierBox.innerHTML = '';
     if (s.pic) tierBox.appendChild(opt('Up to 10 guests', WT.peso(PIC.price) + ' · picnic', true, function () {}));
     else if (s.cld) {
-      tierBox.appendChild(opt('10–20 guests', WT.peso(CLD.price) + ' · up to 2 tables', t !== 3, function () { s.tier = 2; render(); }));
+      tierBox.appendChild(opt('10–20 guests', WT.peso(CLD.price) + ' · up to 2 tables', t !== 3, function () { s.tier = 2; render(); goTo('qAvDate'); }));
       var bigOk = !avDate || fits(Object.assign(cur(), { t: 3 })) && CLD.big.colors.some(function (n) { return !(AV && AV.b4 && AV.b4.indexOf(n) >= 0); });
       if (!bigOk && t === 3) { s.tier = 2; t = 2; tierBox.firstChild.setAttribute('aria-pressed', 'true'); }
-      tierBox.appendChild(opt('20–40 guests', bigOk ? WT.peso(CLD.big.price) + ' · up to 4 tables' : 'fully booked on ' + niceDate(avDate), t === 3, function () { s.tier = 3; render(); }, !bigOk));
+      tierBox.appendChild(opt('20–40 guests', bigOk ? WT.peso(CLD.big.price) + ' · up to 4 tables' : 'fully booked on ' + niceDate(avDate), t === 3, function () { s.tier = 3; render(); goTo('qAvDate'); }, !bigOk));
     }
     else WT.TIERS.forEach(function (n, i) {
       if (i === 0) return;   // Sweetheart is no longer offered
       var tOk = !avDate || tierOk(i), noUp = s.up !== 'none' && i === 3;
       var add = s.up === 'fd' ? FD.tiered[i] : s.up === 'fb' && i < 3 ? fbPrice(i) : 0;
       var sub = noUp ? 'Not available for ' + STYLE_NAME[s.up] : !tOk ? 'Fully booked on ' + niceDate(avDate) : (s.up === 'fd' ? 'from ' : '') + WT.peso(BASE[i] + add) + ' · ' + ['', '1 table', 'up to 3 tables', 'up to 4 tables'][i];
-      tierBox.appendChild(opt(GUESTS[i], sub, !s.alc && t === i, function () { s.tier = i; s.alc = false; render(); }, (noUp || !tOk) && t !== i));
+      tierBox.appendChild(opt(GUESTS[i], sub, !s.alc && t === i, function () { s.tier = i; s.alc = false; render(); goTo('qAvDate'); }, (noUp || !tOk) && t !== i));
     });
     document.querySelectorAll('.q-pkg').forEach(function (f) { f.hidden = s.alc; });
     // à la carte picker
@@ -614,7 +615,7 @@ var WT = (function () {
       });
       return wrap;
     }
-    rb.appendChild(chips(s.runner, -1, function (i) { s.runner = i; }));
+    rb.appendChild(chips(s.runner, -1, function (i) { s.runner = i; goTo('qUp'); }));
     var R = s.runner != null ? RUN[s.runner] : null;
     var R2 = s.layer && s.runner2 != null ? RUN[s.runner2] : null;
     var canLayer = !s.cld && R && RUN.some(function (r, i) { return i !== s.runner && mx(r) >= t && !isBooked(r, need(r)); });
@@ -678,7 +679,7 @@ var WT = (function () {
         var on = x[0] === 'pic' ? !!s.pic : x[0] === 'cld' ? !!s.cld && !s.pic : !s.cld && !s.pic && !s.alc && s.up === x[0];
         var b = WT.el('button', 'st-opt', '<img src="' + x[2] + '" alt=""><span>' + x[1] + '<small>' + x[3] + '</small></span>');
         b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        if (x[4] && !on) b.disabled = true; else b.addEventListener('click', function () { pickStyle(x[0]); render(); });
+        if (x[4] && !on) b.disabled = true; else b.addEventListener('click', function () { pickStyle(x[0]); render(); goTo('qTier'); });   // jump to guest count
         stB.appendChild(b);
       });
       if (s.pic && picBooked()) styleMsg = 'Sorry, the picnic is already booked on ' + niceDate(avDate) + '. We take one picnic a day, so please pick another date.';
@@ -1065,7 +1066,7 @@ var WT = (function () {
   }
   if (avIn && dateIn) {
     avIn.min = dateIn.min;
-    avIn.addEventListener('change', function () { dateIn.value = avIn.value; checkAvail(avIn.value); });
+    avIn.addEventListener('change', function () { dateIn.value = avIn.value; checkAvail(avIn.value); if (avIn.value) goTo('qRunner'); });
     dateIn.addEventListener('change', function () { if (avIn.value !== dateIn.value) { avIn.value = dateIn.value; checkAvail(dateIn.value); } });
   }
   // Special booking link: open on the special date with the Full Bloom special picked

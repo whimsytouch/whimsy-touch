@@ -78,3 +78,6 @@
 .q-grid[hidden]{display:none!important}
 .xm-o small::first-letter{text-transform:uppercase}
 .xm-opts[hidden],.xm-msg[hidden]{display:none!important}
+@media (max-width:560px){#xmDesign{grid-template-columns:repeat(3,1fr)!important;gap:8px}#xmDesign .xm-o{padding:8px;font-size:15px}#xmDesign .xm-o small{font-size:12px}#xmDesign .xm-th{max-width:100%;width:100%}}
+#xmDesign .xm-o{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
+#xmDesign .xm-th{aspect-ratio:3/4;max-width:100%;width:100%}

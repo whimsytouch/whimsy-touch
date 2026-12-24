@@ -233,7 +233,7 @@ var WT = (function () {
     if (c.up === 'fb') {
       if (!c.gerb) { if (c.xfl) add('Christmas flower vases', NV); else add('Ivory carnations', 3 * NV);
       add('Eucalyptus stems', 3 * NV); }
-      add('LED pillar candles', NV); add('LED tea lights', [0, 10, 20, 20][t]); if (!fbFaux()) add(c.mat === 'jute' ? 'Jute placemats' : 'Sheer gold placemats', G);
+      add('LED pillar candles', NV); add('LED tea lights', 3 * NV);   // 3 tea lights per vase if (!fbFaux()) add(c.mat === 'jute' ? 'Jute placemats' : 'Sheer gold placemats', G);
       add(c.nap === 'red' ? 'Red satin napkins' : 'White cloth napkins', G); add(c.ring === 'gold' ? 'Gold napkin rings' : 'Leaf napkin rings', G);
       if (!fbFaux() && !napReplaces()) add('Name card holders', G);
     }
@@ -421,7 +421,7 @@ var WT = (function () {
   function niceDate(v) { var p = String(v).split('-'); var mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return p.length === 3 ? mo[+p[1] - 1] + ' ' + (+p[2]) : v; }
   // Dates we're fully booked (no bookings at all on these days)
   var BLOCKED = ['2026-11-27', '2026-11-28', '2026-12-06', '2026-12-07'], avBlocked = '';
-  var CLOSED = [['2026-12-14', '2026-12-19']];   // we're closed on these dates (no bookings)
+  var CLOSED = [['2026-12-14', '2026-12-19'], ['2026-12-25', '2026-12-25']];   // we're closed on these dates (no bookings)
   function isClosed(v) { return CLOSED.some(function (r) { return v >= r[0] && v <= r[1]; }); }
   // stock today (before a date is picked): extras that are sold out are not shown at all
   var STOCK0 = null;
@@ -902,10 +902,10 @@ var WT = (function () {
       s.gerb ? (2 * NV) + ' small glass vases with faux gerberas (2 each)' : NV + (s.up === 'fb' ? (NV > 1 ? ' glass vases' : ' glass vase') : (NV > 1 ? ' clear acrylic vases' : ' clear acrylic vase')) + (s.up === 'fb' ? '' : ' with faux flowers (3 ivory roses, 3 eucalyptus, 3 ivory carnations each)')
     ];
     if (s.up === 'fb' && s.xfl) incG.push(NV + (NV > 1 ? ' Christmas flower arrangements, one at every vase' : ' Christmas flower arrangement') + ' (pine, red berries and eucalyptus)');
-    else if (s.up === 'fb' && s.gerb) incG.push(NV + (NV > 1 ? ' LED pillar candles' : ' LED pillar candle'), [0, 10, 20, 20][t] + ' LED tea lights');
+    else if (s.up === 'fb' && s.gerb) incG.push(NV + (NV > 1 ? ' LED pillar candles' : ' LED pillar candle'), (3 * NV) + ' LED tea lights');
     else if (s.up === 'fb') incG.push(
       NV + (NV > 1 ? ' faux flower arrangements, one at every vase' : ' faux flower arrangement') + ' (3 ' + (fbFlowers(t) ? Object.keys(fbFlowers(t)).join(' + ').toLowerCase() : 'colored') + (fbFlowers(t) && Object.keys(fbFlowers(t)).join() === 'Black' ? ' roses' : ' peonies') + ' to match your runner, 3 ivory carnations and 3 eucalyptus each)',
-      NV + (NV > 1 ? ' LED pillar candles, one at every vase' : ' LED pillar candle'), [0, 10, 20, 20][t] + ' LED tea lights');
+      NV + (NV > 1 ? ' LED pillar candles, one at every vase' : ' LED pillar candle'), (3 * NV) + ' LED tea lights');
     incG.push(NT + ' ' + (s.taper === 'red' ? 'red' : s.taper ? 'pink' : 'cream') + ' LED taper candles');
     incG.push(s.up === 'none' ? NT + ' gold candle holders' : holderTxt);
     if (s.up === 'fb') incG.push.apply(incG, fbFaux() ? [napTxt()] : [(s.mat === 'gold' ? 'Gold' : 'Jute') + ' placemats', napTxt(), napReplaces() ? 'Napkin cards for every guest (instead of name cards)' : (cardsOk() && cardKind() === 'fold' ? 'Folded name cards' : 'Name cards in wooden holders') + ', printed with your guests’ names' + (s.ncOwn ? ' (your own design)' : '')]);

@@ -99,12 +99,12 @@
     return '';
   }
   function gmOff() { return s.date && GM_OFF.some(function (r) { return s.date >= r[0] && s.date <= r[1]; }); }
-  var CLOSED = [['2026-12-14', '2026-12-19']];   // we're closed on these dates (no bookings)
+  var CLOSED = [['2026-12-14', '2026-12-19'], ['2026-12-25', '2026-12-25']];   // we're closed on these dates (no bookings)
   function check() {
     var v = $('xmDate').value; s.av = null;
     if (CLOSED.some(function (r) { return v >= r[0] && v <= r[1]; })) {
       $('xmDate').value = ''; s.date = ''; render();
-      var am = $('xmAv'); am.textContent = 'Sorry, we’re closed from December 14 to 19 and not taking bookings for those dates. Please pick another date.'; am.classList.add('warn');
+      var am = $('xmAv'); am.textContent = 'Sorry, we’re closed on ' + nice(v) + ' and not taking bookings for that date. Please pick another date.'; am.classList.add('warn');
       return;
     }
     s.date = v;

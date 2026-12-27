@@ -165,7 +165,9 @@ var WT = (function () {
   // Full Bloom price change: bookings made from Dec 1, 2026 use the new rate (10–15 ₱2,500 · 15–30 stays ₱4,000)
   
   var XFL = [0, 300, 500, 700], XFL_UNTIL = '2027-01-31';   // Full Bloom Christmas flower swap (pine, red berries, eucalyptus), until end of January
-  var GERB = [0, 300, 0, 0];   // gerbera vase swap, 10–15 guests only (stock: 30 gerberas)
+  var GERB = [0, 300, 500, 0];   // gerbera vase swap: 10–15 guests (8 small vases, 16 gerberas), 15–30 guests (15 small vases, 30 gerberas); not 30–40 (stock: 30 gerberas)
+  var GERB_V = [0, 8, 15, 0];   // small vases per tier, 2 gerberas each
+  function gerbOk(t) { return !!GERB_V[t] && (!(avDate && AV && AV.items) || (freeOf('Gerberas') >= 2 * GERB_V[t] && freeOf('Small glass vases') >= GERB_V[t])); }
   var TAPER = [50, 150, 300, 450], GM = [1000, 1000, 1500], LAYER_PER_RUNNER = 200;
   // layering: ₱200 for every runner in the gathering
   function layerFee(t) { if (s.pic) return PIC.layer; return LAYER_PER_RUNNER * WT.nr(s.runner != null ? RUN[s.runner] : null, t); }
@@ -225,7 +227,7 @@ var WT = (function () {
       if (c.ala) ALA.forEach(function (it) { var q = (s.ala[it.id] || 0) + (extra === it.id ? 1 : 0); if (q) add(SETS[it.id][0], q * SETS[it.id][1]); });
       return n;
     }
-    if (c.gerb) { add('Small glass vases', 2 * NV); add('Gerberas', 4 * NV); }   // gerbera swap: each vase -> 2 small glass vases, 2 gerberas each (Standard, Fairy Dust, Full Bloom)
+    if (c.gerb) { add('Small glass vases', GERB_V[t]); add('Gerberas', 2 * GERB_V[t]); }   // gerbera swap: each vase -> 2 small glass vases, 2 gerberas each (Standard, Fairy Dust, Full Bloom)
     else {
     add(c.up === 'fb' ? 'Glass vases' : 'Clear acrylic vases', NV);   // Full Bloom uses glass vases
     if (c.up !== 'fb') { add('Ivory roses', 3 * NV); add('Eucalyptus stems', 3 * NV); add('Ivory carnations', 3 * NV); }
@@ -717,11 +719,11 @@ var WT = (function () {
       sub.appendChild(cr);
     }
     if (!s.cld && !s.pic && !s.alc && (s.up === 'none' || s.up === 'fd')) {   // Flowers: roses (included) or gerberas (+₱300, 10–15 guests)
-      var gOk0 = t === 1 && (!stockOn || (freeOf('Gerberas') >= 16 && freeOf('Small glass vases') >= 8));
+      var gOk0 = gerbOk(t);
       if (!gOk0) s.gerb = false;
       var rfs = WT.el('div', 'q-subrow', '<span class="lbl">Flowers</span>');
       rfs.appendChild(opt('<img class="pm-thumb" src="img/rose-vase.jpg" alt="" style="width:110px;height:110px">Roses & carnations', 'Default', !s.gerb, function () { s.gerb = false; render(); }));
-      rfs.appendChild(opt('<img class="pm-thumb" src="img/gerbera-vase.jpg" alt="" style="width:110px;height:110px">Gerberas', t !== 1 ? 'For 10–15 guests only' : gOk0 ? '+' + WT.peso(GERB[1]) + '<span style="display:block;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;opacity:.85;margin-top:3px">Each vase becomes 2 small vases with 2 gerberas each</span>' : 'fully booked on ' + niceDate(avDate), !!s.gerb, function () { s.gerb = true; render(); }, !gOk0 && !s.gerb));
+      rfs.appendChild(opt('<img class="pm-thumb" src="img/gerbera-vase.jpg" alt="" style="width:110px;height:110px">Gerberas', !GERB_V[t] ? 'For 10–30 guests only' : gOk0 ? '+' + WT.peso(GERB[t]) + '<span style="display:block;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;opacity:.85;margin-top:3px">' + (t === 2 ? '15 small vases with 2 gerberas each' : 'Each vase becomes 2 small vases with 2 gerberas each') + '</span>' : 'fully booked on ' + niceDate(avDate), !!s.gerb, function () { s.gerb = true; render(); }, !gOk0 && !s.gerb));
       uniRow(rfs);
       sub.appendChild(rfs);
     }
@@ -731,13 +733,13 @@ var WT = (function () {
         var xSeason = !avDate || avDate <= XFL_UNTIL;
         var xOk0 = xSeason && (!stockOn || freeOf('Christmas flower vases') >= NVt);
         if (!xOk0) s.xfl = false;
-        var gOkF = t === 1 && (!stockOn || (freeOf('Gerberas') >= 16 && freeOf('Small glass vases') >= 8));
+        var gOkF = gerbOk(t);
         if (!gOkF) s.gerb = false;
         if (s.gerb) s.xfl = false;
         var rf = WT.el('div', 'q-subrow', '<span class="lbl">Flowers</span>');
         var pfl = fbFlowers(t), pcol = pfl ? Object.keys(pfl) : [];
         rf.appendChild(opt('<img class="pm-thumb" src="img/fb-peony-vase.jpg" alt="" style="width:110px;height:110px">Peonies', 'Default · ' + (pcol.length ? pcol.join(' & ') + ' to match your runner' + (pcol.length > 1 ? 's' : '') : 'Colors match your runner(s)'), !s.xfl && !s.gerb, function () { s.xfl = false; s.gerb = false; render(); }));
-        rf.appendChild(opt('<img class="pm-thumb" src="img/gerbera-vase.jpg" alt="" style="width:110px;height:110px">Gerberas', t !== 1 ? 'For 10–15 guests only' : gOkF ? '+' + WT.peso(GERB[1]) + '<span style="display:block;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;opacity:.85;margin-top:3px">Each vase becomes 2 small vases with 2 gerberas each</span>' : 'Fully booked on ' + niceDate(avDate), !!s.gerb, function () { s.gerb = true; s.xfl = false; render(); }, !gOkF && !s.gerb));
+        rf.appendChild(opt('<img class="pm-thumb" src="img/gerbera-vase.jpg" alt="" style="width:110px;height:110px">Gerberas', !GERB_V[t] ? 'For 10–30 guests only' : gOkF ? '+' + WT.peso(GERB[t]) + '<span style="display:block;text-transform:none;letter-spacing:0;font-style:italic;font-weight:400;opacity:.85;margin-top:3px">' + (t === 2 ? '15 small vases with 2 gerberas each' : 'Each vase becomes 2 small vases with 2 gerberas each') + '</span>' : 'Fully booked on ' + niceDate(avDate), !!s.gerb, function () { s.gerb = true; s.xfl = false; render(); }, !gOkF && !s.gerb));
         if (xSeason) rf.appendChild(opt('<img class="pm-thumb" src="img/fb-xmas-vase.jpg" alt="" style="width:110px;height:110px;object-position:center center">Christmas', xOk0 ? '+' + WT.peso(XFL[t]) : 'Fully booked on ' + niceDate(avDate), !!s.xfl, function () { s.xfl = true; s.gerb = false; render(); }, !xOk0 && !s.xfl));
         uniRow(rf);
         sub.appendChild(rf);
@@ -840,7 +842,7 @@ var WT = (function () {
     if (!s.cld && !s.pic && s.alc) check('<img src="img/taper-red.jpg" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:8px">Upgrade to red LED taper candles <small style="display:block;font-style:italic;opacity:.75">instead of cream, same number of candles</small>', TAPER[t], s.taper === 'red', redOk, 'Red candles are fully booked on ' + niceDate(avDate) + '.', function (v) { s.taper = v ? 'red' : false; });
     try { if (!s.cld && !s.pic && s.alc && eb.lastChild) eb.lastChild.classList.add('q-swap'); } catch (e) {}
     if (!s.cld && !s.pic && !s.alc && (s.up === 'none' || s.up === 'fd' || (s.up === 'fb' && !fbFaux()))) {
-      if (!(t === 1 && (!stockOn || (freeOf('Gerberas') >= 16 && freeOf('Small glass vases') >= 8)))) s.gerb = false;
+      if (!gerbOk(t)) s.gerb = false;
     } else s.gerb = false;
     if (s.up === 'fb' && !fbFaux() && !s.alc && !s.cld && !s.pic) {
       var xflSeason = !avDate || avDate <= XFL_UNTIL, xflOk = xflSeason && (!stockOn || freeOf('Christmas flower vases') >= NVt);
@@ -900,7 +902,7 @@ var WT = (function () {
     var holderTxt = NT + ' ' + (s.holder === 'tiered' ? 'tiered gold' : 'glass') + ' candle holders with ' + ribTxt;
     var incG = [
       NR + (NR > 1 ? ' runners' : ' runner') + (R ? ' in ' + runnerName : ''),
-      s.gerb ? (2 * NV) + ' small glass vases with faux gerberas (2 each)' : NV + (s.up === 'fb' ? (NV > 1 ? ' glass vases' : ' glass vase') : (NV > 1 ? ' clear acrylic vases' : ' clear acrylic vase')) + (s.up === 'fb' ? '' : ' with faux flowers (3 ivory roses, 3 eucalyptus, 3 ivory carnations each)')
+      s.gerb ? GERB_V[t] + ' small glass vases with faux gerberas (2 each)' : NV + (s.up === 'fb' ? (NV > 1 ? ' glass vases' : ' glass vase') : (NV > 1 ? ' clear acrylic vases' : ' clear acrylic vase')) + (s.up === 'fb' ? '' : ' with faux flowers (3 ivory roses, 3 eucalyptus, 3 ivory carnations each)')
     ];
     if (s.up === 'fb' && s.xfl) incG.push(NV + (NV > 1 ? ' Christmas flower arrangements, one at every vase' : ' Christmas flower arrangement') + ' (pine, red berries and eucalyptus)');
     else if (s.up === 'fb' && s.gerb) incG.push(NV + (NV > 1 ? ' LED pillar candles' : ' LED pillar candle'), (3 * NV) + ' LED tea lights');

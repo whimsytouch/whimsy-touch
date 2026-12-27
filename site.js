@@ -691,8 +691,9 @@ var WT = (function () {
       if (s.picFl === 'gerbera' && gerOut && !roseOut) s.picFl = 'roses';
       if (s.picFl === 'roses' && roseOut && !gerOut) s.picFl = 'gerbera';
       var pf = WT.el('div', 'q-subrow', '<span class="lbl">Flowers</span>');
-      pf.appendChild(opt('<img class="pm-thumb" src="img/pic-main-8-s.jpg" alt="">Gerberas', gerOut ? 'Fully booked on ' + niceDate(avDate) : '2 per vase', s.picFl === 'gerbera', function () { s.picFl = 'gerbera'; render(); }, gerOut && s.picFl !== 'gerbera'));
-      pf.appendChild(opt('<img class="pm-thumb" src="img/pic-brown-5-s.jpg" alt="">Ivory roses', roseOut ? 'Fully booked on ' + niceDate(avDate) : '2 roses + 1 eucalyptus per vase', s.picFl === 'roses', function () { s.picFl = 'roses'; render(); }, roseOut && s.picFl !== 'roses'));
+      pf.appendChild(opt('<img class="pm-thumb" src="img/gerbera-vase.jpg" alt="">Gerberas', gerOut ? 'Fully booked on ' + niceDate(avDate) : '2 gerberas per vase', s.picFl === 'gerbera', function () { s.picFl = 'gerbera'; render(); }, gerOut && s.picFl !== 'gerbera'));
+      pf.appendChild(opt('<img class="pm-thumb" src="img/rose-vase.jpg" alt="">Ivory roses', roseOut ? 'Fully booked on ' + niceDate(avDate) : '2 roses + 1 eucalyptus per vase', s.picFl === 'roses', function () { s.picFl = 'roses'; render(); }, roseOut && s.picFl !== 'roses'));
+      uniRow(pf);
       sub.appendChild(pf);
       sub.appendChild(WT.el('p', 'q-note', 'Same price for both. Every picnic comes with 10 brown seat cushions.'));
     }

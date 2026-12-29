@@ -193,6 +193,10 @@ var WT = (function () {
   var FLOWER_HEX = { 'Mint Green': '#b9d5bc', 'Baby Blue': '#bcd3e6', 'Yellow': '#f2d96a', 'Burnt Orange': '#d8763d', 'Baby Pink': '#f1bfcc', 'White': '#f8f5ee', 'Brown': '#8a6349', 'Red': '#c0272f', 'Red Roses': '#9e1b2c', 'Black': '#242424', 'Purple': '#9070b3' };
   // can this flower color be used for a Full Bloom of this size on the chosen date? (one color only, the whole set is booked for the day)
   function flowerOwn(c) { var o = AV && AV.flowers; return o && typeof o[c] === 'number' ? o[c] : (FLOWER_STOCK[c] || 0); }
+  // Fairy Godmother: one team, so reservations on the same day must be at least 2 hours apart
+  var GM_GAP = 120;   // at least 2 hours apart
+  function gmClash(tm) { var g = AV && avDate && AV.gm; if (!g || !g.length || !/^\d{1,2}:\d{2}/.test(tm || '')) return null; var m = +tm.slice(0, 2) * 60 + +tm.slice(3, 5); for (var i = 0; i < g.length; i++) if (Math.abs(g[i] - m) < GM_GAP) return g[i]; return null; }
+  function gmBooked() { return AV && avDate && AV.gm && AV.gm.length ? AV.gm.map(function (m) { var h = Math.floor(m / 60), mm = ('0' + m % 60).slice(-2); return (h % 12 || 12) + ':' + mm + (h < 12 ? ' AM' : ' PM'); }) : []; }
   function flowerName(c) { return c === 'Red Roses' ? 'red roses' : c === 'Black' ? 'black roses' : c.toLowerCase() + ' peonies'; }
   function flowerColorOk(c, t) {
     var have = flowerOwn(c);
@@ -202,7 +206,8 @@ var WT = (function () {
   // flower colors for the chosen runner(s) and how many of each a Full Bloom needs: { 'Mint Green': 12 } or { 'Mint Green': 6, 'Baby Blue': 6 }
   function fbFlowers(t) {
     var cols = [], NV = [1, 4, 8, 12][t], need = 3 * NV, out = {};
-    if (s.fls && s.fls.length) { s.fls.forEach(function (c) { out[c] = need; }); return out; }   // flower colors picked by the client (free): 1 color, or 2 with layered runners (3 of each per vase)
+    if (s.fls && s.fls.length) { s.fls.forEach(function (c) { out[c] = need; }); return out; }
+    // Mint Green flowers only go with the green runners (Sage Green, Dusty Sage): not offered as a pick for other runners   // flower colors picked by the client (free): 1 color, or 2 with layered runners (3 of each per vase)
     [s.runner, s.layer ? s.runner2 : null].forEach(function (i) { if (i != null && RUN[i]) { var f = FLOWER_OF[RUN[i].name]; if (f && cols.indexOf(f) < 0) cols.push(f); } });
     if (!cols.length) return null;
     cols.forEach(function (c) { out[c] = need; });   // layered runners in 2 colors: 3 of each color per vase, no ivory carnations
@@ -395,7 +400,7 @@ var WT = (function () {
     q.textContent = picR ? (s.picHow === 'grab' ? 'Return (we collect it)' : 'Return to Deca Cabantian') : 'Pickup';
     try { var vh = document.getElementById('qVenueH'); if (vh) vh.textContent = s.pic && !s.alc ? 'Picnic spot & return' : 'Venue & pickup'; var tl = document.getElementById('qTimeLbl'), tn = document.getElementById('qTimeNote'); var pu = s.pic && !s.alc && !gm && s.picHow !== 'grab';
       if (tl) tl.textContent = pu ? 'Pickup time (Deca Cabantian)' : gm ? 'Reservation time' : 'Delivery arrival time';
-      if (tn) tn.textContent = pu ? 'This is when you’ll pick up the picnic in Cabantian. The table is about 9 kg, so bring a car.' : gm ? 'Your reservation or event start time. We’ll arrive 1–2 hours before to set up your table.' : 'This is when your items arrive at the venue, so pick a time that gives you enough time to set up before your event starts.';
+      if (tn) tn.textContent = pu ? 'This is when you’ll pick up the picnic in Cabantian. The table is about 9 kg, so bring a car.' : gm ? 'Your reservation or event start time. We’ll arrive 1–2 hours before to set up your table.' + (gmBooked().length ? ' Our Fairy Godmother is already booked at ' + gmBooked().join(' and ') + ' on this date, so please pick a time at least 2 hours apart.' : '') : 'This is when your items arrive at the venue, so pick a time that gives you enough time to set up before your event starts.';
       var vn = document.getElementById('qVenueName'); if (vn) vn.placeholder = s.pic && !s.alc ? 'Where’s your picnic? e.g. your garden, a park' : 'e.g. Rustica Bistro, Lanang branch'; } catch (e) {}
     var w = document.querySelector('input[name="pickup_when"]:checked'), v = w ? w.value : '';
     var el = gm && v.indexOf('Picked') === 0, nv = gm && v.indexOf('Next') === 0;
@@ -754,12 +759,14 @@ var WT = (function () {
         sub.appendChild(rf);
         if (!s.xfl && !s.gerb) {   // Flower color: matched to the runner(s) by default, or pick colors we own (free). 1 color, or up to 2 with layered runners (3 of each per vase)
           var lay2 = !!(s.layer && s.runner2 != null);
-          s.fls = (s.fls || []).filter(function (c) { return flowerColorOk(c, t); });
+          s.fls = (s.fls || []).filter(function (c) { return flowerColorOk(c, t) && (c !== 'Mint Green' || [s.runner, s.layer ? s.runner2 : null].some(function (i) { return i != null && RUN[i] && FLOWER_OF[RUN[i].name] === 'Mint Green'; })); });
           if (!lay2 && s.fls.length > 1) s.fls = s.fls.slice(0, 1);
           var mfl = (function () { var k = s.fls; s.fls = null; var m = fbFlowers(t); s.fls = k; return m ? Object.keys(m) : []; })();
           var fc = WT.el('div', 'q-subrow', '<span class="lbl">Flower color</span>');
           fc.appendChild(opt('Match my runner' + (lay2 ? 's' : ''), 'Default' + (mfl.length ? ' · ' + mfl.join(' & ') : ''), !s.fls.length, function () { s.fls = []; render(); }));
+          var greenRun = [s.runner, lay2 ? s.runner2 : null].some(function (i) { return i != null && RUN[i] && FLOWER_OF[RUN[i].name] === 'Mint Green'; });
           Object.keys(FLOWER_STOCK).forEach(function (c) {
+            if (c === 'Mint Green' && !greenRun) return;   // green flowers: only with a Sage Green or Dusty Sage runner
             var on = s.fls.indexOf(c) >= 0;
             fc.appendChild(opt('<span style="display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-2px;margin-right:8px;box-shadow:inset 0 0 0 1px rgba(46,42,36,.25);background:' + FLOWER_HEX[c] + '"></span>' + (c === 'Red Roses' ? 'Red' : c), (c === 'Black' || c === 'Red Roses') ? 'Roses' : 'Peonies', on, function () {
               if (!lay2) s.fls = on ? [] : [c];
@@ -1252,6 +1259,10 @@ var WT = (function () {
     var OPEN_FROM = { '2026-12-20': '12:00' };   // first day back: deliveries from this time only
     if (dIn && OPEN_FROM[dIn.value] && tmIn && tmIn.value && tmIn.value < OPEN_FROM[dIn.value]) {
       var er8 = document.getElementById('qErr'); er8.hidden = false; er8.textContent = 'On December 20, we deliver from 12:00 PM onwards. Please pick a delivery time from 12:00 PM.';
+      tmIn.focus(); return;
+    }
+    if (s.gm && !s.alc && tmIn && gmClash(tmIn.value) != null) {
+      var er9 = document.getElementById('qErr'); er9.hidden = false; er9.textContent = 'Our Fairy Godmother is already booked at ' + gmBooked().join(' and ') + ' on this date. Please pick a reservation time at least 2 hours apart.';
       tmIn.focus(); return;
     }
     if (!venueName.value.trim()) {

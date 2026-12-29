@@ -205,6 +205,8 @@
   f.addEventListener('submit', function (e) {
     e.preventDefault(); err.hidden = true;
     var tm0 = String((f.querySelector('[name="time"]') || {}).value || '');
+    var gmT = s.gm && s.av && s.av.gm && tm0 ? s.av.gm.filter(function (g) { return Math.abs(g - (+tm0.slice(0, 2) * 60 + +tm0.slice(3, 5))) < 120; }) : [];
+    if (gmT.length) { err.textContent = 'Our Fairy Godmother is already booked at ' + s.av.gm.map(function (m) { var h = Math.floor(m / 60); return (h % 12 || 12) + ':' + ('0' + m % 60).slice(-2) + (h < 12 ? ' AM' : ' PM'); }).join(' and ') + ' on ' + nice(s.date) + '. Please pick a reservation time at least 2 hours apart.'; err.hidden = false; return; }
     if (s.date === '2026-12-20' && tm0 && tm0 < '12:00') { err.textContent = 'On December 20, we deliver from 12:00 PM onwards. Please pick a delivery time from 12:00 PM.'; err.hidden = false; return; }
     var msg = !s.k ? 'Please pick a design.' : !s.date ? 'Please pick your event date.' : s.busy ? 'Still checking availability, please wait a moment.' : why(s.k, s.sets) ? 'Sorry, that table is booked on ' + nice(s.date) + '.' : '';
     if (!msg) { var bad = [].slice.call(f.querySelectorAll('[required]')).filter(function (el) { return el.type === 'checkbox' ? !el.checked : !String(el.value).trim(); }); if (bad.length) { msg = bad[0].type === 'checkbox' ? 'Please agree to the Terms & Conditions.' : 'Please fill in all the details above.'; bad[0].focus(); } }

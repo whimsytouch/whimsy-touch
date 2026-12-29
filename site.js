@@ -188,14 +188,24 @@ var WT = (function () {
   var FLOWER_OF = { 'Sage Green': 'Mint Green', 'Dusty Sage': 'Mint Green', 'Aquamarine Blue': 'Baby Blue', 'Buttercup Yellow': 'Yellow', 'Marigold Yellow': 'Yellow',
     'Tangerine Orange': 'Burnt Orange', 'Blush Pink': 'Baby Pink', 'Pearl White': 'White', 'Coffee Brown': 'Brown', 'Rust Brown': 'Brown',
     'Cherry Red': 'Red', 'Ruby Red': 'Red', 'Midnight Black': 'Black', 'Lilac Purple': 'Purple' };
-  var FLOWER_STOCK = { 'Mint Green': 12, 'Baby Blue': 12, 'Yellow': 24, 'Burnt Orange': 12, 'Baby Pink': 36, 'White': 36, 'Brown': 24, 'Red': 36, 'Black': 25, 'Purple': 12 };   // backup if the sheet can't be reached
+  var FLOWER_STOCK = { 'Mint Green': 12, 'Baby Blue': 12, 'Yellow': 24, 'Burnt Orange': 12, 'Baby Pink': 36, 'White': 36, 'Brown': 24, 'Red': 36, 'Red Roses': 48, 'Black': 25, 'Purple': 12 };   // backup if the sheet can't be reached
   function flowerKey(c) { return 'Faux flowers: ' + c; }
+  var FLOWER_HEX = { 'Mint Green': '#b9d5bc', 'Baby Blue': '#bcd3e6', 'Yellow': '#f2d96a', 'Burnt Orange': '#d8763d', 'Baby Pink': '#f1bfcc', 'White': '#f8f5ee', 'Brown': '#8a6349', 'Red': '#c0272f', 'Red Roses': '#9e1b2c', 'Black': '#242424', 'Purple': '#9070b3' };
+  // can this flower color be used for a Full Bloom of this size on the chosen date? (one color only, the whole set is booked for the day)
+  function flowerOwn(c) { var o = AV && AV.flowers; return o && typeof o[c] === 'number' ? o[c] : (FLOWER_STOCK[c] || 0); }
+  function flowerName(c) { return c === 'Red Roses' ? 'red roses' : c === 'Black' ? 'black roses' : c.toLowerCase() + ' peonies'; }
+  function flowerColorOk(c, t) {
+    var have = flowerOwn(c);
+    if (have < 3 * [1, 4, 8, 12][t]) return false;
+    return !avDate || freeOf(flowerKey(c)) >= have;
+  }
   // flower colors for the chosen runner(s) and how many of each a Full Bloom needs: { 'Mint Green': 12 } or { 'Mint Green': 6, 'Baby Blue': 6 }
   function fbFlowers(t) {
-    var cols = [], NV = [1, 4, 8, 12][t], need = 2 * NV, out = {};
+    var cols = [], NV = [1, 4, 8, 12][t], need = 3 * NV, out = {};
+    if (s.fls && s.fls.length) { s.fls.forEach(function (c) { out[c] = need; }); return out; }   // flower colors picked by the client (free): 1 color, or 2 with layered runners (3 of each per vase)
     [s.runner, s.layer ? s.runner2 : null].forEach(function (i) { if (i != null && RUN[i]) { var f = FLOWER_OF[RUN[i].name]; if (f && cols.indexOf(f) < 0) cols.push(f); } });
     if (!cols.length) return null;
-    cols.forEach(function (c, k) { out[c] = k === 0 ? Math.ceil(need / cols.length) : Math.floor(need / cols.length); });
+    cols.forEach(function (c) { out[c] = need; });   // layered runners in 2 colors: 3 of each color per vase, no ivory carnations
     return out;
   }
   // why Full Bloom can't be booked with these flowers ('' = it can)
@@ -203,10 +213,9 @@ var WT = (function () {
     if (s.xfl) return '';   // Christmas flowers: no peonies needed
     if (s.runner == null) return '';
     var fl = fbFlowers(t); if (!fl) return 'not with ' + RUN[s.runner].name;
-    var own = (AV && AV.flowers) || FLOWER_STOCK, cols = Object.keys(fl), need = 3 * [1, 4, 8, 12][t];
-    var owned = cols.reduce(function (a, c) { return a + (own[c] || 0); }, 0);
-    if (owned < need) return 'Not available for ' + GUESTS[t] + ' in this color';
-    if (avDate && cols.some(function (c) { return freeOf(flowerKey(c)) < (own[c] || 0); })) return 'flowers fully booked on ' + niceDate(avDate);
+    var cols = Object.keys(fl), need = 3 * [1, 4, 8, 12][t];
+    if (cols.some(function (c) { return flowerOwn(c) < need; })) return 'Not available for ' + GUESTS[t] + ' in this color';
+    if (avDate && cols.some(function (c) { return freeOf(flowerKey(c)) < flowerOwn(c); })) return 'flowers fully booked on ' + niceDate(avDate);
     return '';
   }
   // pieces a table uses, for a given setup c = { t, up, holder, taper, mat, ala }
@@ -233,7 +242,7 @@ var WT = (function () {
     if (c.up !== 'fb') { add('Ivory roses', 3 * NV); add('Eucalyptus stems', 3 * NV); add('Ivory carnations', 3 * NV); }
     }
     if (c.up === 'fb') {
-      if (!c.gerb) { if (c.xfl) add('Christmas flower vases', NV); else add('Ivory carnations', 3 * NV);
+      if (!c.gerb) { if (c.xfl) add('Christmas flower vases', NV); else if (!(fbFlowers(t) && Object.keys(fbFlowers(t)).length > 1)) add('Ivory carnations', 3 * NV);
       add('Eucalyptus stems', 3 * NV); }
       add('LED pillar candles', NV); add('LED tea lights', 3 * NV);   // 3 tea lights per vase if (!fbFaux()) add(c.mat === 'jute' ? 'Jute placemats' : 'Sheer gold placemats', G);
       add(c.nap === 'red' ? 'Red satin napkins' : 'White cloth napkins', G); add(c.ring === 'gold' ? 'Gold napkin rings' : 'Leaf napkin rings', G);
@@ -743,6 +752,25 @@ var WT = (function () {
         if (xSeason) rf.appendChild(opt('<img class="pm-thumb" src="img/fb-xmas-vase.jpg" alt="" style="width:110px;height:110px;object-position:center center">Christmas', xOk0 ? '+' + WT.peso(XFL[t]) : 'Fully booked on ' + niceDate(avDate), !!s.xfl, function () { s.xfl = true; s.gerb = false; render(); }, !xOk0 && !s.xfl));
         uniRow(rf);
         sub.appendChild(rf);
+        if (!s.xfl && !s.gerb) {   // Flower color: matched to the runner(s) by default, or pick colors we own (free). 1 color, or up to 2 with layered runners (3 of each per vase)
+          var lay2 = !!(s.layer && s.runner2 != null);
+          s.fls = (s.fls || []).filter(function (c) { return flowerColorOk(c, t); });
+          if (!lay2 && s.fls.length > 1) s.fls = s.fls.slice(0, 1);
+          var mfl = (function () { var k = s.fls; s.fls = null; var m = fbFlowers(t); s.fls = k; return m ? Object.keys(m) : []; })();
+          var fc = WT.el('div', 'q-subrow', '<span class="lbl">Flower color</span>');
+          fc.appendChild(opt('Match my runner' + (lay2 ? 's' : ''), 'Default' + (mfl.length ? ' · ' + mfl.join(' & ') : ''), !s.fls.length, function () { s.fls = []; render(); }));
+          Object.keys(FLOWER_STOCK).forEach(function (c) {
+            var on = s.fls.indexOf(c) >= 0;
+            fc.appendChild(opt('<span style="display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-2px;margin-right:8px;box-shadow:inset 0 0 0 1px rgba(46,42,36,.25);background:' + FLOWER_HEX[c] + '"></span>' + (c === 'Red Roses' ? 'Red' : c), (c === 'Black' || c === 'Red Roses') ? 'Roses' : 'Peonies', on, function () {
+              if (!lay2) s.fls = on ? [] : [c];
+              else if (on) s.fls = s.fls.filter(function (x) { return x !== c; });
+              else { s.fls = s.fls.concat([c]); if (s.fls.length > 2) s.fls = s.fls.slice(-2); }
+              render();
+            }, !flowerColorOk(c, t) && !on));
+          });
+          sub.appendChild(fc);
+          sub.appendChild(WT.el('p', 'q-note', lay2 ? 'With layered runners, you can mix up to 2 colors: 3 of each in every vase. Colors already booked on your date are not shown.' : 'Pick one flower color for every vase. Colors already booked on your date are not shown.'));
+        }
       }
       candleRow();
       var row = WT.el('div', 'q-subrow', '<span class="lbl">Candle holder</span>');
@@ -907,7 +935,9 @@ var WT = (function () {
     if (s.up === 'fb' && s.xfl) incG.push(NV + (NV > 1 ? ' Christmas flower arrangements, one at every vase' : ' Christmas flower arrangement') + ' (pine, red berries and eucalyptus)');
     else if (s.up === 'fb' && s.gerb) incG.push(NV + (NV > 1 ? ' LED pillar candles' : ' LED pillar candle'), (3 * NV) + ' LED tea lights');
     else if (s.up === 'fb') incG.push(
-      NV + (NV > 1 ? ' faux flower arrangements, one at every vase' : ' faux flower arrangement') + ' (3 ' + (fbFlowers(t) ? Object.keys(fbFlowers(t)).join(' + ').toLowerCase() : 'colored') + (fbFlowers(t) && Object.keys(fbFlowers(t)).join() === 'Black' ? ' roses' : ' peonies') + ' to match your runner, 3 ivory carnations and 3 eucalyptus each)',
+      NV + (NV > 1 ? ' faux flower arrangements, one at every vase' : ' faux flower arrangement') + (function () { var fl = fbFlowers(t), cs = fl ? Object.keys(fl) : [], mt = !(s.fls && s.fls.length) ? ' to match your runner' + (cs.length > 1 ? 's' : '') : '';
+        if (cs.length > 1) return ' (3 ' + flowerName(cs[0]) + ', 3 ' + flowerName(cs[1]) + mt + ' and 3 eucalyptus each)';
+        return ' (3 ' + (cs.length ? flowerName(cs[0]) : 'colored peonies') + mt + ', 3 ivory carnations and 3 eucalyptus each)'; })(),
       NV + (NV > 1 ? ' LED pillar candles, one at every vase' : ' LED pillar candle'), (3 * NV) + ' LED tea lights');
     incG.push(NT + ' ' + (s.taper === 'red' ? 'red' : s.taper ? 'pink' : 'cream') + ' LED taper candles');
     incG.push(s.up === 'none' ? NT + ' gold candle holders' : holderTxt);
@@ -996,6 +1026,7 @@ var WT = (function () {
       if (s.up === 'fd') { bits.push(holderTxt); price += FD[s.holder][t]; }
       if (s.up === 'fb') {
         bits.push(holderTxt);
+        if (!fbFaux() && !s.xfl && !s.gerb && s.fls && s.fls.length) bits.push('flowers in ' + s.fls.join(' & '));
         if (!fbFaux()) bits.push((s.mat === 'gold' ? 'gold' : 'jute') + ' placemats');
         bits.push((s.nap === 'red' ? 'red satin' : 'white') + ' napkins with ' + (s.ring === 'gold' ? 'gold' : 'leaf') + ' rings');
         price += fbPrice(t);
